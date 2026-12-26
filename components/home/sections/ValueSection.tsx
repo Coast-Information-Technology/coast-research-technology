@@ -4,7 +4,7 @@ import { SectionHeading } from "../HomeUI";
 export default function ValueSection() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8" aria-labelledby="value-heading">
-            <SectionHeading eyebrow="Our capability model" title="How CRT Creates Value" description="CRT develops capability, demonstrates capability through real-world implementation, and extends that capability into organizations, communities, and industries." />
+            <SectionHeading id="value-heading" eyebrow="Our capability model" title="How CRT Creates Value" description="CRT develops capability, demonstrates capability through real-world implementation, and extends that capability into organizations, communities, and industries." />
             <div className="grid gap-5 md:grid-cols-3">
               {capabilities.map((item) => (
                 <article key={item.title} className="flex flex-col rounded-xl border border-slate-200 bg-slate-50 p-7">
