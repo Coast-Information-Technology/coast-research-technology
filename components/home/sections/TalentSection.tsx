@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { SectionHeading } from "../HomeUI";
-
 export default function TalentSection() {
   return (
     <section className="bg-purple-950 px-6 py-20 text-white lg:px-8">
