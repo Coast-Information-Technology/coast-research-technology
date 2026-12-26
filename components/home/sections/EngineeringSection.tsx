@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { engineering } from "@/lib/homepage-data";
 import { Action, SectionHeading } from "../HomeUI";
-
 export default function EngineeringSection() {
   return (
     <section className="bg-slate-50 px-6 py-20 lg:px-8">
