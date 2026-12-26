@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: crt-homepage-quality
+  cancel-in-progress: true
+
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -52,6 +56,11 @@ jobs:
             const data = JSON.parse(fs.readFileSync('artifacts/lighthouse-' + name + '.json', 'utf8'));
             const scores = ['performance', 'accessibility', 'best-practices', 'seo'].map(x => Math.round((data.categories[x]?.score || 0) * 100));
             console.log(name, scores);
+            const metrics = data.audits;
+            const mainMetrics = ['first-contentful-paint','largest-contentful-paint','speed-index','total-blocking-time','cumulative-layout-shift'];
+            for (const metric of mainMetrics) console.log(name + ' metric ' + metric + ': ' + (metrics[metric]?.displayValue || 'unavailable'));
+            const problems = Object.values(metrics).filter(a => a && a.score !== null && a.score !== undefined && a.score < 0.9 && a.scoreDisplayMode === 'numeric').sort((a,b) => (a.score || 0) - (b.score || 0)).slice(0,12);
+            for (const issue of problems) console.log(name + ' issue: ' + issue.id + ' | ' + issue.title + ' | ' + (issue.displayValue || '') + ' | score ' + issue.score);
             output += '| ' + name + ' | ' + scores.join(' | ') + ' |\n';
           }
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, output);
