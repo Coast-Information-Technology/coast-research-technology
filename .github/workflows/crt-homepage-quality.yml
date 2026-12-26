@@ -41,6 +41,8 @@ jobs:
           done
           cat /tmp/crt-next.log
           exit 1
+      - name: Check public page semantics and accessibility attributes
+        run: node scripts/audit-public-markup.mjs
       - name: Lighthouse mobile and desktop
         run: |
           mkdir -p artifacts
