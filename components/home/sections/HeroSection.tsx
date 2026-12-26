@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { engineering } from "@/lib/homepage-data";
-
 export default function HeroSection() {
   return (
     <section className="relative isolate overflow-hidden bg-slate-950 pt-36 pb-24 text-white md:pt-44 md:pb-32" aria-labelledby="crt-home-heading">
