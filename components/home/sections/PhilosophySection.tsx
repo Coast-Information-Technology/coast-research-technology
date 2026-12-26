@@ -1,7 +1,4 @@
-import Link from "next/link";
-import { engineering } from "@/lib/homepage-data";
 import { Action, SectionHeading } from "../HomeUI";
-
 export default function PhilosophySection() {
   return (
     <section className="bg-purple-50 px-6 py-20 lg:px-8">
