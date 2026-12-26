@@ -1,0 +1,26 @@
+import Link from "next/link";
+import { engineering } from "@/lib/homepage-data";
+
+export default function HeroSection() {
+  return (
+    <section className="relative isolate overflow-hidden bg-slate-950 pt-36 pb-24 text-white md:pt-44 md:pb-32" aria-labelledby="crt-home-heading">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(135deg, rgba(126,34,206,.3), transparent 55%), repeating-linear-gradient(0deg, transparent 0px, transparent 47px, rgba(255,255,255,.07) 48px), repeating-linear-gradient(90deg, transparent 0px, transparent 47px, rgba(255,255,255,.07) 48px)" }} />
+            <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+              <p className="mb-6 text-sm font-semibold tracking-[0.28em] text-purple-200">COAST RESEARCH TECHNOLOGY</p>
+              <h1 id="crt-home-heading" className="max-w-5xl text-5xl font-semibold leading-tight tracking-tight md:text-7xl">
+                Systems Built.<br /><span className="text-purple-300">Capability Developed.</span>
+              </h1>
+              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
+                Coast Research Technology develops capability through engineering, implementation, and practice—helping people and organizations build, improve, and sustain meaningful systems.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Link href="/training" className="inline-flex min-h-12 items-center rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Explore Training <span aria-hidden="true" className="ml-2">→</span></Link>
+                <Link href="/systems-engineering" className="inline-flex min-h-12 items-center rounded-md border border-white/50 px-6 py-3 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Explore Systems Engineering <span aria-hidden="true" className="ml-2">→</span></Link>
+              </div>
+              <div className="mt-16 flex flex-wrap gap-4 text-sm text-purple-200" aria-label="Our capability model">
+                <span>Develop Capability</span><span aria-hidden="true">→</span><span>Demonstrate Capability</span><span aria-hidden="true">→</span><span>Extend Capability Into The World</span>
+              </div>
+            </div>
+          </section>
+  );
+}
