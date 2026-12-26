@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { disciplines, engineering } from "@/lib/homepage-data";
+import { disciplines } from "@/lib/homepage-data";
 import { SectionHeading } from "../HomeUI";
-
 export default function CapabilityAreasSection() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
