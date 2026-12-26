@@ -18,6 +18,7 @@ export function Footer() {
         <div className="max-w-sm">
           <p className="text-lg font-bold tracking-wide text-white">COAST RESEARCH TECHNOLOGY</p>
           <p className="mt-4 leading-relaxed">Systems built. Capability developed. Technical growth through engineering, implementation, and practice.</p>
+          <p className="mt-3 text-sm text-slate-300">Based in Ibadan, Oyo State, Nigeria.</p>
         </div>
         {columns.map((column) => (
           <nav aria-label={column.label} key={column.label}>
