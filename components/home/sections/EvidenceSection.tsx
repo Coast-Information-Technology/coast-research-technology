@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { engineering, evidence } from "@/lib/homepage-data";
+import { evidence } from "@/lib/homepage-data";
 import { Action, SectionHeading } from "../HomeUI";
-
 export default function EvidenceSection() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
