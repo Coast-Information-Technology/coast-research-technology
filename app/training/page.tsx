@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import style from './training.module.css';
 import Image from 'next/image';
@@ -5,11 +6,22 @@ import Link from 'next/link';
 import { trainingSlides } from '@/lib/data';
 import TrainingCarousel from '@/components/AllCarousel/TrainingCarousel/TrainingCarousel';
 
+export const metadata: Metadata = {
+  title: 'Technology Training in Ibadan | Coast Research Technology',
+  description: 'Explore hands-on technology training at Coast Research Technology in Ibadan, focused on real projects, implementation, mentorship, and technical capability.',
+  alternates: { canonical: 'https://coastresearchtechnology.com/training' },
+  openGraph: {
+    title: 'Technology Training in Ibadan | Coast Research Technology',
+    description: 'Develop practical technical capability through hands-on projects, engineering practice, and structured training at CRT.',
+    url: 'https://coastresearchtechnology.com/training',
+  },
+};
+
 const page = () => {
   return (
     <main className="first-section">
       <div className="visually-hidden">
-        <h1>Empowering the Future of Tech Professionals</h1>
+        <p>Empowering the Future of Tech Professionals</p>
         <p>
           Hands-on training programs designed to equip you with industry-leading
           skills.
