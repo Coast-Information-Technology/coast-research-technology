@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { engineering } from "@/lib/homepage-data";
-
 export default function ClosingSection() {
   return (
     <section className="bg-slate-950 px-6 py-20 text-white lg:px-8">
