@@ -60,12 +60,12 @@ function Action({ href, children, secondary = false }: { href: string; children:
   );
 }
 
-function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
+function SectionHeading({ eyebrow, title, description, inverse = false }: { eyebrow: string; title: string; description?: string; inverse?: boolean }) {
   return (
     <div className="mb-10 max-w-3xl">
-      <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-purple-700">{eyebrow}</p>
-      <h2 className="text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">{title}</h2>
-      {description && <p className="mt-5 text-lg leading-relaxed text-slate-700">{description}</p>}
+      <p className={inverse ? "mb-3 text-xs font-bold uppercase tracking-[0.25em] text-purple-200" : "mb-3 text-xs font-bold uppercase tracking-[0.25em] text-purple-700"}>{eyebrow}</p>
+      <h2 className={inverse ? "text-3xl font-semibold tracking-tight text-white md:text-4xl" : "text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl"}>{title}</h2>
+      {description && <p className={inverse ? "mt-5 text-lg leading-relaxed text-purple-100" : "mt-5 text-lg leading-relaxed text-slate-700"}>{description}</p>}
     </div>
   );
 }
@@ -166,7 +166,7 @@ export default function Home() {
 
       <section className="bg-purple-950 px-6 py-20 text-white lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading eyebrow="Extend capability" title="Capability Extended Into The World" description="Capability creates the greatest value when it is applied beyond the classroom, project environment, or training experience. CRT Talent represents approved and curated individuals who have demonstrated growth through implementation, projects, reviews, and practical technical development." />
+          <SectionHeading eyebrow="Extend capability" title="Capability Extended Into The World" inverse description="Capability creates the greatest value when it is applied beyond the classroom, project environment, or training experience. CRT Talent represents approved and curated individuals who have demonstrated growth through implementation, projects, reviews, and practical technical development." />
           <ul className="flex flex-wrap gap-3">{["Opt-In", "Approved", "Curated", "Evidence-Based"].map((s) => <li key={s} className="rounded-full border border-purple-300 px-5 py-2 text-purple-100">{s}</li>)}</ul>
           <div className="mt-9"><Link href="/talent" className="inline-flex min-h-12 items-center rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100">Explore Talent →</Link></div>
         </div>
