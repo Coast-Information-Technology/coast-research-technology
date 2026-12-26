@@ -16,11 +16,11 @@ export function Action({ href, children, secondary = false }: { href: string; ch
   );
 }
 
-export function SectionHeading({ eyebrow, title, description, inverse = false }: { eyebrow: string; title: string; description?: string; inverse?: boolean }) {
+export function SectionHeading({ id, eyebrow, title, description, inverse = false }: { id?: string; eyebrow: string; title: string; description?: string; inverse?: boolean }) {
   return (
     <div className="mb-10 max-w-3xl">
       <p className={inverse ? "mb-3 text-xs font-bold uppercase tracking-[0.25em] text-purple-200" : "mb-3 text-xs font-bold uppercase tracking-[0.25em] text-purple-700"}>{eyebrow}</p>
-      <h2 className={inverse ? "text-3xl font-semibold tracking-tight text-white md:text-4xl" : "text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl"}>{title}</h2>
+      <h2 id={id} className={inverse ? "text-3xl font-semibold tracking-tight text-white md:text-4xl" : "text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl"}>{title}</h2>
       {description && <p className={inverse ? "mt-5 text-lg leading-relaxed text-purple-100" : "mt-5 text-lg leading-relaxed text-slate-700"}>{description}</p>}
     </div>
   );
