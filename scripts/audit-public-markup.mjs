@@ -16,14 +16,14 @@ for (const path of paths) {
   const errors = [];
   const count = (expression) => [...html.matchAll(expression)].length;
   if (response.status !== 200) errors.push(`HTTP ${response.status}`);
-  if (count(/<main\\b/g) !== 1) errors.push("expected one main landmark");
-  if (count(/<h1\\b/g) !== 1) errors.push("expected one H1");
+  if (count(/<main\b/g) !== 1) errors.push("expected one main landmark");
+  if (count(/<h1\b/g) !== 1) errors.push("expected one H1");
   if (!/<title[ >]/.test(html)) errors.push("missing HTML title");
   if (!/<meta[^>]+name="description"/.test(html)) errors.push("missing description");
   if (!/<link[^>]+rel="canonical"/.test(html)) errors.push("missing canonical");
   if (/<a[^>]+href="#"/.test(html)) errors.push("placeholder anchor href=#");
   for (const match of html.matchAll(/aria-labelledby="([^"]+)"/g)) {
-    for (const id of match[1].split(/\\s+/)) {
+    for (const id of match[1].split(/\s+/)) {
       if (!html.includes(`id="${id}"`)) errors.push(`aria-labelledby references missing ID: ${id}`);
     }
   }
