@@ -16,6 +16,32 @@ export const metadata: Metadata = {
   },
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://coastresearchtechnology.com/#organization",
+      name: "Coast Research Technology",
+      url: "https://coastresearchtechnology.com/",
+      logo: "https://coastresearchtechnology.com/logoCoast.png",
+      description: "Systems engineering and practical technical capability development."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://coastresearchtechnology.com/#website",
+      name: "Coast Research Technology",
+      url: "https://coastresearchtechnology.com/",
+      publisher: { "@id": "https://coastresearchtechnology.com/#organization" }
+    }
+  ]
+};
+
 export default function Page() {
-  return <Homepage />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <Homepage />
+    </>
+  );
 }
