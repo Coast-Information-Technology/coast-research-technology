@@ -15,7 +15,7 @@ import {
 } from "@heroui/react";
 import React, { SVGProps } from 'react';
 
-const page = () => {
+const Page = () => {
   const [page, setPage] = React.useState(1);
   const rowsPerPage = 8;
 
@@ -81,4 +81,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;
