@@ -1,18 +1,30 @@
 import Link from "next/link";
-import { evidence } from "@/lib/homepage-data";
-import { Action, SectionHeading } from "../HomeUI";
+import { SectionHeading } from "../HomeUI";
+
+const categories = [
+  {title:"CRT & Coast Systems",description:"Explore CRT engineering initiatives and approved Coast ecosystem systems, including CoastLink24's lending infrastructure and CRT's institutional platform.",href:"/projects?category=coast"},
+  {title:"Client Projects",description:"Discover solutions created for organizations—from professional websites to complete applications, automation, and long-term technical support.",href:"/projects?category=client"},
+  {title:"Student Projects",description:"See how learners apply knowledge through practical implementations, problem-solving, review, and growing technical capability.",href:"/projects?category=student"},
+];
+
 export default function EvidenceSection() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-            <SectionHeading eyebrow="Evidence" title="Capability Demonstrated Through Evidence" description="Capability is best demonstrated through evidence. CRT showcases selected systems, implementations, engineering work, and capability artifacts that reflect technical thinking, problem solving, and real-world execution." />
-            <div className="grid gap-4 md:grid-cols-4">
-              {evidence.map((item) => (
-                <Link key={item.title} href={item.href} className="rounded-lg border border-slate-200 p-6 hover:border-purple-500 hover:bg-purple-50">
-                  <h3 className="text-lg font-semibold">{item.title}</h3><p className="mt-3 text-slate-700">{item.description}</p><span className="mt-6 inline-block font-semibold text-purple-800">Explore →</span>
-                </Link>
-              ))}
-            </div>
-            <div className="mt-8"><Action href="/projects" secondary>View Projects</Action></div>
-          </section>
+      <SectionHeading eyebrow="Our work and evidence" title="Real Work. Practical Solutions. Demonstrated Capability." description="Technology is best understood through what it makes possible. Explore systems we engineer, solutions we deliver for organizations, and practical work that demonstrates growing technical capability." />
+      <div className="grid gap-5 md:grid-cols-3">
+        {categories.map((item) => (
+          <Link key={item.title} href={item.href} className="flex flex-col rounded-xl border border-slate-200 p-6 transition-colors hover:border-purple-500 hover:bg-purple-50/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">
+            <h3 className="text-lg font-semibold text-slate-950">{item.title}</h3>
+            <p className="mt-3 flex-1 text-sm leading-7 text-slate-700">{item.description}</p>
+            <span className="mt-6 font-semibold text-purple-800">Explore <span aria-hidden="true">→</span></span>
+          </Link>
+        ))}
+      </div>
+      <div className="mt-8 rounded-xl bg-slate-50 p-6">
+        <h3 className="text-lg font-semibold text-slate-950">Beyond the finished product</h3>
+        <p className="mt-2 max-w-3xl leading-7 text-slate-700">A project is more than a screenshot. Where appropriate, we show the problem it addresses, how the system works, and what its implementation demonstrates—while respecting client confidentiality.</p>
+      </div>
+      <div className="mt-8"><Link href="/projects" className="font-semibold text-purple-800 hover:underline">Explore our projects <span aria-hidden="true">→</span></Link></div>
+    </section>
   );
 }
