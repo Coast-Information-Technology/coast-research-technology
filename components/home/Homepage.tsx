@@ -12,8 +12,8 @@ export default function Homepage() {
   return (
     <main id="main-content" className="bg-white text-slate-900">
       <HeroSection />
-      <ValueSection />
       <PhilosophySection />
+      <ValueSection />
       <CapabilityAreasSection />
       <EngineeringSection />
       <EvidenceSection />
