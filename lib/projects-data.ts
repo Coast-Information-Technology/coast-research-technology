@@ -21,14 +21,16 @@ export const projects: Project[] = [
   {
     slug: "asancha", name: "Asancha", relationship: "client", industry: "Property technology", solutionType: "Intelligent platform",
     eyebrow: "AI-powered property sourcing and intelligence",
-    headline: "Intelligent Property Sourcing. Smarter Investment Decisions.",
-    summary: "An AI-powered property sourcing and intelligence platform helping investors and property seekers discover on-market, off-market, and below-market-value opportunities through intelligent matching, property verification, investment analysis, and coordinated transactions.",
-    challenge: "Property opportunities can involve scattered information, multiple professionals, complex verification, and decisions that cannot be made from a listing photograph alone.",
-    solution: "CRT engineered a connected property technology ecosystem that brings sourcing, information review, investment intelligence, verification, communication, and transaction coordination into structured workflows.",
+    headline: "Intelligent Property Sourcing. Transparent, Intelligent Review.",
+    summary: "An AI-powered property ecosystem connecting property owners, agents, sellers, investors and service providers. It combines on-market, off-market and below-market-value sourcing with intelligent matching, transparent property reviews, verification, investment intelligence and transaction coordination.",
+    challenge: "Property opportunities involve owners, sellers, agents, sourcers, investors and service providers. Scattered information and opaque reviews can make it hard for these participants to assess opportunities, understand evidence and coordinate decisions.",
+    solution: "CRT engineered a connected property technology ecosystem bringing stakeholders together through sourcing, transparent intelligent review, investment analysis, evidence-led verification, contextual communication and coordinated transactions.",
     features: [
       {title:"Intelligent property sourcing",description:"Discovery, personalized matching, on-market and off-market opportunities, and relevant investment criteria."},
       {title:"Property intelligence",description:"AI-assisted opportunity analysis and decision support, including below-market-value considerations where supported by available evidence."},
+      {title:"Transparent intelligent review",description:"AI-assisted analysis with explainable considerations, structured property information and clear separation between recommendations and verified findings."},
       {title:"Verification and trust",description:"Governed documents, review decisions, correction processes, and traceable trust assessments."},
+      {title:"Stakeholder collaboration",description:"Property owners, agents, sellers, investors and service providers coordinate relevant tasks, documents and communication."},
       {title:"Connected transactions",description:"Reservations, meetings, contextual messaging, payments, and transaction progress with clear responsibilities."},
       {title:"Partner integration",description:"Controlled APIs and partner access for approved property and intelligence workflows."}
     ],
