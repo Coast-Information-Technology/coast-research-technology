@@ -1,10 +1,31 @@
 import type { Metadata } from "next";
-import UpcomingPage from "@/components/public/UpcomingPage";
+import Link from "next/link";
+import ProjectsExplorer from "@/components/projects/ProjectsExplorer";
+
 export const metadata: Metadata = {
-  title: "Projects and Evidence | Coast Research Technology",
-  description: "CRT's selected systems, client work, student engineering projects, and research evidence will be published here after validation and permission to disclose.",
-  robots: { index: false, follow: true },
+  title: "Engineering Projects & Case Studies | Coast Research Technology",
+  description: "Explore CRT engineering projects: intelligent platforms, automated lending, business websites, integrated systems, and applied technical work.",
+  robots: { index: true, follow: true },
 };
-export default function Page() {
-  return <UpcomingPage eyebrow="Demonstrate Capability" title="Projects and Evidence" explanation="CRT's selected systems, client work, student engineering projects, and research evidence will be published here after validation and permission to disclose." />;
+
+export default function ProjectsPage({searchParams}:{searchParams?:{category?:string}}) {
+  return (
+    <main id="main-content" className="min-h-screen bg-white text-slate-950">
+      <section className="bg-slate-950 px-6 py-20 text-white lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-bold uppercase tracking-widest text-purple-200">Our engineering portfolio</p>
+          <h1 className="mt-5 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">Different Challenges. Real Technology Solutions.</h1>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">Every project begins with a need. From intelligent property sourcing and digital education to automated financial operations and practical business websites, explore the technology CRT engineers and the problems it helps solve.</p>
+        </div>
+      </section>
+      <ProjectsExplorer initialCategory={searchParams?.category} />
+      <section className="bg-slate-50 px-6 py-16 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-9 md:grid-cols-2">
+          <div><p className="text-xs font-bold uppercase tracking-widest text-purple-800">Engineering in practice</p><h2 className="mt-3 text-2xl font-bold">The Right Solution Depends on the Problem.</h2><p className="mt-4 leading-8 text-slate-700">A logistics company may need clear quotations. An education platform may need bookings, classrooms, AI-assisted career tools, and subscriptions. A lending system may require automated collection, reconciliation, and continuous technical supervision. We first understand the work the system needs to do.</p></div>
+          <div><p className="text-xs font-bold uppercase tracking-widest text-purple-800">Beyond the interface</p><h2 className="mt-3 text-2xl font-bold">Understand the Thinking Behind Each System.</h2><p className="mt-4 leading-8 text-slate-700">Open a case study to learn about the challenge, the solution, the important features, the engineering approach, and the evidence available for public sharing. Technical details are explained without overwhelming newcomers.</p></div>
+        </div>
+      </section>
+      <section className="px-6 py-16 lg:px-8"><div className="mx-auto max-w-7xl rounded-2xl bg-slate-950 px-8 py-12 text-white md:flex md:items-center md:justify-between md:gap-8"><div><h2 className="text-2xl font-bold">Have a Technology Challenge to Solve?</h2><p className="mt-3 max-w-2xl leading-7 text-slate-200">Whether you need a complete application, business automation, system integration, or reliable technical support, talk to CRT about the right engineering approach.</p></div><Link href="/contact" className="mt-6 inline-flex shrink-0 rounded-lg bg-white px-6 py-3 font-semibold text-slate-950 hover:bg-purple-100 md:mt-0">Discuss your project <span className="ml-2" aria-hidden="true">→</span></Link></div></section>
+    </main>
+  );
 }
