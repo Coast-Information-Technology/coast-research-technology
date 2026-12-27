@@ -153,7 +153,7 @@ const statusColorMap: Record<string, ChipProps['color']> = {
 
 type User = (typeof users)[0];
 
-const page = () => {
+const Page = () => {
   const renderCell = React.useCallback((user: User, columnKey: React.Key) => {
     const cellValue = user[columnKey as keyof User];
 
@@ -248,4 +248,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;
