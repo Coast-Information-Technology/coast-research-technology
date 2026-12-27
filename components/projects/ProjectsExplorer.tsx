@@ -17,8 +17,8 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
   const [industry, setIndustry] = useState("all");
   const [kind, setKind] = useState("all");
   const [query, setQuery] = useState("");
-  const industries = [...new Set(projects.map(p=>p.industry))].sort();
-  const kinds = [...new Set(projects.map(p=>p.solutionType))].sort();
+  const industries = Array.from(new Set(projects.map(p=>p.industry))).sort();
+  const kinds = Array.from(new Set(projects.map(p=>p.solutionType))).sort();
   const visible = useMemo(() => projects.filter(p =>
     (category === "all" || p.relationship === category) &&
     (industry === "all" || p.industry === industry) &&
