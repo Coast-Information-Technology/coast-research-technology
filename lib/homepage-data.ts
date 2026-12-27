@@ -1,7 +1,19 @@
 export const capabilities = [
-  { title: "Develop Capability", description: "Structured technical training focused on implementation, projects, correction, and real-world problem solving.", label: "Explore Training", href: "/training", number: "01" },
-  { title: "Demonstrate Capability", description: "Engineering work that applies technical capability to solve real-world problems.", label: "Explore Systems Engineering", href: "/systems-engineering", number: "02" },
-  { title: "Extend Capability", description: "Approved and curated talent whose capability creates value within organizations and communities.", label: "Explore Talent", href: "/talent", number: "03" },
+  {
+    title: "Develop Capability",
+    description: "We train people to understand technology, think independently, identify problems, and build practical solutions.\n\nThrough guided learning, real-world projects, repeated practice, technical reviews, and corrections, we help learners develop skills they can confidently apply beyond the classroom.",
+    label: "Explore Training", href: "/training", number: "01",
+  },
+  {
+    title: "Demonstrate Capability",
+    description: "CRT independently designs, builds, maintains, and improves technology systems for businesses and organizations.\n\nOur engineering work is carried out to solve real problems, improve operations, and deliver reliable solutions. It is a core part of what CRT does—not simply an extension of student training.\n\nOur engineering experience also helps inform the practical standards we teach, while training remains a distinct activity focused on developing people.",
+    label: "Explore Systems Engineering", href: "/systems-engineering", number: "02",
+  },
+  {
+    title: "Extend Capability",
+    description: "Developing technical skills is only the beginning. Those skills become more valuable when people use them to solve problems, build products, support organizations, and contribute to society.\n\nCRT helps people who have demonstrated practical ability explore different paths. They may pursue employment with other companies, start their own technology businesses, work independently, or contribute to meaningful projects.\n\nSelected CRT trainees and graduates may also be considered for technical roles within the Coast group of technology and business companies, where opportunities are available.\n\nSuch opportunities are not automatic. Selection is based on demonstrated skills, professional readiness, potential, organizational needs, and the individual's interest. Coast companies retain discretion over recruitment and selection.\n\nOur goal is to develop people who have the skills and freedom to build their own future.",
+    label: "Explore Talent", href: "/talent", number: "03",
+  },
 ];
 
 export const disciplines = [
