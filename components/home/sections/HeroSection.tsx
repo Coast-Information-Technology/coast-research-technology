@@ -9,7 +9,10 @@ export default function HeroSection() {
                 Systems Built.<br /><span className="text-purple-300">Capability Developed.</span>
               </h1>
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
-                Coast Research Technology develops capability through engineering, implementation, and practice—helping people and organizations build, improve, and sustain meaningful systems.
+                At Coast Research Technology, we build and improve technology systems that solve real problems. We also train people to understand technology, think independently, and develop the skills to create, maintain, and improve those systems.
+              </p>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
+                Through engineering, practical training, and real-world projects, we help individuals and organizations turn knowledge and ideas into working solutions.
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link href="/training" className="inline-flex min-h-12 items-center rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Explore Training <span aria-hidden="true" className="ml-2">→</span></Link>
