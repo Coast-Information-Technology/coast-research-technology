@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SectionHeading } from "../HomeUI";
 
 const categories = [
-  {title:"CRT & Coast Systems",description:"Explore CRT engineering initiatives and approved Coast ecosystem systems, including CoastLink24's lending infrastructure and CRT's institutional platform.",href:"/projects?category=coast"},
+  {title:"CRT & Coast Systems",description:"Explore CRT engineering initiatives and approved Coast ecosystem systems, including CoastLink24's lending infrastructure and CRT's institutional platform.",href:"/projects?category=coast#crt-coast-systems"},
   {title:"Client Projects",description:"Discover solutions created for organizations—from professional websites to complete applications, automation, and long-term technical support.",href:"/projects?category=client"},
   {title:"Student Projects",description:"See how learners apply knowledge through practical implementations, problem-solving, review, and growing technical capability.",href:"/projects?category=student"},
 ];
