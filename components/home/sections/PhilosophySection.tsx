@@ -3,14 +3,14 @@ export default function PhilosophySection() {
   return (
     <section className="bg-purple-50 px-6 py-20 lg:px-8">
             <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-20">
-              <SectionHeading eyebrow="Why CRT exists" title="Technology Should Build Capability" />
+              <SectionHeading eyebrow="Why CRT exists" title="Technology Is Everywhere. Real Capability Makes the Difference." />
               <div className="space-y-4 text-lg leading-relaxed text-slate-800">
-                <p>Many people are exposed to technology.</p>
-                <p>Few learn how to think through systems.</p>
-                <p>Fewer still learn how to build them.</p>
-                <p>Yet the world depends on people who can understand complexity, solve problems, and create systems that improve lives and organizations.</p>
-                <p>CRT exists to help develop that capability.</p>
-                <p>We focus on learning through implementation, projects, correction, engineering practice, and real-world problem solving.</p>
+                <p>We depend on technology every day—in banking, healthcare, education, business, communication, and many other areas of life.</p>
+                <p>Yet learning to use technology is not the same as understanding how to build it, keep it working, or fix it when something goes wrong.</p>
+                <p>A certificate or job title alone does not prove that someone can solve a real technical problem. What matters is the knowledge, practical skills, judgment, and responsibility they bring to their work.</p>
+                <p className="font-semibold">CRT exists to help close this gap.</p>
+                <p>We develop people who can understand problems, find their causes, build working solutions, and improve what already exists. We apply those same principles when engineering systems for businesses and organizations.</p>
+                <p>Our goal is to contribute to a world where technology works better because the people building and managing it have the knowledge and ability to do their jobs well.</p>
                 <div className="pt-5"><Action href="/about">Learn About CRT</Action></div>
               </div>
             </div>
