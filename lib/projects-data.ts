@@ -21,7 +21,7 @@ export const projects: Project[] = [
   {
     slug: "asancha", name: "Asancha", relationship: "client", industry: "Property technology", solutionType: "Intelligent platform",
     eyebrow: "AI-powered property sourcing and intelligence",
-    headline: "Intelligent Property Sourcing. Transparent, Intelligent Review.",
+    headline: "AI-Property Sourcing. Transparent, Intelligent Review.",
     summary: "An AI-powered property ecosystem connecting property owners, agents, sellers, investors and service providers. It combines on-market, off-market and below-market-value sourcing with intelligent matching, transparent property reviews, verification, investment intelligence and transaction coordination.",
     challenge: "Property opportunities involve owners, sellers, agents, sourcers, investors and service providers. Scattered information and opaque reviews can make it hard for these participants to assess opportunities, understand evidence and coordinate decisions.",
     solution: "CRT engineered a connected property technology ecosystem bringing stakeholders together through sourcing, transparent intelligent review, investment analysis, evidence-led verification, contextual communication and coordinated transactions.",
