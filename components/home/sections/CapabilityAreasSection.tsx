@@ -1,19 +1,32 @@
 import Link from "next/link";
-import { disciplines } from "@/lib/homepage-data";
 import { SectionHeading } from "../HomeUI";
+
+const capabilities = [
+  { name: "Software Development", description: "Learn to plan, build, test, and improve software applications and systems that solve practical problems." },
+  { name: "Cybersecurity", description: "Understand threats, prevent unauthorized access, identify vulnerabilities, and help protect systems, networks, and information." },
+  { name: "Data Science & AI", description: "Use data, statistics, and intelligent technologies to discover patterns, make predictions, and develop useful solutions." },
+  { name: "Data Analytics", description: "Collect, organize, and analyze data to understand what is happening and support better decisions." },
+  { name: "Database Administration", description: "Learn to manage, secure, monitor, optimize, and recover databases that important applications depend on." },
+  { name: "Mobile Application Development", description: "Design, develop, test, and maintain mobile applications that help people access services and solve everyday problems." },
+];
+
 export default function CapabilityAreasSection() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-            <SectionHeading eyebrow="Develop capability" title="Areas of Capability Development" description="CRT develops capability across multiple technical disciplines through implementation, projects, engineering practice, and structured learning." />
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {disciplines.map(([name, href]) => (
-                <Link key={name} href={href} className="flex min-h-28 items-center justify-between rounded-lg border border-slate-200 p-6 font-semibold transition-colors hover:border-purple-500 hover:bg-purple-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600"><span>{name}</span><span className="text-purple-700" aria-hidden="true">↗</span></Link>
-              ))}
-            </div>
-            <div className="mt-8 rounded-xl bg-slate-950 p-8 text-white md:flex md:items-center md:justify-between md:gap-8">
-              <div><h3 className="text-xl font-semibold">Capability Through Practice</h3><p className="mt-3 max-w-2xl text-slate-200">CRT programs emphasize implementation, projects, correction, repetition, review, and system delivery. Capability is built through practice.</p></div>
-              <div className="mt-6 shrink-0 md:mt-0"><Link className="font-semibold text-purple-200 underline-offset-4 hover:underline" href="/training">Explore Training →</Link></div>
-            </div>
-          </section>
+    <section aria-labelledby="capability-heading" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+      <div id="capability-heading"><SectionHeading eyebrow="Develop capability" title="Learn to Understand Technology. Build the Capability to Solve Real Problems." description="Technology goes beyond learning tools or writing code. At CRT, learners develop practical problem-solving ability through structured training, hands-on projects, feedback, and continuous improvement." /></div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {capabilities.map((item) => (
+          <article key={item.name} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-purple-400 hover:bg-purple-50/40">
+            <h3 className="text-lg font-semibold text-slate-950">{item.name}</h3>
+            <p className="mt-3 flex-1 text-sm leading-7 text-slate-700">{item.description}</p>
+            <Link href="/training" className="mt-5 inline-block text-sm font-semibold text-purple-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600">Explore training <span aria-hidden="true">→</span></Link>
+          </article>
+        ))}
+      </div>
+      <div className="mt-8 flex flex-col gap-5 rounded-xl bg-slate-950 p-8 text-white sm:flex-row sm:items-center sm:justify-between">
+        <div><h3 className="text-xl font-semibold">Learn. Build. Test. Improve.</h3><p className="mt-2 max-w-2xl leading-7 text-slate-200">Capability grows through implementation, review, correction, and repeated practice—not a certificate alone.</p></div>
+        <Link href="/training" className="shrink-0 font-semibold text-purple-200 underline-offset-4 hover:underline">Explore CRT Training <span aria-hidden="true">→</span></Link>
+      </div>
+    </section>
   );
 }
