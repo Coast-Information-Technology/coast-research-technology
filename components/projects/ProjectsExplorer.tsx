@@ -27,7 +27,7 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
   ), [category, industry, kind, query]);
 
   return (
-    <section aria-labelledby="projects-explorer-title" className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+    <section id="crt-coast-systems" aria-labelledby="projects-explorer-title" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-12 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div><h2 id="projects-explorer-title" className="text-2xl font-bold text-slate-950">Explore our work</h2><p className="mt-2 max-w-3xl text-slate-700">Choose a category or search by the kind of problem a project helps solve.</p></div>
         <span aria-live="polite" className="text-sm font-semibold text-slate-700">{visible.length} {visible.length === 1 ? "project" : "projects"}</span>
