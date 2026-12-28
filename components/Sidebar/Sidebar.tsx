@@ -29,6 +29,10 @@ export const Sidebar = ({ isOpen }: SidebarProps) => {
         />
       </div>
       <div className="mt-8 transition-none">
+        {process.env.NEXT_PUBLIC_STUDENT_PORTAL==="enabled" && <details className="px-4 py-3 text-sm">
+          <summary className="cursor-pointer font-semibold">My Talent Profile</summary>
+          {["Add","View","Update"].map(item=><Link className="block py-2" key={item} href={"/dashboard/talent-profile/"+item.toLowerCase()}>{item} My Talent Profile</Link>)}
+        </details>}
         {sidebar.map((sidebarItems) => {
           const isActive = pathname === sidebarItems.path; // Check if the path is active
           return (
