@@ -107,18 +107,6 @@ export const guides:Record<string,{heading:string;scenario:string;steps:string[]
     "answer": "We can assess the application, documentation, ownership and access arrangements before agreeing on a repair or ongoing support plan.",
     "related": "api-development-integration"
   },
-  "ui-ux-design": {
-    "heading": "Help customers complete a booking",
-    "scenario": "A customer selects a date, fills in a form and only then discovers the appointment is unavailable. A revised booking screen can show open slots before asking for personal details.",
-    "steps": [
-      "Trace the journey|Watch where people pause, repeat a step or leave the booking form.",
-      "Design the screens|Show available dates, prices and the next action together.",
-      "Test the prototype|Ask people to book and reschedule, then use their feedback to refine the design."
-    ],
-    "faq": "Can you improve an existing product?",
-    "answer": "Yes. We can review one difficult task, test a revised design and prepare the screens and interactions for your developers.",
-    "related": "web-application-development"
-  },
   "database-design": {
     "heading": "Connect each payment to the right order",
     "scenario": "A distributor records orders and payments in separate spreadsheets. When a customer pays in instalments, staff need to know which orders still have an outstanding balance.",
@@ -142,5 +130,17 @@ export const guides:Record<string,{heading:string;scenario:string;steps:string[]
     "faq": "Can you work with our current hosting provider?",
     "answer": "We can assess your existing setup and recommend what to keep or change. We discuss recurring hosting costs separately from the work required to deploy the application.",
     "related": "software-maintenance"
+  },
+  "ussd-application-development": {
+    "heading": "Check an application from a basic phone",
+    "scenario": "A customer wants to know whether a request has been approved. They can check it through a short phone menu without visiting a branch or installing an app.",
+    "steps": [
+      "Dial the code|The customer dials your service code and chooses “Check application” from the menu.",
+      "Confirm identity|The system verifies the customer before retrieving the relevant record.",
+      "Show the result|The customer sees the current status and what to do next. If the session expires, they can dial again to check the same request."
+    ],
+    "faq": "Do I need a USSD code before speaking to CRT?",
+    "answer": "No. We can plan the menu and review provider options with you. The provider confirms code availability, network coverage, approval requirements and usage fees.",
+    "related": "api-development-integration"
   }
 };

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {notFound} from "next/navigation";
+import {notFound, permanentRedirect} from "next/navigation";
 import {EngineeringCTA,ServiceIcon} from "@/components/EngineeringUI";
 import {services,serviceFor,servicePath,discuss} from "@/lib/engineering";
 import {guides} from "@/lib/engineering-content";
@@ -9,6 +9,7 @@ import {projects} from "@/lib/projects-data";
 type Props={params:{slug:string}};
 export function generateStaticParams(){return services.map(({slug})=>({slug}));}
 export function generateMetadata({params}:Props){
+  if(params.slug==="ui-ux-design") permanentRedirect("/systems-engineering#services");
   const s=serviceFor(params.slug);
   if(!s)notFound();
   const title=s.title+" in Nigeria | Coast Research Technology";
@@ -17,6 +18,7 @@ export function generateMetadata({params}:Props){
   return {title,description,alternates:{canonical:url},openGraph:{title,description,url,type:"website"}};
 }
 export default async function ServicePage({params}:Props){
+  if(params.slug==="ui-ux-design") permanentRedirect("/systems-engineering#services");
   const s=serviceFor(params.slug);
   if(!s)notFound();
   const guide=guides[s.slug], price=(await getServicePrices())[s.slug], href=discuss(s.slug);

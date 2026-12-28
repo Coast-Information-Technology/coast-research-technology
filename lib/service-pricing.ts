@@ -11,7 +11,7 @@ const local:Prices={
   "business-automation": 3000000,
   "ai-solutions": 3000000,
   "software-maintenance": null,
-  "ui-ux-design": null,
+  "ussd-application-development": null,
   "database-design": null,
   "cloud-infrastructure-deployment": null
 };

@@ -3,7 +3,7 @@ export const services = [
     "slug": "website-development",
     "title": "Website Development",
     "short": "We build websites where visitors can explore your services, see examples of your work and request a quote.",
-    "description": "We build websites that introduce your business, show your work and answer common questions about services, prices and locations. Visitors can contact the right team or request a quote from any device.",
+    "description": "We design and build websites that introduce your business, show your work and answer customers’ questions. We plan the layout and navigation so visitors can find a service and request a quote on any device.",
     "question": "Do you already have a domain, brand identity or website?",
     "projects": [
       "hysync-global",
@@ -16,7 +16,7 @@ export const services = [
     "slug": "web-application-development",
     "title": "Web Application Development",
     "short": "Customers can sign in through a browser to book appointments, make payments and track their requests.",
-    "description": "We build applications people use in a browser. Customers can manage bookings and payments while staff check availability, process requests and follow up from a shared dashboard.",
+    "description": "We include UI/UX design in web application development. We plan and test the steps customers take to book or pay, and build dashboards where staff can manage each request.",
     "question": "Who will use the application and what should they be able to do?",
     "projects": [
       "techedu-solution",
@@ -29,9 +29,19 @@ export const services = [
     "slug": "mobile-app-development",
     "title": "Mobile App Development",
     "short": "We build Android and iOS apps that let customers place orders or field teams record visits and upload photos on the go.",
-    "description": "We design Android and iOS applications for customers and field teams. A delivery driver, for example, can photograph a delivery, capture a signature and send the update when the connection returns.",
+    "description": "We design and build Android and iOS apps. Our UI/UX work starts with tasks people perform on the move, such as photographing a delivery, capturing a signature and sending an update when the connection returns.",
     "question": "Which devices should the app support and where will people use it?",
     "projects": []
+  },
+  {
+    "slug": "ussd-application-development",
+    "title": "USSD Application Development",
+    "short": "Customers dial a short code and follow simple menus to check balances, request services or track applications without mobile data.",
+    "description": "We build phone menus that customers can use on basic phones and smartphones without an internet connection. We connect each menu to your business system so people can check a balance, submit a request or follow up on an application.",
+    "question": "What should customers be able to do when they dial your code, and do you already have a USSD provider?",
+    "projects": [
+      "sharpcredit"
+    ]
   },
   {
     "slug": "business-systems",
@@ -59,8 +69,8 @@ export const services = [
   {
     "slug": "api-development-integration",
     "title": "API Development & Integration",
-    "short": "We connect your software to payment providers, messaging tools and USSD services so transactions update your records automatically.",
-    "description": "We build connections that let applications exchange information. For example, a customer can request a service by dialling a USSD code on a basic phone, and your system can record the request and send a confirmation.",
+    "short": "We connect your software to payment, messaging and other services so your records update without staff retyping information.",
+    "description": "We build connections that let applications exchange information. For example, when a payment provider confirms a transaction, your system can mark the invoice as paid and send a receipt.",
     "question": "Which systems or providers need to exchange information?",
     "projects": [
       "techedu-solution",
@@ -99,14 +109,6 @@ export const services = [
     "projects": [
       "sharpcredit"
     ]
-  },
-  {
-    "slug": "ui-ux-design",
-    "title": "UI/UX Design",
-    "short": "We design screens and test how people move through tasks such as signing up, finding a product or completing checkout.",
-    "description": "We map the steps people take to complete a task, design the screens they need and test a working prototype. This helps your team spot confusing instructions, missing information and unnecessary steps before development.",
-    "question": "Who will use the product and which task should be easier for them?",
-    "projects": []
   },
   {
     "slug": "database-design",

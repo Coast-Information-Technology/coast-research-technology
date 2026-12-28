@@ -1,8 +1,8 @@
 import Link from "next/link";
-import {Globe,AppWindow,Smartphone,LayoutDashboard,Building2,Plug,Workflow,BrainCircuit,Wrench,PenTool,Database,Cloud,ArrowUpRight} from "lucide-react";
+import {Globe,AppWindow,Smartphone,Phone,LayoutDashboard,Building2,Plug,Workflow,BrainCircuit,Wrench,Database,Cloud,ArrowUpRight} from "lucide-react";
 import {services,servicePath,projectEnquiry} from "@/lib/engineering";
 
-const icons=[Globe,AppWindow,Smartphone,LayoutDashboard,Building2,Plug,Workflow,BrainCircuit,Wrench,PenTool,Database,Cloud];
+const icons=[Globe,AppWindow,Smartphone,Phone,LayoutDashboard,Building2,Plug,Workflow,BrainCircuit,Wrench,Database,Cloud];
 export function ServiceIcon({slug}:{slug:string}){
   const Icon=icons[services.findIndex(s=>s.slug===slug)]||AppWindow;
   return <Icon aria-hidden="true" size={21} className="shrink-0 text-purple-700"/>;
