@@ -1,20 +1,17 @@
-// Canvas geometry, lighting, particles and orbit lines adapted from the approved CRT prototype.
+// Transparent canvas sculpture adapted from the approved CRT prototype.
 // Keep frame state outside React so drawing never causes per-frame component renders.
 type Vector = [number, number, number];
 export type CapabilityAnimation = {
-  selectStage: (stage: number) => void;
   togglePlaying: () => void;
   destroy: () => void;
 };
 type Callbacks = {
-  onStage: (stage: number, animate: boolean) => void;
   onPlaying: (playing: boolean) => void;
 };
 
 export function createCapabilityAnimation(
   panel: HTMLDivElement,
   canvas: HTMLCanvasElement,
-  tracks: (HTMLElement | null)[],
   callbacks: Callbacks
 ): CapabilityAnimation | null {
   const context = canvas.getContext('2d');
@@ -83,10 +80,9 @@ export function createCapabilityAnimation(
   }
   function drawShape(i: number, alpha: number) {
     if (alpha < 0.002) return;
-    const cx = w * 0.51 + dx * 35,
-      // Leave the original sculpture room above the captions on narrow panels.
-      cy = h * (w < 480 ? 0.36 : 0.395) + dy * 25,
-      scale = Math.min(w * (w < 480 ? 0.22 : 0.25), h * 0.215);
+    const cx = w * 0.5 + dx * 16,
+      cy = h * 0.5 + dy * 12,
+      scale = Math.min(w * 0.275, h * 0.275);
     let angle = t * 0.28 + dx * 0.45 + (0.3 + i * 0.3),
       tilt = 0.56 + dy * 0.36;
     let palette = [
@@ -96,8 +92,8 @@ export function createCapabilityAnimation(
     ][i];
 
     // Smooth translucent metallic surface: an original kinetic sculpture, rather than a dashboard.
-    const nu = 64,
-      nv = i === 1 ? 12 : 24,
+    const nu = w < 480 ? 44 : 56,
+      nv = i === 1 ? 12 : w < 480 ? 18 : 24,
       vmax = i === 2 ? Math.PI : TAU;
     const faces: { p: Vector[]; z: number; col: number[] }[] = [];
     // Share projected vertices between adjacent faces instead of recomputing them four times.
@@ -164,8 +160,8 @@ export function createCapabilityAnimation(
       ctx.stroke();
     }
     ctx.restore();
-    const bands = i === 2 ? 20 : 30;
-    const points = 80;
+    const bands = i === 2 ? 20 : w < 480 ? 22 : 28;
+    const points = w < 480 ? 52 : 72;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.lineCap = 'round';
@@ -209,76 +205,14 @@ export function createCapabilityAnimation(
       }
       ctx.stroke();
     }
-    // A handful of luminous particles run along the geometry.
-    for (let j = 0; j < 29; j++) {
-      let u = (j * 2.399 + t * 0.23) % TAU,
-        v = i === 2 ? (j * 0.77) % Math.PI : (j * 0.77) % TAU;
-      const p = project(shape(i, u, v, t), angle, tilt),
-        r = 1.25 + Math.max(0, p[2]) * 0.9;
-      ctx.globalAlpha = alpha * (0.35 + Math.max(0, p[2]) * 0.3);
-      ctx.fillStyle = palette[0];
-      ctx.shadowBlur = 7;
-      ctx.shadowColor = palette[1];
-      ctx.beginPath();
-      ctx.arc(cx + p[0] * scale, cy + p[1] * scale, r, 0, TAU);
-      ctx.fill();
-    }
-    ctx.restore();
-  }
-  function drawBackground() {
-    const cx = w * 0.51,
-      cy = h * 0.405,
-      r = Math.min(w, h) * 0.63;
-    let bg = ctx.createRadialGradient(cx, cy, 10, cx, cy, r);
-    bg.addColorStop(0, 'rgba(184,102,229,.16)');
-    bg.addColorStop(0.48, 'rgba(107,52,155,.10)');
-    bg.addColorStop(1, 'rgba(70,20,102,0)');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-    ctx.save();
-    ctx.strokeStyle = 'rgba(230,190,247,.105)';
-    ctx.lineWidth = 0.6;
-    for (let i = 0; i < 3; i++) {
-      ctx.beginPath();
-      ctx.ellipse(
-        cx,
-        cy,
-        Math.min(w * 0.42, 295) - i * 15,
-        h * 0.25 - i * 9,
-        -0.34,
-        0,
-        TAU
-      );
-      ctx.stroke();
-    }
-    for (let i = 0; i < 63; i++) {
-      let z = Math.sin(i * 8.57 + 1.2) * 0.5 + 0.5,
-        x = ((((Math.sin(i * 19.347) * 43758) % 1) + 1) % 1) * w,
-        y = ((((Math.cos(i * 13.713) * 27358) % 1) + 1) % 1) * h * 0.76;
-      ctx.fillStyle = 'rgba(232,195,255,' + (0.06 + z * 0.26) + ')';
-      ctx.beginPath();
-      ctx.arc(x, y, i % 7 === 0 ? 1.4 : 0.65, 0, TAU);
-      ctx.fill();
-    }
     ctx.restore();
   }
 
-  function updateProgress() {
-    tracks.forEach((track, index) => {
-      if (track)
-        track.style.transform =
-          'scaleX(' +
-          (index === active ? (play ? elapsed / interval : 1) : 0) +
-          ')';
-    });
-  }
   function render() {
     if (destroyed || w <= 1 || h <= 1) return;
     ctx.clearRect(0, 0, w, h);
-    drawBackground();
     if (transition < 1) drawShape(previous, 1 - transition);
     drawShape(active, transition);
-    updateProgress();
   }
   function selectStage(stage: number) {
     if (stage < 0 || stage > 2 || !Number.isInteger(stage)) return;
@@ -287,7 +221,6 @@ export function createCapabilityAnimation(
       previous = active;
       active = stage;
       transition = reduce.matches || !play ? 1 : 0;
-      callbacks.onStage(stage, !reduce.matches && play);
     }
     render();
     schedule();
@@ -329,8 +262,7 @@ export function createCapabilityAnimation(
     play = playing;
     if (!play) {
       transition = 1;
-      // Finish a pending caption fade immediately when motion is stopped.
-      callbacks.onStage(active, false);
+      // Preserve a complete sculpture when paused.
     }
     callbacks.onPlaying(play);
     render();
@@ -380,7 +312,6 @@ export function createCapabilityAnimation(
   resize();
 
   return {
-    selectStage,
     togglePlaying: () => setPlaying(!play),
     destroy() {
       destroyed = true;

@@ -8,16 +8,6 @@ export default function HeroSection() {
       <div className={styles.layout}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-            >
-              <path d="M12 2 21 7v10l-9 5-9-5V7l9-5z" />
-              <path d="m3 7 9 5 9-5M12 12v10" />
-            </svg>
             COAST RESEARCH TECHNOLOGY
           </p>
           <h1 id="crt-home-heading" className={styles.heading}>
@@ -48,7 +38,6 @@ export default function HeroSection() {
         <CapabilityMotion />
       </div>
       <div className={styles.footline} aria-label="Our capability model">
-        <strong>How CRT creates value</strong>
         <div>
           <span>Develop Capability</span>
           <span aria-hidden="true">→</span>
