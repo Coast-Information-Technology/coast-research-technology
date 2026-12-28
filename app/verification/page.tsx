@@ -26,6 +26,7 @@ export default function VerificationPage() {
               <span className="text-sm font-bold text-purple-700">0{i+1}</span>
               <h2 className="my-3 text-xl font-semibold">{title}</h2>
               <p className="leading-7 text-slate-700">{body}</p>
+              <a href={"/contact?inquiry=verification&check="+id+"#start-conversation"} className="mt-4 inline-block font-semibold text-purple-800">Ask about this check →</a>
             </article>
           ))}
         </div>

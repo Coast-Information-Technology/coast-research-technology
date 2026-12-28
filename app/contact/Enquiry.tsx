@@ -4,16 +4,9 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import {inbox} from "@/lib/enquiry-routing";
 
-const services: [string,string,number][] = [
-  ["Website","Present your business, services or portfolio and collect enquiries.",200000],
-  ["Web application","Let people sign in, book services or manage accounts online.",2000000],
-  ["Mobile application","Build an app for Android or iOS.",2000000],
-  ["API development and integration","Connect software to payments or other services.",2000000],
-  ["Internal business system","Manage inventory, staff, approvals or reports.",2000000],
-  ["Business process automation","Build a web app to automate tasks such as approvals, reconciliation and reporting.",3000000],
-  ["Improve an existing system","Repair, extend or maintain software you already use.",0],
-  ["Help me decide","Tell us about the problem and we’ll suggest an approach.",0]
-];
+import {services,serviceFor} from "@/lib/engineering";
+import type {Prices} from "@/lib/service-pricing";
+
 const prompts: Record<string,string[]> = {
   training:["Programme of interest","Current experience","Preferred start period"],
   engineering:["When would you like to begin?","Target completion date","Reference website or project (optional)"],
@@ -29,12 +22,15 @@ const prompts: Record<string,string[]> = {
 const input="mt-2 block w-full rounded-lg border border-slate-300 bg-white p-3 font-normal text-slate-950 focus:border-purple-700";
 const money=(value:number)=>"₦"+value.toLocaleString("en-US");
 
-export default function Enquiry({topic,title,example,person}:{person?:string;topic:string;title:string;example?:string}) {
-  const [service,setService]=useState(7);
+export default function Enquiry({topic,title,example,person,prices={},initial,preset}:{prices?:Prices;initial?:string;preset?:string;person?:string;topic:string;title:string;example?:string}) {
+  const [service,setService]=useState(initial||"");
+  const [expanded,expand]=useState(!initial);
+  const [changed,markChanged]=useState(false);
+  const current=serviceFor(service);
   const [state,setState]=useState<"idle"|"sending"|"sent"|"failed">("idle");
   const engineering=topic==="engineering";
-  const minimum=services[service][2];
-  const bands=[200000,500000,1000000,2000000,3000000,5000000,10000000,20000000].filter(n=>n>=minimum);
+  const minimum=prices[service]||0;
+  const bands=Array.from(new Set([minimum,200000,500000,1000000,2000000,3000000,5000000,10000000,20000000])).filter(n=>n>0&&n>=minimum).sort((a,b)=>a-b);
   async function send(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
     if(state==="sending")return;
@@ -42,6 +38,11 @@ export default function Enquiry({topic,title,example,person}:{person?:string;top
     const data=new FormData(form);
     const get=(key:string)=>String(data.get(key)||"").trim();
     const lines:string[]=[];
+    if(engineering){
+      lines.push("Service: "+(current?.title||"Help me decide"),"Service code: "+(current?.slug||"undecided"),
+        "Starting price: "+(minimum?money(minimum):"Assessment"),"Selection: "+(initial&&!changed?"Automatic":"Manual"),
+        "Source: "+(example?"Project · "+example:initial?"/systems-engineering/"+initial:"General enquiry"));
+    }
     data.forEach((value,label)=>{
       if(value&&!["Your name","Email address","Message","consent","website"].includes(label))lines.push(label+": "+value);
     });
@@ -55,7 +56,7 @@ export default function Enquiry({topic,title,example,person}:{person?:string;top
     try{
       const response=await fetch("/enquiries.html",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
       if(!response.ok)throw Error();
-      form.reset();setService(7);setState("sent");
+      form.reset();setService(initial||"");expand(!initial);markChanged(false);setState("sent");
     }catch{setState("failed");}
   }
   if(state==="sent")return <div className="rounded-xl bg-emerald-50 p-6" role="status">
@@ -67,24 +68,33 @@ export default function Enquiry({topic,title,example,person}:{person?:string;top
     <form onSubmit={send} method="post" className="space-y-6">
       <input hidden name="website" autoComplete="off" tabIndex={-1}/>
       {engineering && <fieldset id="project-pricing" className="min-w-0 scroll-mt-24">
-        <legend className="mb-4 leading-7">Choose the closest match. We’ll confirm the scope and price with you before work begins.</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {services.map(([label,description,price],i)=>(
-            <label key={label} className={"flex cursor-pointer items-start gap-3 rounded-xl border p-4 "+(service===i?"border-purple-700 bg-purple-50":"border-slate-200")}>
-              <input type="radio" className="mt-1.5 accent-purple-800" name="Project" checked={service===i} value={label} onChange={()=>setService(i)}/>
-              <span><strong>{label}</strong><span className="my-2 block text-sm leading-6 text-slate-700">{description}</span>
-              <span className="text-sm font-semibold text-purple-800">{price?"From "+money(price):"After assessment"}</span></span>
+        <legend className="mb-4 font-semibold">{expanded?"What would you like to build or improve?":"Your selected service"}</legend>
+        {current&&!expanded&&<div className="rounded-2xl border border-purple-200 bg-purple-50 p-6">
+          <h3 className="text-xl font-bold text-purple-950">{current.title}</h3>
+          <p className="my-3 leading-7">{current.description}</p>
+          <div className="flex flex-wrap justify-between gap-3 font-semibold text-purple-900">
+            <span>{minimum?"From "+money(minimum):"Priced after assessment"}</span>
+            <button type="button" className="underline underline-offset-4" onClick={()=>expand(true)}>Change service ↓</button>
+          </div>
+        </div>}
+        {expanded&&<div className="grid gap-3 sm:grid-cols-2">
+          {[...services,{slug:"",title:"Help me decide",description:"Tell us the problem you want to solve. We’ll help you work out what you need."}].map(item=>(
+            <label key={item.slug} className={"flex cursor-pointer items-start gap-3 rounded-xl border p-4 "+(service===item.slug?"border-purple-700 bg-purple-50":"border-slate-200")}>
+              <input type="radio" className="mt-1.5 accent-purple-800" name="Project" checked={service===item.slug} value={item.title} onChange={()=>{setService(item.slug);markChanged(true);}}/>
+              <span><strong>{item.title}</strong><span className="my-2 block text-sm leading-6 text-slate-700">{item.description}</span>
+              <span className="text-sm font-semibold text-purple-800">{prices[item.slug]?"From "+money(prices[item.slug]!):"After assessment"}</span></span>
             </label>
           ))}
-        </div>
-        <p className="my-5 text-sm leading-6 text-slate-600">Features, integrations and user roles affect cost. Hosting, subscriptions and maintenance may be quoted separately. Most informational websites start in the ₦200,000–₦500,000 range.</p>
+        </div>}
+        <p className="my-5 text-sm leading-6 text-slate-600">Features, integrations and user roles affect cost. Hosting, subscriptions and maintenance may be quoted separately.</p>
         <label className="block font-semibold">Estimated budget
           <select key={service} className={input} name="Budget">
             <option>Not sure yet</option>
             {bands.map((n,i)=><option key={n}>{money(n)+(bands[i+1]?" to under "+money(bands[i+1]):" or more")}</option>)}
           </select>
         </label>
-        <p aria-live="polite" className="mt-2 text-sm text-purple-900">{minimum?services[service][0]+" projects start at "+money(minimum)+".":"We’ll help you estimate the cost."}</p>
+        <p aria-live="polite" className="mt-2 text-sm text-purple-900">{minimum?"Starting price · "+money(minimum)+".":"We’ll help you estimate the cost."}</p>
+        {current&&<label key={service} className="mt-5 block font-semibold">{current.question}<textarea className={input} name={current.question} rows={2} maxLength={450} placeholder="Share what you know so far (optional)"/></label>}
       </fieldset>}
       {topic==="verification" && <p className="rounded-lg bg-purple-50 p-4 leading-7">Tell us what you need to confirm, why you need it and what happened when you tried to verify it. Please leave out the holder’s name, ID photo and certificate number. If we need those details, we’ll email you with instructions for sharing them privately. <Link className="font-semibold underline" href="/verification">Read the verification guide</Link></p>}
       {person && <div className="rounded-xl bg-purple-50 p-5 leading-7"><strong>Introduction request · {person}</strong><p>Tell us about the role or project you have in mind for {person} CRT will check availability and ask whether they would like an introduction. We’ll email you with the next step.</p></div>}
@@ -103,7 +113,7 @@ export default function Enquiry({topic,title,example,person}:{person?:string;top
         {["Your name","Email address","Phone (optional)","Organisation (optional)",...prompts[topic]].map(label=>(
           <label key={label} className="min-w-0 font-semibold">{label}
             <input className={input} name={label} maxLength={100} required={["Your name","Email address"].includes(label)|| (topic==="siwes" && prompts.siwes.includes(label)) || (topic==="introduction" && prompts.introduction.slice(0,4).includes(label)) || (topic==="verification" && prompts.verification.includes(label)) || (topic==="appointment" && prompts.appointment.includes(label))}
-              type={label==="Email address"?"email":label.startsWith("Phone")?"tel":"text"} defaultValue={label.startsWith("Reference")?example:undefined}/>
+              type={label==="Email address"?"email":label.startsWith("Phone")?"tel":"text"} defaultValue={label.startsWith("Reference")?example:label==="Programme of interest"||label==="What needs checking?"?preset:undefined}/>
           </label>
         ))}
       </div>

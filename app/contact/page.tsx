@@ -1,3 +1,6 @@
+import {getServicePrices} from "@/lib/service-pricing";
+import {serviceFor,projectService} from "@/lib/engineering";
+import {diplomas,accelerators} from "@/lib/training-links";
 import {findPerson} from "@/lib/talent";
 import Link from "next/link";
 import { projectBySlug } from "@/lib/projects-data";
@@ -15,12 +18,16 @@ const topics = [
   ["general","General enquiry","Ask a question or get help choosing where to start."]
 ];
 
-export default function Contact({searchParams}: {searchParams:{inquiry?:string;project?:string;person?:string}}) {
-  const [topic,title] = topics.find(([id])=>id===searchParams.inquiry) || topics[topics.length-1];
+export default async function Contact({searchParams}: {searchParams:{inquiry?:string;project?:string;person?:string;type?:string;service?:string;program?:string;check?:string}}) {
+  const [topic,title] = topics.find(([id])=>id===(searchParams.inquiry||searchParams.type)) || topics[topics.length-1];
   const selected=topic==="talent" ? findPerson(searchParams.person) : undefined;
   const person=selected?.status==="Unavailable" ? undefined : selected;
   const heading=person ? "Contact "+person.name+" through CRT" : title;
   const example = topic==="engineering" && searchParams.project ? projectBySlug(searchParams.project)?.name : undefined;
+  const selectedService=topic==="engineering" ? serviceFor(searchParams.service)||serviceFor(example?projectService(searchParams.project!):undefined) : undefined;
+  const prices=topic==="engineering"?await getServicePrices():{};
+  const programme=topic==="training"?[...diplomas,...accelerators].find(([slug])=>slug===searchParams.program)?.[1]:undefined;
+  const check=topic==="verification"?[["certificate","Certificate and skills"],["qr-verification","ID card"],["profile-verification","Student or staff confirmation"],["clients","Client or project reference"]].find(([id])=>id===searchParams.check)?.[1]:undefined;
   return (
     <main id="main-content" className="bg-slate-50 pb-16 pt-20 text-slate-950">
       <header className="bg-purple-950 px-6 py-14 text-white">
@@ -51,7 +58,7 @@ export default function Contact({searchParams}: {searchParams:{inquiry?:string;p
         <section id="start-conversation" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-9">
           <a href="#enquiries" className="text-sm font-semibold text-purple-800">↑ Change topic</a>
           <h2 className="my-4 text-3xl font-semibold">{heading}</h2>
-          <Enquiry key={heading+(example || "")} topic={person?"introduction":topic} title={heading} person={person?.name} example={example}/>
+          <Enquiry key={[heading,example,selectedService?.slug,programme,check].join(":")} initial={selectedService?.slug} prices={prices} preset={programme||check} topic={person?"introduction":topic} title={heading} person={person?.name} example={example}/>
         </section>
         <section id="contact-options" className="scroll-mt-24 py-12">
           <h2 className="text-3xl font-semibold">Speak with us directly</h2>

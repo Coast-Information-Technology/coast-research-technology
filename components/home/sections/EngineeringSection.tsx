@@ -1,15 +1,7 @@
 import Link from "next/link";
 import { SectionHeading } from "../HomeUI";
 
-const services = [
-  ["Websites, Applications & Software Systems", "We create professional websites, mobile and web applications, customer portals, management dashboards, and complete business platforms."],
-  ["Business Automation & Workflows", "We build systems that handle routine tasks such as bookings, approvals, payments, reporting, and business operations—with less manual work."],
-  ["USSD Solutions", "We build services that let people access information, submit requests, and complete supported transactions using mobile short codes without internet access."],
-  ["APIs & Systems Integration", "We connect software with banks, payment providers, communication services, and other platforms so operations and information work together securely."],
-  ["Data & Systems Architecture", "We design how information, databases, business rules, and software components work together in reliable systems."],
-  ["Cloud, Infrastructure & Deployment", "We configure and deploy the environments in which applications run and support their security, availability, and growth."],
-  ["System Maintenance & Technical Support", "We supervise running systems, investigate problems, resolve technical incidents, maintain integrations, and improve applications over time."],
-] as const;
+import {ServiceCards} from "@/components/EngineeringUI";
 
 const featured = [
   {title:"Asancha",sector:"Property technology · Intelligent platform",lead:"AI-Powered Property Sourcing. Transparent, Intelligent Reviews.",description:"An AI-powered property ecosystem connecting owners, agents, sellers, investors and service providers. It brings together on-market, off-market and below-market-value opportunities, intelligent matching, transparent property reviews, verification, investment analysis and coordinated transactions.",focus:"Intelligent sourcing, transparent reviews, stakeholder collaboration, investment intelligence and verified property workflows.",slug:"asancha"},
@@ -23,9 +15,8 @@ export default function EngineeringSection() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Systems engineering" title="We Build Complete Technology Systems That Solve Real Problems." description="Every organization has different needs. CRT designs, builds, connects, and supports complete software solutions—from websites and business applications to intelligent platforms that coordinate complex operations." />
         <h3 className="mb-5 text-xl font-semibold text-slate-950">What we engineer</h3>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {services.map(([title, description]) => <article key={title} className="rounded-xl border border-slate-200 bg-white p-6"><h4 className="font-semibold text-slate-950">{title}</h4><p className="mt-3 text-sm leading-7 text-slate-700">{description}</p></article>)}
-        </div>
+        <ServiceCards compact/>
+        <p className="mt-5 text-sm leading-6 text-slate-700">Our work also covers USSD services, database design, cloud infrastructure and deployment.</p>
         <div className="mt-7"><Link href="/systems-engineering" className="font-semibold text-purple-800 hover:underline">Explore Systems Engineering <span aria-hidden="true">→</span></Link></div>
         <div className="mt-14 border-t border-slate-200 pt-10">
           <h3 className="text-2xl font-bold text-slate-950">Different Challenges. Purpose-Built Solutions.</h3>

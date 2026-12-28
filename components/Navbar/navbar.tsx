@@ -1,68 +1,87 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown, User, ArrowRight, GraduationCap } from "lucide-react";
 import { disableNavWithFooter, matchPath } from "@/utils/disableNavWithFooter";
 
-const links = [
-  { label: "Home", href: "/" },
-  { label: "About CRT", href: "/about" },
-  { label: "Programs", href: "/training" },
-  { label: "Systems Engineering", href: "/systems-engineering" },
-  { label: "Projects", href: "/projects" },
-  { label: "Talent", href: "/talent" },
-  { label: "Verification", href: "/verify" },
-] as const;
+import {services,servicePath,projectEnquiry} from "@/lib/engineering";
+import {diplomas,accelerators} from "@/lib/training-links";
+import {ServiceIcon} from "@/components/EngineeringUI";
+import css from "./navigation.module.css";
 
-export function Navbar() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    if (!open) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
-  }, [open]);
-
-  if (pathname && matchPath(pathname, disableNavWithFooter)) return null;
-  const isCurrent = (href: string) => href === pathname || (href !== "/" && !!pathname?.startsWith(href + "/"));
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md">
-      <a href="#main-content" className="sr-only absolute left-4 top-3 z-[60] rounded bg-purple-900 px-4 py-2 text-white focus:not-sr-only">
-        Skip to main content
-      </a>
-      <nav aria-label="Primary navigation" className="mx-auto flex min-h-[80px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="Coast Research Technology home" className="flex shrink-0 items-center gap-3 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700">
-          <Image src="/logoCoast.png" alt="" width={46} height={46} className="h-11 w-11 object-contain" priority />
-          <span className="max-w-[200px] text-sm font-bold leading-tight tracking-wide text-slate-950 sm:text-base">COAST RESEARCH<br />TECHNOLOGY</span>
-        </Link>
-        <div className="hidden items-center gap-0.5 xl:flex">
-          {links.map(({ label, href }) => (
-            <Link key={href} href={href} aria-current={isCurrent(href) ? "page" : undefined}
-              className={`rounded-md px-2.5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700 ${isCurrent(href) ? "bg-purple-50 text-purple-900" : "text-slate-800 hover:bg-slate-100 hover:text-purple-900"}`}>
-              {label}
-            </Link>
-          ))}
-          <Link href="/contact" aria-current={isCurrent("/contact") ? "page" : undefined} className="ml-2 whitespace-nowrap rounded-md bg-purple-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-purple-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700">Contact CRT</Link>
-        </div>
-        <button type="button" aria-controls="crt-mobile-navigation" aria-expanded={open} aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setOpen((value) => !value)}
-          className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-slate-300 text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700 xl:hidden">
-          {open ? <X aria-hidden="true" size={24} /> : <Menu aria-hidden="true" size={24} />}
-        </button>
-      </nav>
-      {open && <div id="crt-mobile-navigation" className="max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 shadow-lg xl:hidden">
-        <nav aria-label="Mobile navigation" className="mx-auto flex max-w-7xl flex-col gap-1">
-          {links.map(({ label, href }) => <Link key={href} href={href} aria-current={isCurrent(href) ? "page" : undefined} onClick={() => setOpen(false)} className={`rounded-md px-4 py-3 text-base font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 ${isCurrent(href) ? "bg-purple-50 text-purple-900" : "text-slate-900 hover:bg-slate-100"}`}>{label}</Link>)}
-          <Link href="/contact" onClick={() => setOpen(false)} className="mt-2 rounded-md bg-purple-800 px-4 py-3 text-center font-semibold text-white">Contact CRT</Link>
-        </nav>
-      </div>}
-    </header>
-  );
+const engineering=services.map(s=>[servicePath(s.slug),s.title,s.slug]);
+const courses=(list:string[][])=>list.map(([slug,title])=>["/training/"+slug,title]);
+const menus:Record<string,{heading:string;links:string[][]}[]>={
+ Engineering:[
+  {heading:"Applications & platforms",links:engineering.slice(0,5)},
+  {heading:"Integration, intelligence & support",links:[...engineering.slice(5),["/systems-engineering","All engineering services →"],["/projects","View projects →"]]}],
+ Training:[
+  {heading:"Professional programmes · 7 months",links:courses(diplomas)},
+  {heading:"Accelerators · 3 months",links:[...courses(accelerators),["/training/it-siwes","IT & SIWES"],["/training#admissions-heading","Admissions"],["/training#faqs","Training FAQs"],["/training","Explore all training →"]]}],
+ About:[{heading:"",links:[["/about","About CRT"],["/about#philosophy","Our philosophy"],["/systems-engineering#approach","How we work"],["/contact?inquiry=partnership#start-conversation","Partnerships"],["/contact","Contact CRT"],["/contact#appointments","Appointments"],["/contact#location","Visit CRT"]]}],
+ Account:[{heading:"",links:[["/login","Log in"],["/register","Create an account"]]}]
+};
+const paths:Record<string,string>={Home:"/",Engineering:"/systems-engineering",Projects:"/projects",Training:"/training",Talent:"/talent",Verify:"/verify",About:"/about","Contact CRT":"/contact"};
+export function Navbar(){
+ const pathname=usePathname();
+ const [panel,setPanel]=useState("");
+ const [mobile,setMobile]=useState(false);
+ const timer=useRef<number>();
+ const root=useRef<HTMLElement>(null);
+ const toggle=useRef<HTMLButtonElement>(null);
+ const cancel=()=>window.clearTimeout(timer.current);
+ const close=()=>{cancel();setPanel("");setMobile(false)};
+ const hover=(name:string)=>{
+   cancel();
+   if(window.matchMedia("(min-width:1024px) and (hover:hover)").matches)
+     timer.current=window.setTimeout(()=>setPanel(name),name?180:250);
+ };
+ useEffect(()=>{close();return cancel},[pathname]);
+ useEffect(()=>{
+   const media=window.matchMedia("(min-width:1024px)");
+   const outside=(e:Event)=>{if(!root.current?.contains(e.target as Node))close()};
+   const escape=(e:KeyboardEvent)=>{
+    if(e.key!=="Escape")return;
+    if(panel){cancel();document.getElementById("nav-"+panel)?.focus();setPanel("")}
+    else if(mobile){close();toggle.current?.focus()}
+   };
+   media.addEventListener("change",close);
+   document.addEventListener("keydown",escape);
+   document.addEventListener("focusin",outside);
+   document.addEventListener("pointerdown",outside);
+   return ()=>{media.removeEventListener("change",close);document.removeEventListener("keydown",escape);document.removeEventListener("focusin",outside);document.removeEventListener("pointerdown",outside)};
+ },[panel,mobile]);
+ if(pathname&&matchPath(pathname,disableNavWithFooter))return null;
+ const active=(url:string)=>pathname===url||(url!=="/"&&pathname?.startsWith(url+"/"));
+ return <>
+ {(mobile||panel)&&<div aria-hidden className="fixed inset-0 z-40 bg-slate-950/20" onClick={close}/>}
+ <header ref={root} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white shadow-sm" onMouseLeave={()=>hover("")}>
+ <a href="#main-content" onClick={close} className="sr-only focus:not-sr-only">Skip to main content</a>
+ <nav className={css.bar} aria-label="Primary navigation">
+ <Link href="/" onClick={close} onMouseEnter={()=>hover("")} aria-label="Coast Research Technology home" className={css.brand}>
+ <Image src="/logoCoast.png" alt="" width={44} height={44} priority/><span>COAST RESEARCH<br/>TECHNOLOGY</span></Link>
+ <button className={css.mobile} ref={toggle} aria-label={mobile?"Close menu":"Open menu"} aria-expanded={mobile} aria-controls="main-menu" onClick={()=>{setPanel("");setMobile(!mobile)}}>{mobile?<X/>:<Menu/>}</button>
+ <div className={css.items} data-show={mobile} id="main-menu">
+ {["Home","Engineering","Projects","Training","Talent","Verify","About","Contact CRT","Account"].map(name=>{
+ const groups=menus[name],url=paths[name],expanded=panel===name,wide=groups?.length===2,tech=name==="Engineering";
+ if(!groups)return <Link key={name} href={url} aria-current={pathname===url?"page":undefined} data-active={active(url)} onMouseEnter={()=>hover("")} onClick={close} className={url==="/"||url==="/contact"?css.mobile:css.simple}>{name}</Link>;
+ return <div key={name} className={wide?css.wide:css.small} onMouseEnter={()=>hover(name)}>
+ <button id={"nav-"+name} aria-expanded={expanded} data-active={active(url)} aria-controls={"menu-"+name} className={name==="Account"?css.account:css.simple} onClick={()=>{cancel();setPanel(expanded?"":name)}}>
+ {name==="Account"&&<User size={16}/>}{name}<ChevronDown size={14} className={expanded?"rotate-180":""}/></button>
+ <div id={"menu-"+name} className={css.dropdown} hidden={!expanded} onMouseEnter={cancel}>
+ {groups.map(group=><div key={group.heading}>
+ {group.heading&&<p>{group.heading}</p>}
+ {group.links.map(([href,label,slug])=><Link key={href} href={href} onClick={close} aria-current={pathname===href?"page":undefined}>{slug?<ServiceIcon slug={slug}/>:href.startsWith("/training/")?<GraduationCap size={19} className="text-purple-700"/>:null}{label}</Link>)}
+ </div>)}
+ {wide&&<aside><small>{tech?"Featured project":"Training guidance"}</small>
+ <strong>{tech?"Asancha":"Which course fits your goals?"}</strong>
+ <span>{tech?"AI-powered property sourcing. Transparent, intelligent review.":"Tell us what you want to learn and how much experience you have. We’ll help you choose a programme."}</span>
+ <Link href={tech?"/projects/asancha":"/contact?inquiry=training#start-conversation"} onClick={close}>{tech?"Explore Asancha":"Talk to admissions"} <ArrowRight size={16}/></Link></aside>}
+ </div></div>
+ })}
+ <Link href={projectEnquiry} className={css.action} onMouseEnter={()=>hover("")} onClick={close}>Discuss a Project <ArrowRight size={16}/></Link>
+ </div></nav></header></>
 }

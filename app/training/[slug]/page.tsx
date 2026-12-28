@@ -33,7 +33,7 @@ function ListSection({ eyebrow, title, items, id }: { eyebrow: string; title: st
 export default function ProgramPage({ params }: Props) {
   const program = programBySlug[params.slug];
   if (!program) notFound();
-  const inquiry = `/contact?type=training&program=${encodeURIComponent(program.slug)}`;
+  const inquiry = `/contact?inquiry=training&program=${encodeURIComponent(program.slug)}#start-conversation`;
   const url = `${base}/training/${program.slug}`;
   const breadcrumb = {
     "@context":"https://schema.org", "@type":"BreadcrumbList",

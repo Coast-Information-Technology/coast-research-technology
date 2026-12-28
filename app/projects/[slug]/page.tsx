@@ -1,3 +1,4 @@
+import {projectServices,projectService,servicePath,discuss} from "@/lib/engineering";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,7 +50,8 @@ export default function ProjectDetailPage({params}:PageProps){
           {project.disclosure && <p className="mt-4 text-sm leading-7 text-slate-600">{project.disclosure}</p>}
         </section>
         {related.length>0 && <section className="mt-16" aria-labelledby="related-title"><h2 id="related-title" className="text-2xl font-bold">Explore related projects</h2><div className="mt-6 grid gap-4 md:grid-cols-3">{related.map(p=><Link className="rounded-xl border border-slate-200 p-5 hover:border-purple-500 hover:bg-purple-50" key={p.slug} href={`/projects/${p.slug}`}><h3 className="font-semibold">{p.name}</h3><p className="mt-2 text-sm leading-6 text-slate-700">{p.headline}</p><span className="mt-4 block font-semibold text-purple-800">View project →</span></Link>)}</div></section>}
-        <div className="mt-16 rounded-2xl bg-slate-950 p-8 text-white md:flex md:items-center md:justify-between md:gap-6"><div><h2 className="text-2xl font-bold">Need a system built for your organization?</h2><p className="mt-3 leading-7 text-slate-200">Talk to CRT about architecture, custom applications, automation, integrations, and ongoing technical support.</p></div><Link href={`/contact?inquiry=engineering&project=${project.slug}#start-conversation`} className="mt-6 inline-flex shrink-0 rounded-lg bg-white px-6 py-3 font-semibold text-slate-950 hover:bg-purple-100 md:mt-0">Discuss a project →</Link></div>
+        <section className="mt-12"><h2 className="text-2xl font-semibold">Related engineering services</h2><div className="mt-4 flex flex-wrap gap-3">{projectServices(project.slug).map(s=><Link className="rounded-full bg-purple-50 px-4 py-2 font-semibold text-purple-900" key={s.slug} href={servicePath(s.slug)}>{s.title} →</Link>)}</div></section>
+        <div className="mt-16 rounded-2xl bg-slate-950 p-8 text-white md:flex md:items-center md:justify-between md:gap-6"><div><h2 className="text-2xl font-bold">Need a system built for your organization?</h2><p className="mt-3 leading-7 text-slate-200">Talk to CRT about architecture, custom applications, automation, integrations, and ongoing technical support.</p></div><Link href={discuss(projectService(project.slug)||"",project.slug)} className="mt-6 inline-flex shrink-0 rounded-lg bg-white px-6 py-3 font-semibold text-slate-950 hover:bg-purple-100 md:mt-0">Discuss a similar project →</Link></div>
       </div>
     </main>
   );

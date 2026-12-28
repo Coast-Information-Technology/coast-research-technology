@@ -24,7 +24,7 @@ const differentiators = [
 ];
 const pathways = [
   { name:"Professional / PRO Programmes", desc:"Comprehensive, system-level training that builds technical and professional capability.", note:"Typically seven months." },
-  { name:"Sandwich / Accelerator Tracks", desc:"Focused pathways in defined technical areas, including frontend and backend development.", note:"Previously discussed as three-month tracks." },
+  { name:"Sandwich / Accelerator Tracks", desc:"Focused pathways in defined technical areas, including frontend and backend development.", note:"Three months of practical training." },
   { name:"Advanced Project Lab", desc:"Supervised project implementation, integration, technical reviews and delivery practice after core training.", note:"Additional two to three months where applicable." },
   { name:"Advanced Labs — Future", desc:"A planned expansion across System Architecture, AI Systems, Security, and Infrastructure.", note:"Future programme; not currently advertised as open for enrolment." },
 ];
@@ -55,7 +55,7 @@ const faqs = [
   ["Is training online or physical?", "CRT's established format is physical, instructor-led and hands-on training in Ibadan."],
   ["Do I need a laptop?", "Yes. A personal laptop is required for the practical programmes."],
   ["Do I need previous experience?", "Entry requirements depend on the chosen programme and level. Contact CRT admissions for a suitability assessment."],
-  ["How long do programmes last?", "Professional PRO programmes are generally seven months; focused accelerator pathways were discussed as three months. An Advanced Project Lab may follow where applicable."],
+  ["How long do programmes last?", "Professional PRO programmes are generally seven months; focused accelerators take three months. An Advanced Project Lab may follow where applicable."],
   ["Can I pay in instalments?", "Available instalment arrangements vary by programme and management's current admissions policy. Please confirm the fee and payment plan with admissions."],
   ["Will I build projects?", "Yes. Practical exercises, supervised implementation and project work are central to CRT's learning approach."],
   ["Will I receive a certificate?", "A certificate of completion is issued subject to meeting the programme's completion and institutional requirements."],
@@ -115,6 +115,8 @@ export default function TrainingPage() {
     <section id="programmes" className="scroll-mt-24 bg-slate-50 px-6 py-20 lg:px-8" aria-labelledby="programmes-heading"><div className="mx-auto max-w-7xl">
       <Heading id="programmes-heading" label="05 · Programmes Designed Around Capability" title="Explore Six Professional Training Programmes" description="Each pathway connects technical understanding with the practical problems, systems and evidence that shape professional capability." />
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{programs.map(program=><article key={program.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-7"><p className="text-xs font-bold uppercase tracking-[.16em] text-purple-800">Professional / PRO</p><h3 className="mt-3 text-2xl font-semibold">{program.title}</h3><p className="mt-3 flex-1 leading-relaxed text-slate-700">{program.intro}</p><p className="mt-5 text-sm font-medium text-slate-600">{trainingPolicy.professionalDuration} · Physical training · Personal laptop required</p><Link href={`/training/${program.slug}`} className="mt-6 font-semibold text-purple-800 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">Explore {program.title} →</Link></article>)}</div>
+      <h3 className="mb-5 mt-10 text-2xl font-semibold">Accelerators and industrial training</h3>
+      <div className="grid gap-4 md:grid-cols-3">{[["frontend-development","Frontend Development"],["backend-development","Backend Development"],["it-siwes","IT / SIWES"]].map(([slug,label])=><Link key={slug} className="rounded-xl border border-purple-200 bg-white p-6 font-semibold text-purple-800" href={"/training/"+slug}>{label} →</Link>)}</div>
       <p className="mt-8 text-sm text-slate-700">Data Analytics and Data Science & AI are distinct programmes within CRT's wider Data Intelligence and AI capability group.</p>
     </div></section>
 
@@ -137,13 +139,13 @@ export default function TrainingPage() {
     <section className="bg-slate-50 px-6 py-20 lg:px-8" aria-labelledby="admissions-heading"><div className="mx-auto max-w-7xl"><Heading id="admissions-heading" label="09 · Admissions and Enrollment" title="Begin Your Capability Development Journey" description="Choose a programme, understand its requirements and ask CRT admissions about the applicable intake, fees and application process." />
       <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">{admissions.map(([name,value],i)=><li className="rounded-lg border border-slate-200 bg-white p-5" key={name}><span className="text-sm font-bold text-purple-800">{String(i+1).padStart(2,"0")}</span><h3 className="mt-3 font-semibold">{name}</h3><p className="mt-3 text-sm leading-relaxed text-slate-700">{value}</p></li>)}</ol>
       <p className="mt-7 text-sm text-slate-700">Intake dates, programme prices, schedules, instalments and enrollment availability are controlled by current CRT programme records.</p>
-      <div className="mt-7"><CTA href="/contact?type=training">Make a Training Inquiry</CTA></div>
+      <div className="mt-7"><CTA href="/contact?inquiry=training#start-conversation">Make a Training Inquiry</CTA></div>
     </div></section>
 
-    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8" aria-labelledby="faqs-heading"><Heading id="faqs-heading" label="10 · Frequently Asked Questions" title="Training Questions, Answered" />
+    <section id="faqs" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8" aria-labelledby="faqs-heading"><Heading id="faqs-heading" label="10 · Frequently Asked Questions" title="Training Questions, Answered" />
       <div className="grid gap-3 md:grid-cols-2">{faqs.map(([question,answer])=><details key={question} className="group rounded-lg border border-slate-200 bg-white p-5"><summary className="cursor-pointer list-item rounded font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">{question}</summary><p className="mt-4 leading-relaxed text-slate-700">{answer}</p></details>)}</div>
     </section>
 
-    <section className="bg-slate-950 px-6 py-20 text-white lg:px-8" aria-labelledby="final-heading"><div className="mx-auto max-w-7xl"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-200">11 · Next Step</p><h2 id="final-heading" className="mt-4 text-3xl font-semibold md:text-5xl">Build Capability. Build Real Systems. Create Your Future.</h2><p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-200">Whether you want to begin in technology, deepen your technical skills or learn to build your own solutions, CRT provides a structured environment for practice, implementation and professional growth.</p><div className="mt-8 flex flex-wrap gap-4"><Link href="#programmes" className="rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100">Explore Programmes →</Link><Link href="/contact?type=training" className="rounded-md border border-white/50 px-6 py-3 font-semibold hover:bg-white/10">Contact Admissions →</Link></div></div></section>
+    <section className="bg-slate-950 px-6 py-20 text-white lg:px-8" aria-labelledby="final-heading"><div className="mx-auto max-w-7xl"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-200">11 · Next Step</p><h2 id="final-heading" className="mt-4 text-3xl font-semibold md:text-5xl">Build Capability. Build Real Systems. Create Your Future.</h2><p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-200">Whether you want to begin in technology, deepen your technical skills or learn to build your own solutions, CRT provides a structured environment for practice, implementation and professional growth.</p><div className="mt-8 flex flex-wrap gap-4"><Link href="#programmes" className="rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100">Explore Programmes →</Link><Link href="/contact?inquiry=training#start-conversation" className="rounded-md border border-white/50 px-6 py-3 font-semibold hover:bg-white/10">Contact Admissions →</Link></div></div></section>
   </main>;
 }

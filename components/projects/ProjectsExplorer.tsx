@@ -1,5 +1,6 @@
 "use client";
 
+import {services,projectServices} from "@/lib/engineering";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { projects, type ProjectCategory } from "@/lib/projects-data";
@@ -15,6 +16,7 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
   const safeCategory: Category = categoryOptions.some(c=>c.value===initialCategory) ? initialCategory as Category : "all";
   const [category, setCategory] = useState<Category>(safeCategory);
   const [industry, setIndustry] = useState("all");
+  const [service,setService] = useState("all");
   const [kind, setKind] = useState("all");
   const [query, setQuery] = useState("");
   const industries = Array.from(new Set(projects.map(p=>p.industry))).sort();
@@ -22,9 +24,10 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
   const visible = useMemo(() => projects.filter(p =>
     (category === "all" || p.relationship === category) &&
     (industry === "all" || p.industry === industry) &&
+    (service === "all" || projectServices(p.slug).some(s=>s.slug===service)) &&
     (kind === "all" || p.solutionType === kind) &&
     (p.name + " " + p.summary + " " + p.headline + " " + p.industry).toLowerCase().includes(query.trim().toLowerCase())
-  ), [category, industry, kind, query]);
+  ), [category, industry, kind, service, query]);
 
   return (
     <section id="crt-coast-systems" aria-labelledby="projects-explorer-title" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-12 lg:px-8">
@@ -35,7 +38,7 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
       <div className="mt-7 flex flex-wrap gap-2" role="group" aria-label="Project categories">
         {categoryOptions.map(option => <button type="button" key={option.value} onClick={()=>setCategory(option.value)} aria-pressed={category===option.value} className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 ${category===option.value?"border-purple-800 bg-purple-800 text-white":"border-slate-300 bg-white text-slate-800 hover:border-purple-600 hover:bg-purple-50"}`}>{option.label}</button>)}
       </div>
-      <div className="mt-6 grid gap-4 rounded-xl bg-slate-50 p-5 md:grid-cols-3">
+      <div className="mt-6 grid gap-4 rounded-xl bg-slate-50 p-5 md:grid-cols-2 lg:grid-cols-4">
         <label className="block text-sm font-semibold text-slate-800">Search projects
           <input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="e.g. lending, learning, AI" className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700" />
         </label>
@@ -43,6 +46,11 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
           <select value={industry} onChange={e=>setIndustry(e.target.value)} className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">
             <option value="all">All industries</option>
             {industries.map(x=><option key={x} value={x}>{x}</option>)}
+          </select>
+        </label>
+        <label className="block text-sm font-semibold text-slate-800">Engineering service
+          <select className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-950" value={service} onChange={e=>setService(e.target.value)}>
+            <option value="all">All services</option>{services.map(s=><option key={s.slug} value={s.slug}>{s.title}</option>)}
           </select>
         </label>
         <label className="block text-sm font-semibold text-slate-800">Solution type
@@ -61,7 +69,7 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
       ) : category === "student" ? (
         <div className="mt-7 rounded-xl border border-slate-200 bg-white p-8"><h3 className="text-lg font-semibold">Student project evidence is being prepared</h3><p className="mt-3 text-slate-700">We will publish selected student implementations when the work and publication permissions have been reviewed.</p><Link className="mt-5 inline-block font-semibold text-purple-800 hover:underline" href="/training">Explore CRT training →</Link></div>
       ) : visible.length === 0 ? (
-        <div className="mt-7 rounded-xl border border-slate-200 p-8"><h3 className="font-semibold">No projects match these filters</h3><p className="mt-2 text-slate-700">Try a broader search or another industry.</p><button onClick={()=>{setCategory("all");setIndustry("all");setKind("all");setQuery("");}} className="mt-4 font-semibold text-purple-800 hover:underline">Clear filters</button></div>
+        <div className="mt-7 rounded-xl border border-slate-200 p-8"><h3 className="font-semibold">No projects match these filters</h3><p className="mt-2 text-slate-700">Try a broader search or another industry.</p><button onClick={()=>{setCategory("all");setIndustry("all");setService("all");setKind("all");setQuery("");}} className="mt-4 font-semibold text-purple-800 hover:underline">Clear filters</button></div>
       ) : (
         <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {visible.map(project=>(
