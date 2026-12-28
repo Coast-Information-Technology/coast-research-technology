@@ -28,7 +28,7 @@ export default function DemoScanner({initial}:{initial?:string}){
         const source=video.current;
         source.srcObject=stream;
         await source.play();
-        async function read(){
+        const read=async ():Promise<void>=>{
           if(closed)return;
           try{
             const [hit]=await reader.detect(source);
@@ -41,7 +41,7 @@ export default function DemoScanner({initial}:{initial?:string}){
             }
             timer=window.setTimeout(read,300);
           }catch{if(!closed){setActive(false);setNotice(fallback);}}
-        }
+        };
         await read();
       }catch{if(!closed){setActive(false);setNotice("Camera scanning is unavailable. "+fallback);}}
     }
