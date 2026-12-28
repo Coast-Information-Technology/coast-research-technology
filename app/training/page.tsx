@@ -23,10 +23,9 @@ const differentiators = [
   { title:"Professional and Independent Capability", desc:"Develop transferable ability for professional work, independent delivery, entrepreneurship and original products." },
 ];
 const pathways = [
-  { name:"Professional / PRO Programmes", desc:"Comprehensive, system-level training that builds technical and professional capability.", note:"Typically seven months." },
-  { name:"Sandwich / Accelerator Tracks", desc:"Focused pathways in defined technical areas, including frontend and backend development.", note:"Three months of practical training." },
-  { name:"Advanced Project Lab", desc:"Supervised project implementation, integration, technical reviews and delivery practice after core training.", note:"Additional two to three months where applicable." },
-  { name:"Advanced Labs — Future", desc:"A planned expansion across System Architecture, AI Systems, Security, and Infrastructure.", note:"Future programme; not currently advertised as open for enrolment." },
+  { name:"Professional Programmes", desc:"Start with the foundations of your chosen field and work towards a project you can demonstrate and explain.", note:"7 months", href:"#programmes", link:"Compare professional programmes" },
+  { name:"Accelerator Programmes", desc:"Focus on one part of web development. Build the screens people use in Frontend Development or the services behind them in Backend Development.", note:"3 months", href:"#accelerators", link:"Compare accelerator programmes" },
+  { name:"Industrial Training (IT/SIWES)", desc:"Complete your industrial attachment through practical training, supervised assignments and project work. Check the requirements against your school’s placement dates.", note:"Confirm your placement period with admissions", href:"/training/it-siwes", link:"Check IT/SIWES requirements" },
 ];
 const lifecycle = [
   ["Understand","Learn core concepts, why they matter, and how they shape system behaviour."],
@@ -55,7 +54,7 @@ const faqs = [
   ["Is training online or physical?", "CRT's established format is physical, instructor-led and hands-on training in Ibadan."],
   ["Do I need a laptop?", "Yes. A personal laptop is required for the practical programmes."],
   ["Do I need previous experience?", "Entry requirements depend on the chosen programme and level. Contact CRT admissions for a suitability assessment."],
-  ["How long do programmes last?", "Professional PRO programmes are generally seven months; focused accelerators take three months. An Advanced Project Lab may follow where applicable."],
+  ["How long do programmes last?", "Professional programmes run for seven months. Accelerator programmes run for three months. An Advanced Project Lab may follow where applicable."],
   ["Can I pay in instalments?", "Available instalment arrangements vary by programme and management's current admissions policy. Please confirm the fee and payment plan with admissions."],
   ["Will I build projects?", "Yes. Practical exercises, supervised implementation and project work are central to CRT's learning approach."],
   ["Will I receive a certificate?", "A certificate of completion is issued subject to meeting the programme's completion and institutional requirements."],
@@ -94,16 +93,28 @@ export default function TrainingPage() {
       </div>
     </section>
 
-    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8" aria-labelledby="difference-title">
-      <Heading id="difference-title" label="02 · Why CRT Training Is Different" title="We Don't Just Teach You to Code. We Teach You to Build Real Systems." description="Technology training should develop understanding, judgment, technical discipline and the ability to solve meaningful problems—not simply familiarity with tools." />
+    <section className="mx-auto max-w-7xl scroll-mt-20 px-6 py-20 lg:px-8" id="why-crt" aria-labelledby="difference-title">
+      <Heading id="difference-title" label="02 · Why Train With CRT?" title="Learn from the team that builds real systems." description="At Coast Research Technology, we design, build and maintain applications for clients in Nigeria and the United Kingdom. From our base in Ibadan, we can work with organisations anywhere in the world. Our instructors bring that experience into the classroom." />
+      <p className="mb-6 max-w-3xl leading-7 text-slate-700">Think about a booking system. What happens if two people choose the same slot, or a payment goes through but the booking fails? You learn to ask questions like these, test your ideas and explain how your solution works.</p>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">{differentiators.map(item=><article key={item.title} className="rounded-lg border border-slate-200 bg-slate-50 p-6"><h3 className="text-xl font-semibold">{item.title}</h3><p className="mt-4 leading-relaxed text-slate-700">{item.desc}</p></article>)}</div>
-      <p className="mt-8 text-lg font-semibold text-purple-900">CRT's emphasis is capability—not merely course completion.</p>
+      <Link href="/projects" className="mt-8 inline-block font-semibold text-purple-800 hover:underline">Explore our engineering projects →</Link>
     </section>
 
     <section className="bg-purple-50 px-6 py-20 lg:px-8" aria-labelledby="pathways-heading"><div className="mx-auto max-w-7xl">
-      <Heading id="pathways-heading" label="03 · Training Pathways" title="Different Starting Points. One Capability-First Philosophy." description="CRT offers pathways for learners with different goals, experience levels and technical ambitions. The depth and availability of each pathway depend on its approved programme configuration."/>
-      <div className="grid gap-4 md:grid-cols-2">{pathways.map(path=><article key={path.name} className="rounded-lg border border-purple-100 bg-white p-7"><h3 className="text-xl font-semibold">{path.name}</h3><p className="mt-3 text-slate-700">{path.desc}</p><p className="mt-4 text-sm font-medium text-purple-900">{path.note}</p></article>)}</div>
-      <p className="mt-6 text-sm text-slate-700">Specific programme duration, tuition, cohorts and intake details are confirmed by CRT admissions.</p>
+      <Heading id="pathways-heading" label="03 · Training Pathways" title="Which training path fits your goals?" description="Choose a full programme, focus on one skill or complete your industrial training with us."/>
+      <div className="grid gap-5 lg:grid-cols-3">{pathways.map(path=>(
+        <article key={path.name} className="flex flex-col rounded-xl border border-purple-100 bg-white p-6">
+          <h3 className="text-xl font-semibold">{path.name}</h3>
+          <p className="mt-2 text-sm font-medium text-purple-900">{path.note}</p>
+          <p className="mb-5 mt-3 leading-7 text-slate-700">{path.desc}</p>
+          <Link className="mt-auto font-semibold text-purple-800 hover:underline" href={path.href}>{path.link} →</Link>
+        </article>
+      ))}</div>
+      <div className="mt-7 rounded-xl border border-purple-200 bg-white p-6">
+        <h3 className="text-xl font-semibold">After core training · Advanced Project Lab</h3>
+        <p className="mt-3 max-w-4xl leading-7 text-slate-700">Some programmes offer an additional two to three months of supervised project work. You’ll practise planning, building, testing and presenting a working solution. Ask admissions about eligibility and fees for your programme.</p>
+        <Link className="mt-4 inline-block font-semibold text-purple-800 hover:underline" href="/contact?inquiry=training#start-conversation">Talk to admissions →</Link>
+      </div>
     </div></section>
 
     <section id="learning-model" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8" aria-labelledby="learning-heading">
@@ -114,9 +125,9 @@ export default function TrainingPage() {
 
     <section id="programmes" className="scroll-mt-24 bg-slate-50 px-6 py-20 lg:px-8" aria-labelledby="programmes-heading"><div className="mx-auto max-w-7xl">
       <Heading id="programmes-heading" label="05 · Programmes Designed Around Capability" title="Explore Six Professional Training Programmes" description="Each pathway connects technical understanding with the practical problems, systems and evidence that shape professional capability." />
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{programs.map(program=><article key={program.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-7"><p className="text-xs font-bold uppercase tracking-[.16em] text-purple-800">Professional / PRO</p><h3 className="mt-3 text-2xl font-semibold">{program.title}</h3><p className="mt-3 flex-1 leading-relaxed text-slate-700">{program.intro}</p><p className="mt-5 text-sm font-medium text-slate-600">{trainingPolicy.professionalDuration} · Physical training · Personal laptop required</p><Link href={`/training/${program.slug}`} className="mt-6 font-semibold text-purple-800 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">Explore {program.title} →</Link></article>)}</div>
-      <h3 className="mb-5 mt-10 text-2xl font-semibold">Accelerators and industrial training</h3>
-      <div className="grid gap-4 md:grid-cols-3">{[["frontend-development","Frontend Development"],["backend-development","Backend Development"],["it-siwes","IT / SIWES"]].map(([slug,label])=><Link key={slug} className="rounded-xl border border-purple-200 bg-white p-6 font-semibold text-purple-800" href={"/training/"+slug}>{label} →</Link>)}</div>
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{programs.map(program=><article key={program.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-7"><p className="text-xs font-bold uppercase tracking-[.16em] text-purple-800">Professional Programme</p><h3 className="mt-3 text-2xl font-semibold">{program.title}</h3><p className="mt-3 flex-1 leading-relaxed text-slate-700">{program.intro}</p><p className="mt-5 text-sm font-medium text-slate-600">{trainingPolicy.professionalDuration} · Physical training · Personal laptop required</p><Link href={`/training/${program.slug}`} className="mt-6 font-semibold text-purple-800 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">Explore {program.title} →</Link></article>)}</div>
+      <h3 id="accelerators" className="mb-5 mt-10 scroll-mt-28 text-2xl font-semibold">Accelerator Programmes and Industrial Training</h3>
+      <div className="grid gap-4 md:grid-cols-3">{[["frontend-development","Frontend Development"],["backend-development","Backend Development"],["it-siwes","Industrial Training (IT/SIWES)"]].map(([slug,label])=><Link key={slug} className="rounded-xl border border-purple-200 bg-white p-6 font-semibold text-purple-800" href={"/training/"+slug}>{label} →</Link>)}</div>
       <p className="mt-8 text-sm text-slate-700">Data Analytics and Data Science & AI are distinct programmes within CRT's wider Data Intelligence and AI capability group.</p>
     </div></section>
 

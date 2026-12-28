@@ -4,7 +4,7 @@ export default function Page(){
   return <main id="main-content" className="bg-white pt-20 text-slate-950">
     <header className="bg-purple-950 px-6 py-16 text-white"><div className="mx-auto max-w-5xl">
       <Link className="text-purple-200" href="/training">← All training</Link>
-      <p className="mt-9 text-sm font-semibold uppercase tracking-widest text-purple-200">Three-month accelerator</p>
+      <p className="mt-9 text-sm font-semibold uppercase tracking-widest text-purple-200">Accelerator Programme · 3 months</p>
       <h1 className="my-5 text-4xl font-semibold tracking-tight sm:text-6xl">Frontend Development</h1>
       <p className="max-w-2xl text-lg leading-8">Build interfaces people can use on phones and computers. Learn how a design becomes a working application, from the first layout to a deployed page.</p>
     </div></header>

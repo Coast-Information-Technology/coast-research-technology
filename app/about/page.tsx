@@ -123,11 +123,6 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
-        <article className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
-          <h3 className="text-xl font-semibold text-slate-950">Ifeoluwa Ayankojo (Ife)</h3>
-          <p className="mt-2 font-semibold text-purple-800">Operations &amp; Student Support</p>
-          <p className="mt-3 leading-7 text-slate-700">Ifeoluwa supports students, responds to enquiries and coordinates day-to-day administration.</p>
-        </article>
         <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-slate-600">Practice · Implementation · Review · Correction · Engineering · Continuous Improvement</p></div></section>
     <section className="bg-slate-950 px-6 py-20 text-white lg:px-8"><div className="mx-auto max-w-7xl"><p className="text-sm font-bold uppercase tracking-widest text-purple-200">Move forward with CRT</p><h2 className="mt-4 text-4xl font-semibold md:text-5xl">Build Capability. Build Systems. Create Value.</h2><p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-200">Whether you are looking to develop technical capability, build meaningful systems, explore evidence of implementation, discover talent, verify credentials, or collaborate with CRT, there is a pathway designed to help you move forward.</p><div className="mt-8 flex flex-wrap gap-3">{([["Develop Capability","/training"],["Build Systems","/systems-engineering"],["Explore Evidence","/projects"],["Discover Talent","/talent"],["Contact CRT","/contact"]] as const).map(([name,href])=><Link key={name} href={href} className="rounded-md border border-white/40 px-5 py-3 font-semibold hover:bg-white/10">{name} →</Link>)}</div></div></section>
   </main>;

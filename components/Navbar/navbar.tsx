@@ -21,7 +21,7 @@ const menus:Record<string,{heading:string;links:string[][]}[]>={
   {heading:"Data, infrastructure & integration",links:[...engineering.slice(6),["/projects","View projects →"]]}],
  Training:[
   {heading:"Professional programmes · 7 months",links:courses(diplomas)},
-  {heading:"Accelerators · 3 months",links:[...courses(accelerators),["/training/it-siwes","IT & SIWES"],["/training#admissions-heading","Admissions"],["/training#faqs","Training FAQs"],["/training","Explore all training →"]]}],
+  {heading:"Accelerator programmes · 3 months",links:[...courses(accelerators),["/training/it-siwes","IT & SIWES"],["/training#admissions-heading","Admissions"],["/training#faqs","Training FAQs"],["/training","Explore all training →"]]}],
  About:[{heading:"",links:[["/about","About CRT"],["/about#philosophy","Our philosophy"],["/systems-engineering#approach","How we work"],["/contact?inquiry=partnership#start-conversation","Partnerships"],["/contact","Contact CRT"],["/contact#appointments","Appointments"],["/contact#location","Visit CRT"]]}],
  Account:[{heading:"",links:[["/login","Log in"],["/register","Create an account"]]}]
 };
