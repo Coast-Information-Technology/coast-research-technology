@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import {inbox} from "@/lib/enquiry-routing";
 
 const services: [string,string,number][] = [
   ["Website","Present your business, services or portfolio and collect enquiries.",200000],
@@ -24,11 +25,7 @@ const prompts: Record<string,string[]> = {
   general:["Subject"],
   appointment:["Meeting purpose","Preferred weekday and time (WAT)","Expected attendees"]
 };
-const inbox:Record<string,string>={
-  training:"crt-training",siwes:"crt-training",engineering:"crt-projects",
-  talent:"crt-talent",introduction:"crt-talent",verification:"crt-general",
-  partnership:"crt-general",general:"crt-general",appointment:"crt-appointments"
-};
+
 const input="mt-2 block w-full rounded-lg border border-slate-300 bg-white p-3 font-normal text-slate-950 focus:border-purple-700";
 const money=(value:number)=>"₦"+value.toLocaleString("en-US");
 
