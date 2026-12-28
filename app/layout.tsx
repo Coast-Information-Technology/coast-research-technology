@@ -40,7 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }
         })();`}}/>
       </head>
-      <body className={inter.className}>
+      <body id="site-top" tabIndex={-1} className={inter.className}>
         <Navbar />
         {children}
         <Footer />
