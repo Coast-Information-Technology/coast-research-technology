@@ -8,7 +8,6 @@ export default function Page() {
       <p className="text-xs font-bold uppercase tracking-widest text-purple-800">CRT Talent</p>
       <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Find talent for your team</h1>
       <p className="my-4 max-w-2xl text-lg text-slate-700">Explore people by skill, availability and the problems they’ve worked on.</p>
-      <p className="mb-7 text-sm text-slate-600">Preview · All profiles and availability shown here are fictional.</p>
       <Directory/>
     </div>
   </main>;

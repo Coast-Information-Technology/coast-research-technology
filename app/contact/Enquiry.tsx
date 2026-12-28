@@ -24,23 +24,51 @@ const prompts: Record<string,string[]> = {
   general:["Subject"],
   appointment:["Meeting purpose","Preferred weekday and time (WAT)","Expected attendees"]
 };
+const inbox:Record<string,string>={
+  training:"crt-training",siwes:"crt-training",engineering:"crt-projects",
+  talent:"crt-talent",introduction:"crt-talent",verification:"crt-general",
+  partnership:"crt-general",general:"crt-general",appointment:"crt-appointments"
+};
 const input="mt-2 block w-full rounded-lg border border-slate-300 bg-white p-3 font-normal text-slate-950 focus:border-purple-700";
 const money=(value:number)=>"₦"+value.toLocaleString("en-US");
 
 export default function Enquiry({topic,title,example,person}:{person?:string;topic:string;title:string;example?:string}) {
   const [service,setService]=useState(7);
-  const [draft,setDraft]=useState("");
+  const [state,setState]=useState<"idle"|"sending"|"sent"|"failed">("idle");
   const engineering=topic==="engineering";
   const minimum=services[service][2];
   const bands=[200000,500000,1000000,2000000,3000000,5000000,10000000,20000000].filter(n=>n>=minimum);
-  function prepare(event:FormEvent<HTMLFormElement>){
+  async function send(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
-    const lines:string[]=person?["Profile of interest: "+person+" (fictional preview)"]:[];
-    new FormData(event.currentTarget).forEach((v,k)=>{if(v && k!=="consent") lines.push(k+": "+v);});
-    setDraft(lines.join("\n"));
+    if(state==="sending")return;
+    const form=event.currentTarget;
+    const data=new FormData(form);
+    const get=(key:string)=>String(data.get(key)||"").trim();
+    const lines:string[]=[];
+    data.forEach((value,label)=>{
+      if(value&&!["Your name","Email address","Message","consent","website"].includes(label))lines.push(label+": "+value);
+    });
+    const body=new URLSearchParams({
+      "form-name":inbox[topic],website:get("website"),topic:title,profile:person||"",
+      name:get("Your name"),email:get("Email address"),message:get("Message"),
+      details:lines.join("\n"),consent:get("consent")
+    });
+    if(get("website")||!get("Your name")||!get("Message")){setState("failed");return;}
+    setState("sending");
+    try{
+      const response=await fetch("/enquiries.html",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
+      if(!response.ok)throw Error();
+      form.reset();setService(7);setState("sent");
+    }catch{setState("failed");}
   }
+  if(state==="sent")return <div className="rounded-xl bg-emerald-50 p-6" role="status">
+    <h3 className="text-xl font-bold">Thank you. Your request has been submitted.</h3>
+    <p className="my-3">CRT will respond using the email address you provided.{topic==="appointment"?" Please wait for confirmation before visiting.":""}</p>
+    <button className="underline" onClick={()=>setState("idle")}>Start another enquiry</button>
+  </div>;
   return (
-    <form onSubmit={prepare} onChange={()=>setDraft("")} method="post" className="space-y-6">
+    <form onSubmit={send} method="post" className="space-y-6">
+      <input hidden name="website" autoComplete="off" tabIndex={-1}/>
       {engineering && <fieldset id="project-pricing" className="min-w-0 scroll-mt-24">
         <legend className="mb-4 leading-7">Choose the closest match. We’ll confirm the scope and price with you before work begins.</legend>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -61,8 +89,8 @@ export default function Enquiry({topic,title,example,person}:{person?:string;top
         </label>
         <p aria-live="polite" className="mt-2 text-sm text-purple-900">{minimum?services[service][0]+" projects start at "+money(minimum)+".":"We’ll help you estimate the cost."}</p>
       </fieldset>}
-      {topic==="verification" && <p className="rounded-lg bg-purple-50 p-4 leading-7">Please leave out personal codes, names of other people, ID scans and confidential records. CRT will explain the next steps privately. <Link className="font-semibold underline" href="/verification">Read the verification guide</Link></p>}
-      {person && <div className="rounded-xl bg-purple-50 p-5 leading-7"><strong>Introduction request · {person}</strong><p>Describe the opportunity you would like CRT to share. This fictional profile demonstrates the process. For an actual hire, <Link className="underline" href="/contact?inquiry=talent#start-conversation">request talent</Link>.</p></div>}
+      {topic==="verification" && <p className="rounded-lg bg-purple-50 p-4 leading-7">Tell us what you need to confirm, why you need it and what happened when you tried to verify it. Please leave out the holder’s name, ID photo and certificate number. If we need those details, we’ll email you with instructions for sharing them privately. <Link className="font-semibold underline" href="/verification">Read the verification guide</Link></p>}
+      {person && <div className="rounded-xl bg-purple-50 p-5 leading-7"><strong>Introduction request · {person}</strong><p>Tell us about the role or project you have in mind for {person} CRT will check availability and ask whether they would like an introduction. We’ll email you with the next step.</p></div>}
       {topic==="siwes" && <div className="rounded-xl bg-purple-50 p-5 leading-7">
         <h3 className="text-xl font-bold">Industrial Training (IT / SIWES)</h3>
         <p className="my-3">University and polytechnic students can complete their placement at CRT by enrolling in structured technical training. You’ll work on practical assignments and projects with supervision, reviews and feedback.</p>
@@ -86,14 +114,8 @@ export default function Enquiry({topic,title,example,person}:{person?:string;top
         <textarea name="Message" required rows={4} maxLength={800} className={input} placeholder={engineering?"Who will use it? What do they do today? What should change?":"Tell us how we can help."}/>
       </label>
       <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" name="consent" required/>CRT may contact me about this enquiry.</label>
-      <p className="text-sm leading-6 text-slate-600">Review your draft below, then send it from your email app. This page does not store your details. Attach any non-confidential supporting files in your email.</p>
-      <button className="rounded-lg bg-purple-800 px-6 py-3 font-semibold text-white hover:bg-purple-950">Prepare email draft →</button>
-      {draft && <div role="status" className="rounded-xl bg-purple-50 p-5">
-        <h3 className="font-semibold">Ready for review · Nothing sent yet</h3>
-        <p className="my-4 whitespace-pre-wrap break-words">{draft}</p>
-        <a className="font-bold text-purple-900 underline" href={"mailto:hello@coastresearchtechnology.com?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(draft)}>Open email app →</a>
-        <p className="mt-3 break-words text-sm">Or copy the draft and send it to hello@coastresearchtechnology.com.</p>
-      </div>}
+      <button disabled={state==="sending"} className="rounded-lg bg-purple-800 px-6 py-3 font-semibold text-white hover:bg-purple-950 disabled:opacity-60">{state==="sending"?"Sending…":topic==="introduction"?"Request an introduction":topic==="appointment"?"Request appointment":"Send enquiry"}</button>
+      {state==="failed"&&<p role="alert">We couldn’t confirm your submission. Check the fields and your connection, or <a className="underline" href="#contact-options">contact CRT directly</a>.</p>}
     </form>
   );
 }

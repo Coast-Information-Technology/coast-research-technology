@@ -11,9 +11,10 @@ export default function Profile({params}:{params:{id:string}}) {
   return <main id="main-content" className="mx-auto max-w-4xl px-6 pb-20 pt-32 text-slate-950">
     <Link href="/talent" className="font-semibold text-purple-800">← Browse talent</Link>
     <header className="my-7 flex flex-wrap items-center gap-6 rounded-2xl bg-purple-950 p-8 text-white">
-      <Portrait person={p} size={124}/><div><p className="text-xs uppercase tracking-widest text-purple-200">Fictional profile · Preview</p>
-      <h1 className="mt-3 text-4xl font-semibold">{p.name}</h1><p className="my-3 text-lg">{p.field}</p><Availability status={p.status}/></div>
+      <Portrait person={p} size={124}/><div><p className="text-xs uppercase tracking-widest text-purple-200">CRT Talent</p>
+      <h1 className="mt-3 text-4xl font-semibold">{p.name}</h1><p className="my-3 text-lg">{p.role}</p><Availability status={p.status}/></div>
     </header>
+    <p className="mb-3"><strong>Preferred work arrangement</strong> · {p.modes.join(" or ")}</p>
     <p className="font-semibold text-purple-800">{p.skills}</p>
     <h2 className="my-5 text-3xl font-bold">{p.project}</h2>
     <p className="leading-7">{p.problem}</p>
