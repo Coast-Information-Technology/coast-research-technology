@@ -218,9 +218,7 @@
     max-width: 690px;
   }
   .visual {
-    width: min(100%, 590px);
-    margin: 0 auto;
-    height: clamp(250px, 54vw, 415px);
+    display: none;
   }
   .ctas {
     margin-top: 24px;
@@ -256,9 +254,6 @@
     font-size: 12px;
     padding: 13px 12px;
     min-height: 48px;
-  }
-  .visual {
-    height: clamp(220px, 69vw, 300px);
   }
   .footline {
     margin-top: 14px;
