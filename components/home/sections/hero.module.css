@@ -98,14 +98,14 @@
 .visual::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -12% -8%;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(ellipse 53% 48% at 50% 50%,
+  background: radial-gradient(ellipse 50% 50% at 50% 50%,
     rgba(124, 58, 237, 0.40) 0%,
-    rgba(139, 47, 207, 0.31) 35%,
-    rgba(157, 78, 218, 0.18) 62%,
-    rgba(185, 123, 231, 0.06) 82%,
+    rgba(139, 47, 207, 0.31) 43%,
+    rgba(157, 78, 218, 0.18) 72%,
+    rgba(185, 123, 231, 0.06) 88%,
     transparent 100%);
 }
 .sculpture {
@@ -167,6 +167,7 @@
   border-color: #7a5c87;
 }
 :global(html.dark) .visual::before {
+  inset: 0;
   background: radial-gradient(ellipse 48% 44% at 50% 50%,
     rgba(151, 66, 199, 0.39) 0%,
     rgba(121, 53, 165, 0.22) 38%,
