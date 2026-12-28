@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import gapStyles from "./capability-gap.module.css";
 
 export const metadata: Metadata = {
   title: "About Coast Research Technology | Systems Engineering & Capability",
@@ -55,11 +56,36 @@ export default function AboutPage() {
     </section>
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
       <Heading eyebrow="The capability gap">Why CRT Exists</Heading>
-      <div className="grid gap-8 lg:grid-cols-2">
-        <p className="text-3xl font-semibold tracking-tight text-purple-900 md:text-5xl">Technology is everywhere.<br/>Capability is not.</p>
-        <div className="space-y-4 text-lg leading-relaxed text-slate-700"><p>Technology continues to shape industries, organizations, and everyday life.</p><p>Yet many people are exposed to technology without developing the capability required to understand, build, improve, and sustain real systems.</p><p>Organizations face a similar challenge. They often need people who can think through problems, structure solutions, and implement systems that create lasting value.</p><p>CRT exists to help close that gap.</p><p>Through engineering practice, implementation-focused learning, project delivery, and technical capability development, CRT helps individuals and organizations move beyond exposure into capability.</p></div>
+      <div className={gapStyles.layout}>
+        <p className={`${gapStyles.statement} text-3xl font-semibold tracking-tight text-purple-900 md:text-5xl`}>Technology is everywhere.<br/>Capability is not.</p>
+        <div className={`${gapStyles.copy} space-y-4 text-lg leading-relaxed text-slate-700`}><p>Technology continues to shape industries, organizations, and everyday life.</p><p>Yet many people are exposed to technology without developing the capability required to understand, build, improve, and sustain real systems.</p><p>Organizations face a similar challenge. They often need people who can think through problems, structure solutions, and implement systems that create lasting value.</p><p>CRT exists to help close that gap.</p><p>Through engineering practice, implementation-focused learning, project delivery, and technical capability development, CRT helps individuals and organizations move beyond exposure into capability.</p></div>
+        <ol className={gapStyles.journey} role="list">
+          <li className={gapStyles.step}>
+            <span className={gapStyles.icon} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                <rect x="3" y="4.5" width="18" height="13" rx="2" /><path d="M8 9l3 2.5L8 14m5 0h3M7 21h10m-5-3.5V21" />
+              </svg>
+            </span>
+            <p>Many people learn technology.</p>
+          </li>
+          <li className={gapStyles.step}>
+            <span className={gapStyles.icon} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                <rect x="9" y="3" width="6" height="5" rx="1" /><rect x="2.5" y="16" width="6" height="5" rx="1" /><rect x="15.5" y="16" width="6" height="5" rx="1" /><path d="M12 8v4M5.5 16v-4h13v4" />
+              </svg>
+            </span>
+            <p>Fewer learn systems.</p>
+          </li>
+          <li className={gapStyles.step}>
+            <span className={gapStyles.icon} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" focusable="false">
+                <path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5" />
+              </svg>
+            </span>
+            <p>Even fewer learn how to build them.</p>
+          </li>
+        </ol>
       </div>
-      <div className="mt-12 grid gap-4 rounded-xl bg-purple-50 p-7 text-center text-lg font-semibold text-purple-950 md:grid-cols-3"><p>Many people learn technology.</p><p>Fewer learn systems.</p><p>Even fewer learn how to build them.</p></div>
     </section>
     <section className="bg-slate-50 px-6 py-20 lg:px-8"><div className="mx-auto max-w-7xl">
       <Heading eyebrow="Develop → Demonstrate → Extend">How CRT Creates Value</Heading>
