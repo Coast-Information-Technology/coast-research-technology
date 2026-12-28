@@ -30,7 +30,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{__html:`(function(){
+          var mode;
+          try {mode=localStorage.getItem("crt-theme")} catch(e){}
+          if(mode==="dark" || (!mode && window.matchMedia("(prefers-color-scheme: dark)").matches)){
+            document.documentElement.classList.add("dark");
+          }
+        })();`}}/>
+      </head>
       <body className={inter.className}>
         <Navbar />
         {children}

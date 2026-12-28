@@ -41,3 +41,19 @@
  .bar .dropdown{position:static;box-shadow:none;grid-template-columns:1fr;gap:8px;padding:8px;font-size:14px;max-height:none;background:#fbfaff}
  .dropdown p{margin-bottom:5px}
 }
+.bar{gap:10px}
+.items{margin-left:auto}
+:global(.dark) .bar{color:#f6f4ff}
+:global(.dark) .bar .dropdown,:global(.dark) .items{background:#181c2c;border-color:#353b51}
+:global(.dark) .dropdown p{color:#d5b4ff}
+:global(.dark) .account{border-color:#675080}
+:global(.dark) .bar :is(.simple:hover,.account:hover,[aria-expanded=true],[data-active=true],.dropdown a:hover,.dropdown a[aria-current]){color:#eddcff;background:#392754}
+@media(max-width:1023px){
+ .bar{gap:4px}
+ .bar>button.mobile{order:2}
+ .brand{margin-right:auto}
+}
+@media(min-width:1024px) and (max-width:1120px){
+ .bar{padding:0 10px;gap:5px}
+ .simple,.account,.action{padding-inline:5px}
+}

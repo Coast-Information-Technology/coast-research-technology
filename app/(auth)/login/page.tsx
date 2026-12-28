@@ -3,14 +3,13 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Eye } from 'lucide-react';
-import Image from 'next/image';
+import AccountLayout from '@/components/AccountLayout';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React, { useState, FormEvent } from 'react';
 import { TbEyeClosed } from 'react-icons/tb';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.min.css';
-import { FaArrowCircleLeft } from 'react-icons/fa';
 import { saveTokenToCookies } from '@/lib/cookies';
 
 const LoginPage: React.FC = () => {
@@ -60,12 +59,10 @@ const LoginPage: React.FC = () => {
   };
 
   return (
-    <main className="flex">
-      {/* Login Form Section */}
-      <section className="w-full h-[100vh] flex items-center justify-center overflow-hidden">
+    <AccountLayout>
         <form
           onSubmit={handleLogin}
-          className="space-y-4 mx-auto min-w-[90vw] md:min-w-[35vw] p-10 rounded-md"
+          className="space-y-5"
         >
           <div className="space-y-2">
             <h1 className="text-3xl font-bold dark:text-foreground">
@@ -75,7 +72,7 @@ const LoginPage: React.FC = () => {
               Don{"'"}t have an account?{' '}
               <Link
                 href="/register"
-                className="text-[#800080] dark:text-gray-300 font-bold underline"
+                className="text-[#800080] dark:text-purple-300 font-bold underline"
               >
                 Sign up
               </Link>
@@ -86,7 +83,7 @@ const LoginPage: React.FC = () => {
           <Input
             id="email"
             placeholder="Please enter your email"
-            className="bg-gray-100 rounded-[15px] px-6 py-8 border-0 font-semibold text-gray-500"
+            className="bg-gray-100 rounded-[15px] px-6 py-8 border-0 font-semibold text-slate-900"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -102,7 +99,7 @@ const LoginPage: React.FC = () => {
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               placeholder="Please enter your password"
-              className="bg-gray-100 rounded-[15px] px-6 py-8 border-0 font-semibold text-gray-500"
+              className="bg-gray-100 rounded-[15px] px-6 py-8 border-0 font-semibold text-slate-900"
             />
             {showPassword ? (
               <Eye
@@ -125,7 +122,7 @@ const LoginPage: React.FC = () => {
           <Button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#800080] hover:bg-[#bb48bb] text-[#ccc] py-8 rounded-[15px] dark:bg-emerald-500"
+            className="w-full bg-[#800080] hover:bg-[#bb48bb] text-white py-8 rounded-[15px]"
           >
             {loading ? 'Logging in...' : 'Login'}
           </Button>
@@ -134,60 +131,13 @@ const LoginPage: React.FC = () => {
             Forgot password?{' '}
             <Link
               href="/forgot-password"
-              className="text-[#800080] dark:text-gray-300 font-bold underline"
+              className="text-[#800080] dark:text-purple-300 font-bold underline"
             >
               Recover password
             </Link>
           </p>
         </form>
-      </section>
-
-      {/* Left Section */}
-      <div
-        className="hidden relative lg:flex flex-col pl-14 pr-20 mx-6 mt-4 rounded-[32px] justify-center w-full h-[95vh] gap-8 backdrop-lg align-center"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(0,0,0,0), rgba(0,0,0,0.3)), url('/library2.jpg')",
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: 'cover',
-          backgroundPosition: 'bottom right',
-          backdropFilter: '30px',
-          WebkitBackdropFilter: '30px',
-        }}
-      >
-        <div className="absolute z-10 bg-[rgba(50,18,46,0.7)] rounded-[32px] inset-0"></div>
-        <Link
-          href="/"
-          className="flex relative lg:z-30 gap-2 items-center text-white"
-        >
-          <FaArrowCircleLeft /> <p>Go to Home</p>
-        </Link>
-        <div className="flex relative lg:z-30 items-center gap-1">
-          <Image
-            src="/logoCoast.png"
-            alt="Coast Research Technology brand logo"
-            height={100}
-            width={100}
-          />
-          <h1 className="text-white font-semibold pr-20 text-[1.7rem] leading-7">
-            Coast
-            <br />
-            Research
-            <br />
-            Technology
-          </h1>
-        </div>
-        <p className="text-white text-[1rem] font-light text-justify w-[33vw] relative z-30">
-          Get instant access to instant cash loans for emergency and personal
-          loans within the next 24hrs. Service is available to federal and state
-          civil servants under the remita payroll.
-        </p>
-        {/* Footer */}
-        <p className="text-[10px] bottom-8 text-white pt-6 font-light absolute z-30">
-          © 2024 Sharp Credit. All rights reserved.
-        </p>
-      </div>
-    </main>
+    </AccountLayout>
   );
 };
 

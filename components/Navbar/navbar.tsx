@@ -10,6 +10,7 @@ import { disableNavWithFooter, matchPath } from "@/utils/disableNavWithFooter";
 import {services,servicePath,projectEnquiry} from "@/lib/engineering";
 import {diplomas,accelerators} from "@/lib/training-links";
 import {ServiceIcon} from "@/components/EngineeringUI";
+import ThemeSwitch from "@/components/ThemeSwitch";
 import css from "./navigation.module.css";
 
 const engineering=services.map(s=>[servicePath(s.slug),s.title,s.slug]);
@@ -83,5 +84,5 @@ export function Navbar(){
  </div></div>
  })}
  <Link href={projectEnquiry} className={css.action} onMouseEnter={()=>hover("")} onClick={close}>Discuss a Project <ArrowRight size={16}/></Link>
- </div></nav></header></>
+ </div><ThemeSwitch/></nav></header></>
 }
