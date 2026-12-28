@@ -1,3 +1,4 @@
+import { acceleratorList } from "@/lib/training-links";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { programs, trainingPolicy } from "@/lib/training-programs";
@@ -24,7 +25,7 @@ const differentiators = [
 ];
 const pathways = [
   { name:"Professional Programmes", desc:"Start with the foundations of your chosen field and work towards a project you can demonstrate and explain.", note:"7 months", href:"#programmes", link:"Compare professional programmes" },
-  { name:"Accelerator Programmes", desc:"Build on skills you can already use independently. Before admission, you must demonstrate the foundation required for your chosen track in a practical assessment.", note:"3 months · Prior skills required", href:"#accelerators", link:"Check entry requirements" },
+  { name:"Accelerator Programmes", desc:"Build on skills you can already use independently. Before admission, you must demonstrate the foundation required for your chosen track in a practical assessment.", note:"3 months · Prior skills required", href:"#accelerators", link:"Explore the three accelerators" },
   { name:"Industrial Training (IT/SIWES)", desc:"Complete your industrial attachment through practical training, supervised assignments and project work. Check the requirements against your school’s placement dates.", note:"Confirm your placement period with admissions", href:"/training/it-siwes", link:"Check IT/SIWES requirements" },
 ];
 const lifecycle = [
@@ -128,7 +129,16 @@ export default function TrainingPage() {
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{programs.map(program=><article key={program.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-7"><p className="text-xs font-bold uppercase tracking-[.16em] text-purple-800">Professional Programme</p><h3 className="mt-3 text-2xl font-semibold">{program.title}</h3><p className="mt-3 flex-1 leading-relaxed text-slate-700">{program.intro}</p><p className="mt-5 text-sm font-medium text-slate-600">{trainingPolicy.professionalDuration} · Physical training · Personal laptop required</p><Link href={`/training/${program.slug}`} className="mt-6 font-semibold text-purple-800 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">Explore {program.title} →</Link></article>)}</div>
       <div id="accelerators" className="mt-10 scroll-mt-28 rounded-2xl border border-purple-200 bg-white p-6 sm:p-8">
         <p className="text-sm font-semibold text-purple-800">Accelerator Programmes · 3 months</p>
-        <h3 className="mt-2 text-2xl font-semibold">Can you already work independently with the basics?</h3>
+        <h3 className="mt-2 text-2xl font-semibold">January 2027 intake</h3>
+        <p className="mt-3 font-medium">Prior experience and a practical entry assessment are required for all three tracks.</p>
+        <div className="my-6 grid gap-4 lg:grid-cols-3">
+          {acceleratorList.map(track=><Link key={track.slug} href={"/training/accelerators/"+track.slug} className="flex flex-col rounded-xl border border-purple-200 bg-purple-50 p-5 hover:border-purple-500">
+            <h4 className="text-xl font-semibold">{track.title}</h4>
+            <p className="my-3 leading-7 text-slate-700">{track.summary}</p>
+            <span className="mt-auto font-semibold text-purple-800">See entry skills and project →</span>
+          </Link>)}
+        </div>
+        <h4 className="text-xl font-semibold">Can you already work independently with the basics?</h4>
         <p className="mt-4 max-w-3xl leading-7 text-slate-700">Each accelerator builds on a specific set of skills. We use the full three months to teach and practise the specialisation. The course assumes you already know the foundations.</p>
         <h4 className="mt-5 font-semibold">How we check your readiness</h4>
         <p className="mt-2 max-w-3xl leading-7 text-slate-700">Before admission, you’ll complete a practical task without a step-by-step guide, explain your decisions and adapt your work when a requirement changes. You must demonstrate the skills your track requires, however you learnt them.</p>

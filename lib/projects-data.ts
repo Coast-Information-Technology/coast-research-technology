@@ -2,6 +2,7 @@ export type ProjectCategory = "client" | "coast";
 export type Project = {
   slug: string;
   name: string;
+  country: "Nigeria" | "United Kingdom";
   relationship: ProjectCategory;
   industry: string;
   solutionType: string;
@@ -19,7 +20,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "asancha", name: "Asancha", relationship: "client", industry: "Property technology", solutionType: "Intelligent platform",
+    slug: "asancha", country: "United Kingdom", name: "Asancha", relationship: "client", industry: "Property technology", solutionType: "Intelligent platform",
     eyebrow: "AI-powered property sourcing and intelligence",
     headline: "AI-Powered Property Sourcing. Transparent, Intelligent Reviews.",
     summary: "An AI-powered property ecosystem connecting property owners, agents, sellers, investors and service providers. It combines on-market, off-market and below-market-value sourcing with intelligent matching, transparent property reviews, verification, investment intelligence and transaction coordination.",
@@ -39,7 +40,7 @@ export const projects: Project[] = [
     publicUrl:"https://asancha.co.uk/"
   },
   {
-    slug:"techedu-solution", name:"TechEdu Solution", relationship:"client", industry:"Education & careers", solutionType:"Integrated platform",
+    slug:"techedu-solution", country: "United Kingdom", name:"TechEdu Solution", relationship:"client", industry:"Education & careers", solutionType:"Integrated platform",
     eyebrow:"Education, career development and automation",
     headline:"Connecting Learning, Career Services, and Professional Development.",
     summary:"A connected education and career platform built by CRT with CareerConnect, an AI-powered CV Builder, automated bookings, classrooms, attendance, payments, subscriptions, and flexible payment plans.",
@@ -57,7 +58,7 @@ export const projects: Project[] = [
     publicUrl:"https://www.techedusolution.com/"
   },
   {
-    slug:"sharpcredit",name:"SharpCredit",relationship:"client",industry:"Financial services",solutionType:"Automated lending & technical operations",
+    slug:"sharpcredit",country: "Nigeria", name:"SharpCredit",relationship:"client",industry:"Financial services",solutionType:"Automated lending & technical operations",
     eyebrow:"USSD lending, automation and continued technical supervision",
     headline:"Automated Lending. Reliable Operational Supervision.",
     summary:"A predominantly USSD-based automated lending platform covering customer journeys, loan disbursements, repayment collections, tracking, reconciliation, and advanced financial reporting, supported through CRT's continuing technical supervision.",
@@ -75,7 +76,7 @@ export const projects: Project[] = [
     disclosure:"Public-facing screenshots and quantitative disbursement claims are withheld pending the client's specific approval."
   },
   {
-    slug:"sparkling-wave",name:"Sparkling Wave",relationship:"client",industry:"Financial services",solutionType:"Corporate website & credit experience",
+    slug:"sparkling-wave",country: "Nigeria", name:"Sparkling Wave",relationship:"client",industry:"Financial services",solutionType:"Corporate website & credit experience",
     eyebrow:"Financial services and credit journeys",
     headline:"Clearer Access to Financial Services.",
     summary:"Corporate and credit-focused web experiences supporting financial product discovery, customer information, and loan application journeys.",
@@ -91,7 +92,7 @@ export const projects: Project[] = [
     publicUrl:"https://sparklingwavelimited.com.ng/"
   },
   {
-    slug:"hysync-global",name:"Hysync Global",relationship:"client",industry:"Logistics",solutionType:"Business website",
+    slug:"hysync-global",country: "Nigeria", name:"Hysync Global",relationship:"client",industry:"Logistics",solutionType:"Business website",
     eyebrow:"Logistics and customer inquiries",
     headline:"Making Logistics Services Easier to Discover.",
     summary:"A corporate logistics website presenting services, company information, and a quotation request experience.",
@@ -107,7 +108,7 @@ export const projects: Project[] = [
     publicUrl:"https://hysyncs.com.ng/"
   },
   {
-    slug:"conceptual-integrated-consulting",name:"Conceptual Integrated Consulting (CICL)",relationship:"client",industry:"Consulting",solutionType:"Business website",
+    slug:"conceptual-integrated-consulting",country: "Nigeria", name:"Conceptual Integrated Consulting (CICL)",relationship:"client",industry:"Consulting",solutionType:"Business website",
     eyebrow:"Consulting, training and appointment inquiries",
     headline:"Connecting Organizations With Consulting Expertise.",
     summary:"A professional-services website helping visitors explore consulting, HR and training services and request consultations.",
@@ -123,7 +124,7 @@ export const projects: Project[] = [
     publicUrl:"https://ciconsult.com.ng/"
   },
   {
-    slug:"noornest-cleaning",name:"Noornest Cleaning",relationship:"client",industry:"Business services",solutionType:"Business website",
+    slug:"noornest-cleaning",country: "United Kingdom", name:"Noornest Cleaning",relationship:"client",industry:"Business services",solutionType:"Business website",
     eyebrow:"UK cleaning services and customer enquiries",
     headline:"Helping Customers Find and Request Cleaning Services.",
     summary:"A UK-based cleaning services website with service information, quotation requests and customer contact pathways.",
@@ -139,7 +140,7 @@ export const projects: Project[] = [
     publicUrl:"https://www.noornestcleaning.co.uk/"
   },
   {
-    slug:"coastlink24",name:"CoastLink24",relationship:"coast",industry:"Financial services",solutionType:"Lender infrastructure",
+    slug:"coastlink24",country: "Nigeria", name:"CoastLink24",relationship:"coast",industry:"Financial services",solutionType:"Lender infrastructure",
     eyebrow:"Coast ecosystem · lending infrastructure",
     headline:"Connected Infrastructure for Lending Organizations.",
     summary:"A Coast ecosystem lending infrastructure platform designed around lender integrations, loan origination, payroll intelligence, disbursements, repayment mandates, reconciliation and reporting.",
@@ -155,7 +156,7 @@ export const projects: Project[] = [
     evidence:"Project architecture and operational integration records inform this case study. Detailed feature availability and performance outcomes should be distinguished from the complete designed scope."
   },
   {
-    slug:"crt-web-application",name:"CRT Web Application",relationship:"coast",industry:"Education & careers",solutionType:"Institutional platform",
+    slug:"crt-web-application",country: "Nigeria", name:"CRT Web Application",relationship:"coast",industry:"Education & careers",solutionType:"Institutional platform",
     eyebrow:"CRT engineering · institutional operations",
     headline:"Technology for Training, Administration and Capability Evidence.",
     summary:"CRT's full production-application initiative connecting admissions, training operations, institutional administration, communication and evidence of student capability.",

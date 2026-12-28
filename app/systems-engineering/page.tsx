@@ -13,9 +13,9 @@ export default function Engineering(){
     <section className="bg-gradient-to-br from-slate-950 via-purple-950 to-purple-900 text-white">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 lg:grid-cols-5 lg:px-8 lg:py-24">
         <div className="lg:col-span-3">
-          <p className="text-xs font-bold uppercase tracking-[.22em] text-purple-200">Systems engineering · Ibadan, Nigeria</p>
+          <p className="text-xs font-bold uppercase tracking-[.22em] text-purple-200">Based in Ibadan, Nigeria · Available worldwide</p>
           <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">Software built around how your business works.</h1>
-          <p className="my-7 max-w-xl text-lg leading-8 text-purple-100">Tell us what slows your team down or what your customers need to do. We’ll help you decide what to build, what to connect and what to improve.</p>
+          <p className="my-7 max-w-xl text-lg leading-8 text-purple-100">We’ve built applications for organisations in Nigeria and the United Kingdom. Tell us what slows your team down or what your customers need to do. We’ll help you decide what to build, what to connect and what to improve.</p>
           <EngineeringCTA/>
         </div>
         <aside className="rounded-3xl border border-white/20 bg-white/10 p-7 lg:col-span-2">
@@ -39,7 +39,7 @@ export default function Engineering(){
     </section>
     <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
       <h2 className="text-3xl font-semibold">See the work behind the services</h2>
-      <div className="my-8 grid gap-5 md:grid-cols-3">{projects.slice(0,3).map(p=><Link key={p.slug} className="rounded-2xl border p-6 hover:border-purple-500" href={"/projects/"+p.slug}><span className="text-sm text-purple-800">{p.industry}</span><h3 className="my-3 text-xl font-semibold">{p.name} ↗</h3><p className="leading-7">{p.headline}</p></Link>)}</div>
+      <div className="my-8 grid gap-5 md:grid-cols-3">{projects.slice(0,3).map(p=><Link key={p.slug} className="rounded-2xl border p-6 hover:border-purple-500" href={"/projects/"+p.slug}><span className="text-sm text-purple-800">{p.industry} · {p.country}</span><h3 className="my-3 text-xl font-semibold">{p.name} ↗</h3><p className="leading-7">{p.headline}</p></Link>)}</div>
       <h2 className="mt-14 text-2xl font-semibold">Have a process you’d like us to look at?</h2>
       <p className="my-5">A short description is enough to start. Leave private customer data and access credentials out of your enquiry.</p>
       <EngineeringCTA/>
