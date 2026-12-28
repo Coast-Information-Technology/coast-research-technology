@@ -1,3 +1,4 @@
+import DemoScanner from "./DemoScanner";
 import { Action } from "@/components/home/HomeUI";
 
 export const metadata = { title: "Check a CRT certificate or ID | Coast Research Technology" };
@@ -9,15 +10,16 @@ const checks = [
   ["clients", "Client and project references", "For a business reference, tell us which public project you are asking about and why. CRT can confirm a client relationship only with the client’s permission."]
 ];
 
-export default function VerificationPage() {
+export default function VerificationPage({searchParams}:{searchParams:{demo?:string}}) {
   return (
     <main id="main-content" className="bg-slate-50 pb-20 pt-20 text-slate-950">
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-3xl py-12">
           <p className="text-xs font-bold uppercase tracking-widest text-purple-800">CRT verification</p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">What would you like to check?</h1>
-          <p className="mt-5 text-lg leading-8 text-slate-700">Choose the check you need, follow the instructions and request confirmation from CRT. Automatic code checks are not yet available here.</p>
+          <p className="mt-5 text-lg leading-8 text-slate-700">Try a QR code below or follow the steps to request a private check from CRT.</p>
         </div>
+        <DemoScanner key={searchParams.demo} initial={searchParams.demo}/>
         <div className="grid gap-5 md:grid-cols-2">
           {checks.map(([id, title, body], i) => (
             <article key={id} id={id} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-7">

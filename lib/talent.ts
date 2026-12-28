@@ -1,0 +1,92 @@
+export const people = [
+  {
+    "id": "analytics",
+    "name": "Tomi A.",
+    "field": "Data analytics",
+    "project": "Stock planner",
+    "skills": "Excel · SQL · Power BI",
+    "problem": "A shop kept running out of popular items.",
+    "work": "I joined sales and stock records, flagged products at risk and checked the dashboard against a manual count.",
+    "portrait": 0,
+    "status": "Available"
+  },
+  {
+    "id": "web",
+    "name": "Amina B.",
+    "field": "Frontend development",
+    "project": "Course finder",
+    "skills": "React · TypeScript · CSS",
+    "problem": "Students struggled to compare class schedules on phones.",
+    "work": "I built filters for courses and time slots and tested the results on narrow screens and with a keyboard.",
+    "portrait": 1,
+    "status": "Open to projects"
+  },
+  {
+    "id": "backend",
+    "name": "Chidi O.",
+    "field": "Backend development",
+    "project": "Clinic bookings",
+    "skills": "Node.js · PostgreSQL",
+    "problem": "Two patients could reserve the same time slot.",
+    "work": "I built a booking service and tested simultaneous requests to confirm that only one reservation succeeded.",
+    "portrait": 2,
+    "status": "Unavailable"
+  },
+  {
+    "id": "mobile",
+    "name": "Bola K.",
+    "field": "Mobile development",
+    "project": "Field notes",
+    "skills": "Flutter · SQLite",
+    "problem": "Field teams lost notes when their connection dropped.",
+    "work": "I saved notes on the device and tested synchronisation after switching off airplane mode.",
+    "portrait": 3,
+    "status": "Available"
+  },
+  {
+    "id": "security",
+    "name": "Zainab S.",
+    "field": "Cybersecurity",
+    "project": "Access review",
+    "skills": "Linux · Audit logs",
+    "problem": "A training office needed to review access to shared files.",
+    "work": "I mapped permissions by role in a practice environment and verified that only authorised accounts could open restricted folders.",
+    "portrait": 4,
+    "status": "Open to projects"
+  },
+  {
+    "id": "database",
+    "name": "Ife E.",
+    "field": "Database administration",
+    "project": "Library recovery",
+    "skills": "PostgreSQL · SQL",
+    "problem": "A school library needed a reliable way to recover borrowing records.",
+    "work": "I created a backup schedule, restored a test database and compared the recovered loans with the originals.",
+    "portrait": 5,
+    "status": "Available"
+  },
+  {
+    "id": "ai",
+    "name": "Musa D.",
+    "field": "Data science and AI",
+    "project": "Enquiry sorter",
+    "skills": "Python · pandas · scikit-learn",
+    "problem": "An admissions team spent time sorting routine questions.",
+    "work": "I trained a model on fictional messages, checked its mistakes and sent uncertain cases for manual review.",
+    "portrait": 6,
+    "status": "Unavailable"
+  },
+  {
+    "id": "fullstack",
+    "name": "Ada N.",
+    "field": "Software development",
+    "project": "Repair tracker",
+    "skills": "Next.js · SQL",
+    "problem": "Customers had to call a workshop for progress updates.",
+    "work": "I built a job tracker and tested that each customer could see only their own repairs.",
+    "portrait": 7,
+    "status": "Open to projects"
+  }
+];
+export type Person = typeof people[number];
+export const findPerson = (id?:string) => people.find(person=>person.id===id);

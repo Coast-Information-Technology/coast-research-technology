@@ -16,6 +16,8 @@ const services: [string,string,number][] = [
 const prompts: Record<string,string[]> = {
   training:["Programme of interest","Current experience","Preferred start period"],
   engineering:["When would you like to begin?","Target completion date","Reference website or project (optional)"],
+  introduction:["Role or project","Engagement type","Expected start date","Work location or remote","Compensation range (optional)"],
+  siwes:["Institution and course","Current level","Placement duration","Proposed start date","Area of interest","Do you have a personal laptop?"],
   talent:["Role and skills needed","Number of people","Work arrangement and hiring timeline"],
   verification:["What needs checking?","Who do you represent?","Why is confirmation needed?"],
   partnership:["Type of partnership","Proposed timeline"],
@@ -25,7 +27,7 @@ const prompts: Record<string,string[]> = {
 const input="mt-2 block w-full rounded-lg border border-slate-300 bg-white p-3 font-normal text-slate-950 focus:border-purple-700";
 const money=(value:number)=>"₦"+value.toLocaleString("en-US");
 
-export default function Enquiry({topic,title,example}:{topic:string;title:string;example?:string}) {
+export default function Enquiry({topic,title,example,person}:{person?:string;topic:string;title:string;example?:string}) {
   const [service,setService]=useState(7);
   const [draft,setDraft]=useState("");
   const engineering=topic==="engineering";
@@ -33,7 +35,7 @@ export default function Enquiry({topic,title,example}:{topic:string;title:string
   const bands=[200000,500000,1000000,2000000,3000000,5000000,10000000,20000000].filter(n=>n>=minimum);
   function prepare(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
-    const lines:string[]=[];
+    const lines:string[]=person?["Profile of interest: "+person+" (fictional preview)"]:[];
     new FormData(event.currentTarget).forEach((v,k)=>{if(v && k!=="consent") lines.push(k+": "+v);});
     setDraft(lines.join("\n"));
   }
@@ -60,11 +62,22 @@ export default function Enquiry({topic,title,example}:{topic:string;title:string
         <p aria-live="polite" className="mt-2 text-sm text-purple-900">{minimum?services[service][0]+" projects start at "+money(minimum)+".":"We’ll help you estimate the cost."}</p>
       </fieldset>}
       {topic==="verification" && <p className="rounded-lg bg-purple-50 p-4 leading-7">Please leave out personal codes, names of other people, ID scans and confidential records. CRT will explain the next steps privately. <Link className="font-semibold underline" href="/verification">Read the verification guide</Link></p>}
+      {person && <div className="rounded-xl bg-purple-50 p-5 leading-7"><strong>Introduction request · {person}</strong><p>Describe the opportunity you would like CRT to share. This fictional profile demonstrates the process. For an actual hire, <Link className="underline" href="/contact?inquiry=talent#start-conversation">request talent</Link>.</p></div>}
+      {topic==="siwes" && <div className="rounded-xl bg-purple-50 p-5 leading-7">
+        <h3 className="text-xl font-bold">Industrial Training (IT / SIWES)</h3>
+        <p className="my-3">University and polytechnic students can complete their placement at CRT by enrolling in structured technical training. You’ll work on practical assignments and projects with supervision, reviews and feedback.</p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>Training fee</strong> · ₦200,000 for three months, payable by the student. Ask about other durations or resuming after a break.</li>
+          <li>Attend in person on weekdays in Ibadan. There are no weekend classes.</li>
+          <li>Bring your own laptop for practical sessions.</li>
+          <li>Placement depends on admission and available spaces. Please wait for confirmation from CRT.</li>
+        </ul>
+      </div>}
       {topic==="training" && <p>Classes take place in Ibadan. Bring a personal laptop for practical work.</p>}
       <div className="grid gap-5 sm:grid-cols-2">
         {["Your name","Email address","Phone (optional)","Organisation (optional)",...prompts[topic]].map(label=>(
           <label key={label} className="min-w-0 font-semibold">{label}
-            <input className={input} name={label} maxLength={100} required={["Your name","Email address"].includes(label)|| (topic==="verification" && prompts.verification.includes(label)) || (topic==="appointment" && prompts.appointment.includes(label))}
+            <input className={input} name={label} maxLength={100} required={["Your name","Email address"].includes(label)|| (topic==="siwes" && prompts.siwes.includes(label)) || (topic==="introduction" && prompts.introduction.slice(0,4).includes(label)) || (topic==="verification" && prompts.verification.includes(label)) || (topic==="appointment" && prompts.appointment.includes(label))}
               type={label==="Email address"?"email":label.startsWith("Phone")?"tel":"text"} defaultValue={label.startsWith("Reference")?example:undefined}/>
           </label>
         ))}
