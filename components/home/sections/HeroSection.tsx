@@ -1,27 +1,62 @@
-import Link from "next/link";
+import Link from 'next/link';
+import CapabilityMotion from './CapabilityMotion';
+import styles from './hero.module.css';
+
 export default function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-slate-950 pt-36 pb-24 text-white md:pt-44 md:pb-32" aria-labelledby="crt-home-heading">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(135deg, rgba(126,34,206,.3), transparent 55%), repeating-linear-gradient(0deg, transparent 0px, transparent 47px, rgba(255,255,255,.07) 48px), repeating-linear-gradient(90deg, transparent 0px, transparent 47px, rgba(255,255,255,.07) 48px)" }} />
-            <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-              <p className="mb-6 text-sm font-semibold tracking-[0.28em] text-purple-200">COAST RESEARCH TECHNOLOGY</p>
-              <h1 id="crt-home-heading" className="max-w-5xl text-5xl font-semibold leading-tight tracking-tight md:text-7xl">
-                Systems Built.<br /><span className="text-purple-300">Capability Developed.</span>
-              </h1>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
-                At Coast Research Technology, we build and improve technology systems that solve real problems. We also train people to understand technology, think independently, and develop the skills to create, maintain, and improve those systems.
-              </p>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
-                Through engineering, practical training, and real-world projects, we help individuals and organizations turn knowledge and ideas into working solutions.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Link href="/training" className="inline-flex min-h-12 items-center rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Explore Training <span aria-hidden="true" className="ml-2">→</span></Link>
-                <Link href="/systems-engineering" className="inline-flex min-h-12 items-center rounded-md border border-white/50 px-6 py-3 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Explore Systems Engineering <span aria-hidden="true" className="ml-2">→</span></Link>
-              </div>
-              <div className="mt-16 flex flex-wrap gap-4 text-sm text-purple-200" aria-label="Our capability model">
-                <span>Develop Capability</span><span aria-hidden="true">→</span><span>Demonstrate Capability</span><span aria-hidden="true">→</span><span>Extend Capability Into The World</span>
-              </div>
-            </div>
-          </section>
+    <section className={styles.hero} aria-labelledby="crt-home-heading">
+      <div className={styles.layout}>
+        <div className={styles.copy}>
+          <p className={styles.eyebrow}>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+            >
+              <path d="M12 2 21 7v10l-9 5-9-5V7l9-5z" />
+              <path d="m3 7 9 5 9-5M12 12v10" />
+            </svg>
+            COAST RESEARCH TECHNOLOGY
+          </p>
+          <h1 id="crt-home-heading" className={styles.heading}>
+            Systems Built.
+            <br />
+            <span>Capability Developed.</span>
+          </h1>
+          <p className={styles.lead}>
+            At Coast Research Technology, we build and improve technology
+            systems that solve real problems. We also train people to understand
+            technology, think independently, and develop the skills to create,
+            maintain, and improve those systems.
+          </p>
+          <p className={styles.lead}>
+            Through engineering, practical training, and real-world projects, we
+            help individuals and organizations turn knowledge and ideas into
+            working solutions.
+          </p>
+          <div className={styles.ctas}>
+            <Link href="/training" className={styles.primary}>
+              Explore Training <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/systems-engineering" className={styles.secondary}>
+              Explore Systems Engineering <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+        <CapabilityMotion />
+      </div>
+      <div className={styles.footline} aria-label="Our capability model">
+        <strong>How CRT creates value</strong>
+        <div>
+          <span>Develop Capability</span>
+          <span aria-hidden="true">→</span>
+          <span>Demonstrate Capability</span>
+          <span aria-hidden="true">→</span>
+          <span>Extend Capability Into The World</span>
+        </div>
+      </div>
+    </section>
   );
 }
