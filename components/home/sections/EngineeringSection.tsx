@@ -14,9 +14,8 @@ export default function EngineeringSection() {
     <section className="bg-slate-50 px-6 py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Systems engineering" title="We Build Complete Technology Systems That Solve Real Problems." description="Every organization has different needs. CRT designs, builds, connects, and supports complete software solutions—from websites and business applications to intelligent platforms that coordinate complex operations." />
-        <h3 className="mb-5 text-xl font-semibold text-slate-950">What we engineer</h3>
+        <h3 id="what-we-engineer" className="scroll-mt-24 mb-5 text-xl font-semibold text-slate-950">What we engineer</h3>
         <ServiceCards compact/>
-        <p className="mt-5 text-sm leading-6 text-slate-700">Our work also covers USSD services, database design, cloud infrastructure and deployment.</p>
         <div className="mt-7"><Link href="/systems-engineering" className="font-semibold text-purple-800 hover:underline">Explore Systems Engineering <span aria-hidden="true">→</span></Link></div>
         <div className="mt-14 border-t border-slate-200 pt-10">
           <h3 className="text-2xl font-bold text-slate-950">Different Challenges. Purpose-Built Solutions.</h3>

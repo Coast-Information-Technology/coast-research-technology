@@ -2,8 +2,8 @@ export const services = [
   {
     "slug": "website-development",
     "title": "Website Development",
-    "short": "Help people find your business and get in touch.",
-    "description": "We build websites that explain what you do, show your work and give visitors a clear way to enquire, book or request a quote.",
+    "short": "We build websites where visitors can explore your services, see examples of your work and request a quote.",
+    "description": "We build websites that introduce your business, show your work and answer common questions about services, prices and locations. Visitors can contact the right team or request a quote from any device.",
     "question": "Do you already have a domain, brand identity or website?",
     "projects": [
       "hysync-global",
@@ -15,8 +15,8 @@ export const services = [
   {
     "slug": "web-application-development",
     "title": "Web Application Development",
-    "short": "Give customers a place to book, pay and manage services.",
-    "description": "We build browser-based applications where customers can complete tasks and your team can manage the work behind each request.",
+    "short": "Customers can sign in through a browser to book appointments, make payments and track their requests.",
+    "description": "We build applications people use in a browser. Customers can manage bookings and payments while staff check availability, process requests and follow up from a shared dashboard.",
     "question": "Who will use the application and what should they be able to do?",
     "projects": [
       "techedu-solution",
@@ -28,15 +28,15 @@ export const services = [
   {
     "slug": "mobile-app-development",
     "title": "Mobile App Development",
-    "short": "Reach customers and field teams on Android and iOS.",
-    "description": "We design mobile applications around how people use their phones, including tasks that depend on the camera, notifications or an unreliable connection.",
+    "short": "We build Android and iOS apps that let customers place orders or field teams record visits and upload photos on the go.",
+    "description": "We design Android and iOS applications for customers and field teams. A delivery driver, for example, can photograph a delivery, capture a signature and send the update when the connection returns.",
     "question": "Which devices should the app support and where will people use it?",
     "projects": []
   },
   {
     "slug": "business-systems",
     "title": "Internal Business Applications",
-    "short": "Run daily operations and reporting in one place.",
+    "short": "Give staff one place to assign tasks, track stock and prepare reports without piecing together separate spreadsheets.",
     "description": "We build custom applications that help organisations manage daily operations, coordinate employees, track activities, organise information, generate reports and analyse data to make more informed decisions, all from one central system.",
     "question": "Which departments and activities should the system support?",
     "projects": [
@@ -48,7 +48,7 @@ export const services = [
   {
     "slug": "enterprise-software-development",
     "title": "Enterprise Software Development",
-    "short": "Connect departments, branches and business partners.",
+    "short": "Connect branches and departments so teams can share records, follow approval rules and compare performance across locations.",
     "description": "We design connected software for organisations that need teams across locations to work from consistent records while retaining control over access and approvals.",
     "question": "How many branches, teams and existing systems need to work together?",
     "projects": [
@@ -59,8 +59,8 @@ export const services = [
   {
     "slug": "api-development-integration",
     "title": "API Development & Integration",
-    "short": "Connect payments, data and external services.",
-    "description": "We build the connections that let applications exchange information, from payment confirmations and identity checks to USSD requests and customer notifications.",
+    "short": "We connect your software to payment providers, messaging tools and USSD services so transactions update your records automatically.",
+    "description": "We build connections that let applications exchange information. For example, a customer can request a service by dialling a USSD code on a basic phone, and your system can record the request and send a confirmation.",
     "question": "Which systems or providers need to exchange information?",
     "projects": [
       "techedu-solution",
@@ -71,8 +71,8 @@ export const services = [
   {
     "slug": "business-automation",
     "title": "Business Process Automation",
-    "short": "Automate repeatable work and flag exceptions.",
-    "description": "We turn routine tasks such as approvals, collections, reconciliation and reporting into repeatable workflows with clear points for human review.",
+    "short": "Let your software match payments to invoices, send reminders and flag discrepancies for a team member to review.",
+    "description": "We map routine work and agree on rules for each step. Software can then match payments to invoices, send overdue reminders and route disputed transactions to someone who can resolve them.",
     "question": "Which tasks do staff repeat and when should someone intervene?",
     "projects": [
       "sharpcredit",
@@ -82,7 +82,7 @@ export const services = [
   {
     "slug": "ai-solutions",
     "title": "AI-Powered Solutions",
-    "short": "Match opportunities, interpret information and draft content.",
+    "short": "We build AI tools that match people with relevant opportunities, summarise documents and draft content for human review.",
     "description": "We build AI features into software people already use. We define the information the AI can use, how results are checked and when a person should make the final decision.",
     "question": "What information should the AI use and who should review its output?",
     "projects": [
@@ -93,12 +93,36 @@ export const services = [
   {
     "slug": "software-maintenance",
     "title": "Software Maintenance & Technical Support",
-    "short": "Keep existing systems working as needs change.",
-    "description": "We support live applications, investigate incidents, maintain integrations and improve features as your business and service providers change.",
+    "short": "We investigate faults, repair broken connections and update live software as your business and its service providers change.",
+    "description": "We support software that is already in use. We investigate errors, adapt connections when providers change their services and test fixes before release. We also plan improvements around the problems users report.",
     "question": "What is running today and what problems are you experiencing?",
     "projects": [
       "sharpcredit"
     ]
+  },
+  {
+    "slug": "ui-ux-design",
+    "title": "UI/UX Design",
+    "short": "We design screens and test how people move through tasks such as signing up, finding a product or completing checkout.",
+    "description": "We map the steps people take to complete a task, design the screens they need and test a working prototype. This helps your team spot confusing instructions, missing information and unnecessary steps before development.",
+    "question": "Who will use the product and which task should be easier for them?",
+    "projects": []
+  },
+  {
+    "slug": "database-design",
+    "title": "Database Design",
+    "short": "We organise customer, order and payment records so teams can find information quickly and produce consistent reports.",
+    "description": "We plan how your records fit together, which details must be unique and who can change them. We design the database around the searches and reports your team relies on every day.",
+    "question": "What records do you keep and what questions should your reports answer?",
+    "projects": []
+  },
+  {
+    "slug": "cloud-infrastructure-deployment",
+    "title": "Cloud Infrastructure & Deployment",
+    "short": "We set up cloud hosting, launch your application and put monitoring and backups in place to help you recover from disruptions.",
+    "description": "We prepare the servers, network and access controls your application needs. We set up a repeatable way to release updates, monitor the live service and restore a working version if a release fails.",
+    "question": "What are you launching or moving, and where does it run today?",
+    "projects": []
   }
 ];
 export type Service = typeof services[number];

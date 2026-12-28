@@ -28,7 +28,6 @@ export default function Engineering(){
       <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Engineering services</h2>
       <p className="mb-8 mt-4 max-w-3xl leading-7 text-slate-700">Choose the closest match to see an example, typical requirements and pricing. A single project can combine several services.</p>
       <ServiceCards/>
-      <p className="mt-7 text-slate-700">We also design databases, set up cloud infrastructure and support USSD access for customers using basic phones.</p>
     </section>
     <section id="approach" className="scroll-mt-20 bg-purple-50">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">

@@ -106,5 +106,41 @@ export const guides:Record<string,{heading:string;scenario:string;steps:string[]
     "faq": "Can CRT support an application built by another team?",
     "answer": "We can assess the application, documentation, ownership and access arrangements before agreeing on a repair or ongoing support plan.",
     "related": "api-development-integration"
+  },
+  "ui-ux-design": {
+    "heading": "Help customers complete a booking",
+    "scenario": "A customer selects a date, fills in a form and only then discovers the appointment is unavailable. A revised booking screen can show open slots before asking for personal details.",
+    "steps": [
+      "Trace the journey|Watch where people pause, repeat a step or leave the booking form.",
+      "Design the screens|Show available dates, prices and the next action together.",
+      "Test the prototype|Ask people to book and reschedule, then use their feedback to refine the design."
+    ],
+    "faq": "Can you improve an existing product?",
+    "answer": "Yes. We can review one difficult task, test a revised design and prepare the screens and interactions for your developers.",
+    "related": "web-application-development"
+  },
+  "database-design": {
+    "heading": "Connect each payment to the right order",
+    "scenario": "A distributor records orders and payments in separate spreadsheets. When a customer pays in instalments, staff need to know which orders still have an outstanding balance.",
+    "steps": [
+      "Identify each record|Give each customer, order and payment a distinct reference.",
+      "Connect the records|Allow several payments against one order and check for duplicate entries.",
+      "Test the reports|Compare the calculated balances with known examples, including refunds and partial payments."
+    ],
+    "faq": "Can we keep the information in our spreadsheets?",
+    "answer": "Yes. We review the columns, agree on how to handle duplicates and check totals after a trial import before moving the records.",
+    "related": "business-systems"
+  },
+  "cloud-infrastructure-deployment": {
+    "heading": "Release an update without losing the previous version",
+    "scenario": "A retailer wants to update its ordering system while customers continue shopping. The team needs a way to detect failed orders and return to a working version.",
+    "steps": [
+      "Prepare the environment|Set up hosting, permissions, backups and a separate space to test changes.",
+      "Check the release|Test the ordering process and confirm that the team can restore the previous version.",
+      "Monitor the launch|Track failed orders and response times, alert support and reverse the update if necessary."
+    ],
+    "faq": "Can you work with our current hosting provider?",
+    "answer": "We can assess your existing setup and recommend what to keep or change. We discuss recurring hosting costs separately from the work required to deploy the application.",
+    "related": "software-maintenance"
   }
 };

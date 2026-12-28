@@ -17,8 +17,8 @@ const engineering=services.map(s=>[servicePath(s.slug),s.title,s.slug]);
 const courses=(list:string[][])=>list.map(([slug,title])=>["/training/"+slug,title]);
 const menus:Record<string,{heading:string;links:string[][]}[]>={
  Engineering:[
-  {heading:"Applications & platforms",links:engineering.slice(0,5)},
-  {heading:"Integration, intelligence & support",links:[...engineering.slice(5),["/systems-engineering","All engineering services →"],["/projects","View projects →"]]}],
+  {heading:"Design, applications & platforms",links:[...engineering.slice(0,5),engineering[9],["/systems-engineering","All engineering services →"]]},
+  {heading:"Data, infrastructure & integration",links:[...engineering.slice(5,9),...engineering.slice(10),["/projects","View projects →"]]}],
  Training:[
   {heading:"Professional programmes · 7 months",links:courses(diplomas)},
   {heading:"Accelerators · 3 months",links:[...courses(accelerators),["/training/it-siwes","IT & SIWES"],["/training#admissions-heading","Admissions"],["/training#faqs","Training FAQs"],["/training","Explore all training →"]]}],

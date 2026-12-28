@@ -10,6 +10,9 @@ const local:Prices={
   "api-development-integration": 2000000,
   "business-automation": 3000000,
   "ai-solutions": 3000000,
-  "software-maintenance": null
+  "software-maintenance": null,
+  "ui-ux-design": null,
+  "database-design": null,
+  "cloud-infrastructure-deployment": null
 };
 export async function getServicePrices():Promise<Prices>{return {...local};}

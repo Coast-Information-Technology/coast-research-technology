@@ -52,8 +52,8 @@ export default async function ServicePage({params}:Props){
       <div className="grid gap-8 border-t pt-10 md:grid-cols-2">
         <div><h2 className="text-2xl font-semibold">{guide.faq}</h2><p className="my-4 leading-7 text-slate-700">{guide.answer}</p>
         {related&&<Link className="font-semibold text-purple-800" href={servicePath(related.slug)}>Explore {related.title} →</Link>}</div>
-        <div><h2 className="mb-3 text-2xl font-semibold">{examples.length?"Related work":"Planning a mobile launch?"}</h2>
-          {examples.length?examples.map(p=><Link key={p.slug} href={"/projects/"+p.slug} className="flex justify-between border-b py-3 font-semibold text-purple-800">{p.name} <span>↗</span></Link>):<p className="leading-7">Bring a list of the devices your users have, any features that must work offline and the systems you need to connect. We’ll use it to plan a first version.</p>}
+        <div><h2 className="mb-3 text-2xl font-semibold">{examples.length?"Related work":"What to bring to our first conversation"}</h2>
+          {examples.length?examples.map(p=><Link key={p.slug} href={"/projects/"+p.slug} className="flex justify-between border-b py-3 font-semibold text-purple-800">{p.name} <span>↗</span></Link>):<p className="leading-7">{s.question} A brief outline is enough. Please leave out passwords, customer records and confidential documents.</p>}
         </div>
       </div>
       <div className="mt-12 rounded-2xl bg-purple-50 p-8"><h2 className="mb-5 text-2xl font-semibold">Tell us about your project</h2><EngineeringCTA href={href}/></div>
