@@ -9,9 +9,9 @@ export default function PhilosophySection() {
                 <figure className="overflow-hidden rounded-2xl border border-purple-100 bg-purple-950 shadow-sm">
                   <Image
                     src="/media/home/crt-web-hom-img-09.webp"
-                    alt="Illustrative photograph of two people reviewing software code together on a laptop, one pointing at the code on the screen."
-                    width={1440}
-                    height={961}
+                    alt="Conceptual illustration of an engineer connecting a code module into a layered system of applications, data and infrastructure."
+                    width={1200}
+                    height={900}
                     sizes="(min-width: 1280px) 608px, (min-width: 1024px) 46vw, calc(100vw - 48px)"
                     className="block h-auto w-full"
                     loading="lazy"
