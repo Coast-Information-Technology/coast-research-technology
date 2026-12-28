@@ -19,7 +19,8 @@ export function createCapabilityAnimation(
   const ctx = context;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const TAU = Math.PI * 2,
-    interval = 6500;
+    interval = 7300,
+    transitionDuration = 1150;
   let active = 0,
     previous = 0,
     elapsed = 0,
@@ -35,20 +36,22 @@ export function createCapabilityAnimation(
     visible = false,
     destroyed = false;
   let frameId = 0,
-    last = 0;
+    last = 0,
+    drawCost = 0,
+    desktopInterval = 1000 / 60;
 
-  function project(p: Vector, angle: number, tilt: number): Vector {
-    let [x, y, z] = p;
-    let ca = Math.cos(angle),
-      sa = Math.sin(angle);
-    let X = x * ca + z * sa,
-      Z = -x * sa + z * ca;
-    const c = Math.cos(tilt),
-      s = Math.sin(tilt),
-      Y = y * c - Z * s;
-    Z = y * s + Z * c;
-    const q = 4.2 / (4.2 - Z);
-    return [X * q, Y * q, Z];
+  // Reuse rotation coefficients for every vertex in a frame.
+  function projector(angle: number, tilt: number) {
+    const ca = Math.cos(angle), sa = Math.sin(angle);
+    const c = Math.cos(tilt), s = Math.sin(tilt);
+    return ([x, y, z]: Vector): Vector => {
+      const X = x * ca + z * sa;
+      const Z = -x * sa + z * ca;
+      const Y = y * c - Z * s;
+      const depth = y * s + Z * c;
+      const q = 4.2 / (4.2 - depth);
+      return [X * q, Y * q, depth];
+    };
   }
   function shape(i: number, u: number, v: number, time: number): Vector {
     if (i === 0) {
@@ -83,23 +86,25 @@ export function createCapabilityAnimation(
     const cx = w * 0.5 + dx * 16,
       cy = h * 0.5 + dy * 12,
       scale = Math.min(w * 0.275, h * 0.275);
-    let angle = t * 0.28 + dx * 0.45 + (0.3 + i * 0.3),
-      tilt = 0.56 + dy * 0.36;
-    let palette = [
+    const angle = t * 0.24 + dx * 0.38 + (0.3 + i * 0.3),
+      tilt = 0.56 + dy * 0.30;
+    const project = projector(angle, tilt);
+    const palette = [
       ['#f7d9ff', '#cc91f5', '#7a2fa6'],
       ['#efe1ff', '#aa9af7', '#7655bc'],
       ['#fff1ff', '#eface7', '#ae57ce'],
     ][i];
 
     // Smooth translucent metallic surface: an original kinetic sculpture, rather than a dashboard.
-    const nu = w < 480 ? 44 : 56,
-      nv = i === 1 ? 12 : w < 480 ? 18 : 24,
+    const nu = w < 480 ? 40 : 56,
+      nv = i === 1 ? 12 : w < 480 ? 16 : 24,
       vmax = i === 2 ? Math.PI : TAU;
     const faces: { p: Vector[]; z: number; col: number[] }[] = [];
+    const base = i === 1 ? [101, 54, 161] : i === 2 ? [137, 49, 147] : [104, 34, 148];
     // Share projected vertices between adjacent faces instead of recomputing them four times.
     const vertices: Vector[][] = Array.from({ length: nu + 1 }, (_, a) =>
       Array.from({ length: nv + 1 }, (_, b) =>
-        project(shape(i, (a / nu) * TAU, (b / nv) * vmax, t), angle, tilt)
+        project(shape(i, (a / nu) * TAU, (b / nv) * vmax, t))
       )
     );
     for (let a = 0; a < nu; a++)
@@ -110,36 +115,22 @@ export function createCapabilityAnimation(
           vertices[a + 1][b + 1],
           vertices[a][b + 1],
         ];
-        const A = p[1].map((n, k) => n - p[0][k]),
-          B = p[3].map((n, k) => n - p[0][k]);
-        const N = [
-            A[1] * B[2] - A[2] * B[1],
-            A[2] * B[0] - A[0] * B[2],
-            A[0] * B[1] - A[1] * B[0],
-          ],
-          m = Math.hypot(...N) || 1;
-        const normal = N.map((n) => n / m);
-        const lit = Math.max(
-          0,
-          Math.abs(-0.48 * normal[0] - 0.71 * normal[1] + 0.52 * normal[2])
-        );
-        const rim = Math.pow(1 - Math.min(1, Math.abs(normal[2])), 2),
-          spec = Math.pow(lit, 8),
-          z = p.reduce((sum, q) => sum + q[2], 0) / 4;
-        let base =
-          i === 1 ? [101, 54, 161] : i === 2 ? [137, 49, 147] : [104, 34, 148];
-        const strength = 0.16 + 0.52 * lit + 0.18 * rim,
-          highlight = spec * 0.4 + rim * 0.16;
-        const col = base.map((v, k) =>
-          Math.min(
-            255,
-            Math.round(
-              v * strength +
-                [154, 113, 187][k] * lit +
-                [129, 143, 94][k] * highlight
-            )
-          )
-        );
+        // Direct vector arithmetic avoids several temporary arrays per face.
+        const ax = p[1][0] - p[0][0], ay = p[1][1] - p[0][1], az = p[1][2] - p[0][2];
+        const bx = p[3][0] - p[0][0], by = p[3][1] - p[0][1], bz = p[3][2] - p[0][2];
+        const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+        const m = Math.hypot(nx, ny, nz) || 1;
+        const lit = Math.min(1, Math.abs(-0.48 * nx - 0.71 * ny + 0.52 * nz) / m);
+        const edge = 1 - Math.min(1, Math.abs(nz) / m);
+        const rim = edge * edge, spec = Math.pow(lit, 8);
+        const z = (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4;
+        const strength = 0.16 + 0.52 * lit + 0.18 * rim;
+        const highlight = spec * 0.4 + rim * 0.16;
+        const col = [
+          Math.min(255, Math.round(base[0] * strength + 154 * lit + 129 * highlight)),
+          Math.min(255, Math.round(base[1] * strength + 113 * lit + 143 * highlight)),
+          Math.min(255, Math.round(base[2] * strength + 187 * lit + 94 * highlight)),
+        ];
         faces.push({ p, z, col });
       }
     faces.sort((a, b) => a.z - b.z);
@@ -160,48 +151,39 @@ export function createCapabilityAnimation(
       ctx.stroke();
     }
     ctx.restore();
-    const bands = i === 2 ? 20 : w < 480 ? 22 : 28;
-    const points = w < 480 ? 52 : 72;
+    // Draw the luminous wire detail from the already projected mesh, rather
+    // than recalculating thousands of points for the overlay every frame.
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    for (let j = 0; j < bands; j++) {
-      let v = i === 2 ? (j / (bands - 1)) * Math.PI : (j / bands) * TAU;
-      let zsum = 0,
-        arr = [];
-      for (let k = 0; k <= points; k++) {
-        let u = (k / points) * TAU;
-        const p = project(shape(i, u, v, t), angle, tilt);
-        arr.push(p);
-        zsum += p[2];
-      }
-      let depth = zsum / (points + 1);
+    const bandCount = i === 2 ? nv + 1 : nv;
+    for (let b = 0; b < bandCount; b++) {
+      let zsum = 0;
+      for (let a = 0; a <= nu; a++) zsum += vertices[a][b][2];
+      const depth = zsum / (nu + 1);
       ctx.globalAlpha = alpha * (0.13 + 0.14 * (0.5 + depth * 0.25));
-      ctx.strokeStyle =
-        j % 5 === 0 ? palette[0] : j % 2 ? palette[1] : palette[2];
-      ctx.lineWidth = j % 5 === 0 ? 1.3 : 0.75;
+      ctx.strokeStyle = b % 5 === 0 ? palette[0] : b % 2 ? palette[1] : palette[2];
+      ctx.lineWidth = b % 5 === 0 ? 1.3 : 0.75;
       ctx.beginPath();
-      arr.forEach((p, k) =>
-        k
-          ? ctx.lineTo(cx + p[0] * scale, cy + p[1] * scale)
-          : ctx.moveTo(cx + p[0] * scale, cy + p[1] * scale)
-      );
+      for (let a = 0; a <= nu; a++) {
+        const p = vertices[a][b];
+        if (a) ctx.lineTo(cx + p[0] * scale, cy + p[1] * scale);
+        else ctx.moveTo(cx + p[0] * scale, cy + p[1] * scale);
+      }
       ctx.stroke();
     }
-    const lines = i === 2 ? 36 : 16;
+    const lines = i === 2 ? (w < 480 ? 20 : 28) : 16;
     for (let j = 0; j < lines; j++) {
-      const u = (j / lines) * TAU;
+      const a = Math.round((j / lines) * nu);
       ctx.globalAlpha = alpha * (i === 2 ? 0.14 : 0.09);
       ctx.strokeStyle = palette[0];
       ctx.lineWidth = 0.8;
       ctx.beginPath();
-      for (let k = 0; k <= 54; k++) {
-        let v = ((i === 2 ? Math.PI : TAU) * k) / 54;
-        const p = project(shape(i, u, v, t), angle, tilt);
-        k
-          ? ctx.lineTo(cx + p[0] * scale, cy + p[1] * scale)
-          : ctx.moveTo(cx + p[0] * scale, cy + p[1] * scale);
+      for (let b = 0; b <= nv; b++) {
+        const p = vertices[a][b];
+        if (b) ctx.lineTo(cx + p[0] * scale, cy + p[1] * scale);
+        else ctx.moveTo(cx + p[0] * scale, cy + p[1] * scale);
       }
       ctx.stroke();
     }
@@ -210,9 +192,14 @@ export function createCapabilityAnimation(
 
   function render() {
     if (destroyed || w <= 1 || h <= 1) return;
+    const start = performance.now();
     ctx.clearRect(0, 0, w, h);
-    if (transition < 1) drawShape(previous, 1 - transition);
-    drawShape(active, transition);
+    // Ease in/out so the new form arrives gently instead of fading linearly.
+    const blend = transition * transition * (3 - 2 * transition);
+    if (blend < 1) drawShape(previous, 1 - blend);
+    drawShape(active, blend);
+    const cost = performance.now() - start;
+    drawCost = drawCost ? drawCost * 0.9 + cost * 0.1 : cost;
   }
   function selectStage(stage: number) {
     if (stage < 0 || stage > 2 || !Number.isInteger(stage)) return;
@@ -243,16 +230,21 @@ export function createCapabilityAnimation(
       last = 0;
       return;
     }
-    // Cap drawing to 30fps while retaining the prototype's timing and 750ms shape crossfade.
-    const dt = last ? now - last : 1000 / 30;
-    if (dt >= 1000 / 30 - 1) {
+    // Keep mobile at 30fps; render at up to display speed on capable desktop
+    // views, falling back to 30fps when the actual draw cost is too high.
+    if (drawCost > 12) desktopInterval = 1000 / 30;
+    else if (drawCost < 8) desktopInterval = 1000 / 60;
+    const target = w < 480 ? 1000 / 30 : desktopInterval;
+    const dt = last ? now - last : target;
+    if (dt >= target - 1) {
       last = now;
       const step = Math.min(dt, 80);
       t += step * 0.001;
       elapsed += step;
-      transition = Math.min(1, transition + step / 750);
-      dx += (px - dx) * 0.09;
-      dy += (py - dy) * 0.09;
+      transition = Math.min(1, transition + step / transitionDuration);
+      const easing = 1 - Math.exp(-step / 340);
+      dx += (px - dx) * easing;
+      dy += (py - dy) * easing;
       if (elapsed >= interval) selectStage((active + 1) % 3);
       else render();
     }
@@ -260,21 +252,21 @@ export function createCapabilityAnimation(
   }
   function setPlaying(playing: boolean) {
     play = playing;
-    if (!play) {
-      transition = 1;
-      // Preserve a complete sculpture when paused.
-    }
+    if (!play && reduce.matches) transition = 1;
     callbacks.onPlaying(play);
     render();
     schedule();
   }
   function resize() {
     const bounds = panel.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = bounds.width;
     h = bounds.height;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+    // Lower the canvas pixel budget on high-DPI phones without shrinking it visually.
+    const dpr = Math.min(window.devicePixelRatio || 1, w < 480 ? 1.35 : 1.75);
+    const pixelWidth = Math.max(1, Math.round(w * dpr));
+    const pixelHeight = Math.max(1, Math.round(h * dpr));
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (visible) render();
   }

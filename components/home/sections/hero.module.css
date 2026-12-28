@@ -204,7 +204,7 @@
     min-height: 0;
   }
   .copy {
-    padding: 25px 0 35px;
+    padding: 20px 0 20px;
   }
   .eyebrow {
     margin-bottom: 20px;
@@ -219,7 +219,7 @@
   .visual {
     width: min(100%, 590px);
     margin: 0 auto;
-    height: clamp(260px, 60vw, 445px);
+    height: clamp(250px, 54vw, 415px);
   }
   .ctas {
     margin-top: 24px;
@@ -227,25 +227,27 @@
 }
 @media (max-width: 480px) {
   .hero {
-    padding: 99px 18px 24px;
+    padding: 88px 18px 20px;
   }
   .copy {
-    padding: 22px 0 26px;
+    padding: 14px 0 14px;
   }
   .eyebrow {
     font-size: 10px;
     letter-spacing: 0.1em;
-    gap: 7px;
+    margin-bottom: 16px;
   }
   .heading {
     font-size: clamp(42px, 12.3vw, 60px);
-    margin-bottom: 22px;
+    margin-bottom: 16px;
   }
   .lead {
     font-size: 15px;
-    line-height: 1.66;
+    line-height: 1.6;
+    margin-bottom: 13px;
   }
   .ctas {
+    margin-top: 18px;
     gap: 8px;
   }
   .primary,
@@ -255,7 +257,11 @@
     min-height: 48px;
   }
   .visual {
-    height: clamp(235px, 78vw, 340px);
+    height: clamp(220px, 69vw, 300px);
+  }
+  .footline {
+    margin-top: 14px;
+    padding-top: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
