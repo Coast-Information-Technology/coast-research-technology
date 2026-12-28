@@ -101,11 +101,11 @@
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(ellipse 52% 47% at 50% 50%,
-    rgba(124, 58, 237, 0.32) 0%,
-    rgba(151, 64, 206, 0.24) 35%,
-    rgba(184, 115, 231, 0.14) 62%,
-    rgba(203, 159, 236, 0.045) 82%,
+  background: radial-gradient(ellipse 53% 48% at 50% 50%,
+    rgba(124, 58, 237, 0.40) 0%,
+    rgba(139, 47, 207, 0.31) 35%,
+    rgba(157, 78, 218, 0.18) 62%,
+    rgba(185, 123, 231, 0.06) 82%,
     transparent 100%);
 }
 .sculpture {
