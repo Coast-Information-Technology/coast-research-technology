@@ -1,10 +1,38 @@
-import type { Metadata } from "next";
-import UpcomingPage from "@/components/public/UpcomingPage";
-export const metadata: Metadata = {
-  title: "Verification Systems | Coast Research Technology",
-  description: "CRT's verification architecture includes approved public profiles, certificates, QR codes, and capability evidence. This section is under implementation.",
-  robots: { index: false, follow: true },
-};
-export default function Page() {
-  return <UpcomingPage eyebrow="Trust Through Evidence" title="Verification Systems" explanation="CRT's verification architecture includes approved public profiles, certificates, QR codes, and capability evidence. This section is under implementation." />;
+import { Action } from "@/components/home/HomeUI";
+
+export const metadata = { title: "Check a CRT certificate or ID | Coast Research Technology" };
+
+const checks = [
+  ["certificate", "Certificates and skills", "Find the certificate reference and programme name. Ask CRT to check the issue status. If you need to assess skills, ask the holder for a project they have chosen to share."],
+  ["qr-verification", "Student, instructor and staff IDs", "Ask the holder to present their CRT card. Scan its QR code with your camera and check the destination before opening it. If a CRT record is available, compare the displayed name, role and card status with the card. If anything differs, contact CRT."],
+  ["profile-verification", "Student or staff confirmation", "Without a card, explain who you represent, what you need confirmed and why. Obtain the person’s permission. CRT will advise how to provide a reference privately and review the request before sharing any details."],
+  ["clients", "Client and project references", "For a business reference, tell us which public project you are asking about and why. CRT can confirm a client relationship only with the client’s permission."]
+];
+
+export default function VerificationPage() {
+  return (
+    <main id="main-content" className="bg-slate-50 pb-20 pt-20 text-slate-950">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="max-w-3xl py-12">
+          <p className="text-xs font-bold uppercase tracking-widest text-purple-800">CRT verification</p>
+          <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">What would you like to check?</h1>
+          <p className="mt-5 text-lg leading-8 text-slate-700">Choose the check you need, follow the instructions and request confirmation from CRT. Automatic code checks are not yet available here.</p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2">
+          {checks.map(([id, title, body], i) => (
+            <article key={id} id={id} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-7">
+              <span className="text-sm font-bold text-purple-700">0{i+1}</span>
+              <h2 className="my-3 text-xl font-semibold">{title}</h2>
+              <p className="leading-7 text-slate-700">{body}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 rounded-2xl bg-purple-100 p-7">
+          <h2 className="text-xl font-semibold">Keep personal records private</h2>
+          <p className="my-4 max-w-3xl leading-7">There is no public name search. A QR code alone does not prove identity. If a link fails or asks for a password, stop and contact CRT. Please leave ID photos, private records and personal codes out of your initial enquiry.</p>
+          <Action href="/contact?inquiry=verification#start-conversation">Request verification support</Action>
+        </div>
+      </div>
+    </main>
+  );
 }

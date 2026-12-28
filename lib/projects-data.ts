@@ -71,7 +71,7 @@ export const projects: Project[] = [
       {title:"Ongoing technical supervision",description:"Monitoring, fault investigation, provider API updates, complaint resolution support and continuous technical improvement."}
     ],
     engineering:"The operating platform coordinates automated loan activities, while CRT oversees technical continuity, investigates failed or uncertain payment states, reconciles records, and updates integrations when requirements change. The web application exists; USSD remains the client's principal channel.",
-    evidence:"Operational dashboards and production-support records are available for controlled review. Internal performance metrics, financial screenshots, provider-specific details, and confidential customer records are excluded pending Uche's written authorization.",
+    evidence:"The system supports automated reporting and reconciliation. Customer records and internal financial reports remain private.",
     disclosure:"Public-facing screenshots and quantitative disbursement claims are withheld pending the client's specific approval."
   },
   {
