@@ -49,7 +49,7 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
       if(value&&!["Your name","Email address","Message","consent","website"].includes(label))lines.push(label+": "+value);
     });
     const body=new URLSearchParams({
-      "form-name":inbox[topic],website:get("website"),topic:title,profile:person||"",
+      "form-name":inbox[topic],website:get("website"),category:topic,topic:title,profile:person||"",
       name:get("Your name"),email:get("Email address"),message:get("Message"),
       details:lines.join("\n"),consent:get("consent")
     });
