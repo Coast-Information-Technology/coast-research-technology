@@ -102,3 +102,14 @@
     border-radius: 1rem;
   }
 }
+
+/* On phones: section title, portrait, then the original explanatory copy. */
+@media (max-width: 767px) {
+  .layout { gap: 0; }
+  .content { display: contents; }
+  .content > :first-child { grid-row: 1; margin-bottom: 1.25rem; }
+  .media { grid-row: 2; margin-bottom: 1.5rem; }
+  .statement { grid-row: 3; }
+  .copy { grid-row: 4; }
+  .takeaway { grid-row: 5; }
+}
