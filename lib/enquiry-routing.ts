@@ -15,8 +15,8 @@ export const inbox:Record<string,string>={
   general:departmentForms.hello, appointment:departmentForms.appointments
 };
 
-/** Keep the talent alias separate from Academy until the talent mailbox opens. */
+/** Talent and training share the Academy mailbox but retain separate form records. */
 export function contactEmail(topic:string){
-  const local:Record<string,string>={"crt-training":"academy","crt-projects":"pm","crt-talent":"academic","crt-general":"hello","crt-appointments":"hello"};
+  const local:Record<string,string>={"crt-training":"academy","crt-projects":"pm","crt-talent":"academy","crt-general":"hello","crt-appointments":"hello"};
   return (local[inbox[topic]]||"hello")+"@coastresearchtechnology.com";
 }
