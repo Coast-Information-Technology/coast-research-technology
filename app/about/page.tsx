@@ -65,7 +65,7 @@ export default function AboutPage() {
         </div>
         <figure className={gapStyles.media}>
           <Image
-            src="/media/about/crt-web-about-img-capability-workspace.webp"
+            src="/media/about/crt-web-about-img-capability-workspace-refined.webp"
             alt="A woman wearing a headset works on a laptop surrounded by purple digital technology displays."
             width={1024}
             height={1024}
