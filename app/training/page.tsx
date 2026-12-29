@@ -226,7 +226,7 @@ export default function TrainingPage() {
         </div>
       </div>
       <dl className="my-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{[["Location","Ibadan, Oyo State, Nigeria"],["Schedule",trainingPolicy.days],["Equipment",trainingPolicy.laptop],["Duration","7 months for professional programmes, 3 for accelerators"]].map(([key,value])=><div key={key}><dt className="font-semibold">{key}</dt><dd className="mt-1 text-slate-700">{value}</dd></div>)}</dl>
-      <div className="flex flex-wrap items-center gap-5"><CTA href="/contact?inquiry=training#start-conversation">Speak With Admissions</CTA><a className="font-semibold text-purple-800 hover:underline" href="https://www.google.com/maps/dir/?api=1&destination=Coast+Research+Technology+Ibadan+Nigeria">Get Directions →</a></div>
+      <div className="flex flex-wrap items-center gap-5"><CTA href="/contact?inquiry=training#start-conversation">Ask a Training Question</CTA><a className="font-semibold text-purple-800 hover:underline" href="https://www.google.com/maps/dir/?api=1&destination=Coast+Research+Technology+Ibadan+Nigeria">Get Directions →</a></div>
     </section>
 
     <section id="faqs" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8" aria-labelledby="faqs-heading"><Heading id="faqs-heading" label="Frequently Asked Questions" title="Training Questions, Answered" />
@@ -237,8 +237,8 @@ export default function TrainingPage() {
       <Heading id="admissions-heading" label="Admissions & Enrolment" title="Let’s Find the Right Starting Point for You" description="You may still be exploring your options, already have a field in mind or be ready to begin. Choose the next step that best reflects where you are."/>
       <div className="grid gap-5 md:grid-cols-2">{[
         ["I Want to Explore the Programmes","Compare subjects, practical projects and skills across each field.","Explore Training Programmes","#programmes"],
-        ["I Need Help Choosing a Programme","Use CRT PathFinder to talk through your interests, strengths, background and ambitions with an adviser.","Help Me Choose a Programme","/training/pathfinder"],
-        ["I Have Questions About Training","Ask about requirements, tuition, instalments, schedules, available places and upcoming intakes.","Speak With Admissions","/contact?inquiry=training#start-conversation"],
+        ["I Need Help Choosing a Programme","Answer a few questions about your interests, strengths and goals. A CRT adviser will email you programme recommendations and explain why each one may suit you.","Start CRT PathFinder","/training/pathfinder"],
+        ["I Have Questions About Training","Send our admissions team a question about fees, entry requirements, class schedules or start dates. We’ll reply by email.","Ask a Training Question","/contact?inquiry=training#start-conversation"],
         ["I’m Ready to Begin","Check that you can attend weekday classes in Ibadan and bring a laptop. Applications are completed in person.","How to Apply","#how-to-apply"]
       ].map(([title,body,label,href],i)=><article className="flex flex-col items-start rounded-2xl border border-slate-200 bg-white p-7" key={title}>
         <h3 className="text-xl font-semibold">{title}</h3><p className="mb-6 mt-3 flex-1 leading-7 text-slate-700">{body}</p>

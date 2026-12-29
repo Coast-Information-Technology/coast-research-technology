@@ -1,236 +1,60 @@
-'use client';
+// app/(auth)/register/page.tsx
+// Public selection and inactive account screens. No credentials are collected.
+import AccountLayout from "@/components/AccountLayout";
+import Link from "next/link";
+import { ArrowLeft, Briefcase, ChevronRight, GraduationCap, Users } from "lucide-react";
 
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-// import { emailPasswordResetLink, postApiRequest } from '@/lib/apiRequest';
-import { signUpSchema } from '@/lib/zodDefinition';
-import { Eye, EyeOff, Lock, Mail, Phone } from 'lucide-react';
-import AccountLayout from '@/components/AccountLayout';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import React, { useState, useEffect } from 'react';
-import { TbEyeClosed } from 'react-icons/tb';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.min.css';
+export const metadata = {title:"Register | Coast Research Technology",robots:{index:false}};
 
-const SignUpPage: React.FC = () => {
-  const router = useRouter();
+const options = [
+  {id:"student",name:"Student",icon:GraduationCap,action:"Activate student account",
+   description:"I’ve enrolled for training and received a student activation code from CRT."},
+  {id:"client",name:"Project client",icon:Briefcase,action:"Activate client account",
+   description:"I have a project with CRT and a client activation code."},
+  {id:"recruiter",name:"Recruiter",icon:Users,action:"Create recruiter account",
+   description:"I want to register my organisation to recruit CRT talent. No code is needed."}
+];
+const linkStyle="font-semibold text-purple-800 hover:underline";
+const recruiterFields=["Full name","Work email address","Phone number","Organisation name","Job title","Organisation website (optional)","Password","Confirm password"];
 
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    confirmPassword: '',
-    gender: '',
-  });
-
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
-  const [pending, setPending] = useState(false);
-  const [countdown, setCountdown] = useState(180); // 3 minutes countdown
-  const [showResend, setShowResend] = useState(false);
-
-  useEffect(() => {
-    const validationResult = signUpSchema.safeParse(formData);
-    if (!validationResult.success) {
-      const newErrors: { [key: string]: string } = {};
-      validationResult.error.errors.forEach((error) => {
-        if (error.path.length > 0) {
-          newErrors[error.path[0] as string] = error.message;
-        }
-      });
-      setErrors(newErrors);
-    } else {
-      setErrors({});
-    }
-  }, [formData]);
-
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setPending(true);
-    setErrors({});
-
-    // Validate form data using Zod schema
-    const validationResult = signUpSchema.safeParse(formData);
-    if (!validationResult.success) {
-      const newErrors: { [key: string]: string } = {};
-      validationResult.error.errors.forEach((error) => {
-        if (error.path.length > 0) {
-          newErrors[error.path[0] as string] = error.message;
-        }
-      });
-      setErrors(newErrors);
-      setPending(false);
-      return;
-    }
-
-    try {
-      const response = await fetch(
-        `process.env.NEXT_PUBLIC_API_URL/api/auth/signup`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Signup failed. Please try again.');
-      }
-
-      toast.success('Account created successfully! Redirecting...');
-      router.push('/dashboard'); // Redirect after successful signup
-    } catch (error: unknown) {
-      console.error('Signup Error:', error);
-      setErrors({
-        general: error instanceof Error ? error.message : 'An error occurred',
-      });
-      toast.error(error instanceof Error ? error.message : 'An error occurred');
-    } finally {
-      setPending(false);
-    }
-  };
-
-  useEffect(() => {
-    if (countdown > 0) {
-      const timer = setInterval(() => setCountdown((prev) => prev - 1), 1000);
-      return () => clearInterval(timer);
-    } else {
-      setPending(false);
-      setShowResend(true);
-    }
-  }, [countdown]);
-
-  return (
-    <AccountLayout register>
-        <ToastContainer />
-        <div>
-          <div className="pb-6">
-            <h1 className="text-2xl font-bold text-foreground">
-              Create a New Account
-            </h1>
-            <p className="text-gray-500 dark:text-gray-400 text-sm">
-              Already have an account?{' '}
-              <span className="text-[#800080] dark:text-purple-300 font-bold underline">
-                <Link href="/login">Login</Link>
-              </span>
-            </p>
-          </div>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Email */}
-            <div className="text-foreground">
-              <div className="flex items-center">
-                <Input
-                  id="email"
-                  name="email"
-                  placeholder="Please enter your email"
-                  className="bg-gray-100 rounded-[15px] px-6 py-5 border-0 font-semibold text-slate-900 w-full"
-                  type="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Password */}
-            <div className="text-foreground">
-              <div className="flex items-center relative">
-                <Input
-                  id="password"
-                  name="password"
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="Password"
-                  className="bg-gray-100 rounded-[15px] px-6 py-3 border-0 font-semibold text-slate-900 w-full"
-                  value={formData.password}
-                  onChange={handleInputChange}
-                  required
-                />
-                <span
-                  className="cursor-pointer absolute right-4"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? <Eye size={22} /> : <TbEyeClosed size={22} />}
-                </span>
-              </div>
-            </div>
-
-            {/* Confirm Password */}
-            <div className="text-foreground">
-              <div className="flex items-center relative">
-                <Input
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  type={showConfirmPassword ? 'text' : 'password'}
-                  placeholder="Confirm Password"
-                  className="bg-gray-100 rounded-[15px] px-6 py-3 border-0 font-semibold text-slate-900 w-full"
-                  value={formData.confirmPassword}
-                  onChange={handleInputChange}
-                  required
-                />
-                <span
-                  className="cursor-pointer absolute right-4"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                >
-                  {showConfirmPassword ? (
-                    <Eye size={22} />
-                  ) : (
-                    <TbEyeClosed size={22} />
-                  )}
-                </span>
-              </div>
-            </div>
-
-            {/* Gender */}
-            <div className="text-foreground pb-8">
-              <div className="flex items-center">
-                <select
-                  id="gender"
-                  name="gender"
-                  className="bg-gray-100 rounded-[15px] px-6 py-3 border-0 font-semibold text-slate-900 w-full"
-                  value={formData.gender}
-                  onChange={handleInputChange}
-                  required
-                >
-                  <option value="" disabled>
-                    Select Gender
-                  </option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Submit Button */}
-            <div className="relative">
-              <Button
-                type="submit"
-                disabled={pending && countdown > 0}
-                className="w-full bg-[#800080] hover:bg-[#bb48bb] text-white py-3 rounded-[15px]"
-              >
-                {pending && countdown > 0
-                  ? `Resend Activation Link in ${Math.floor(countdown / 60)
-                      .toString()
-                      .padStart(2, '0')}:${(countdown % 60)
-                      .toString()
-                      .padStart(2, '0')}`
-                  : pending
-                  ? 'Resend Activation Link'
-                  : 'Sign Up'}
-              </Button>
-            </div>
-          </form>
-        </div>
-    </AccountLayout>
-  );
-};
-
-export default SignUpPage;
+/** Keep each choice directly accessible while account services are inactive. */
+export default function RegisterPage({searchParams}:{searchParams:{type?:string}}){
+  const selected=options.find(option=>option.id===searchParams.type);
+  const recruiter=selected?.id==="recruiter";
+  return <AccountLayout register>
+    {selected&&<Link href="/register" className={"mb-6 inline-flex items-center gap-2 text-sm "+linkStyle}>
+      <ArrowLeft size={16} aria-hidden="true"/>All account types
+    </Link>}
+    <h1 className="text-3xl font-semibold tracking-tight">{selected?.action||"Choose your account type"}</h1>
+    {!selected?<>
+      <p className="mt-3 text-sm leading-6 text-slate-700">Select a role to see what you’ll need. Online activation and registration will be available soon.</p>
+      <div className="my-6 grid gap-3">
+        {options.map(({id,name,icon:Icon,description})=>
+          <Link key={id} href={"/register?type="+id} className="group flex items-center gap-3 rounded-2xl border border-slate-200 p-4 transition hover:border-purple-600 focus-visible:outline-purple-700">
+            <span className="rounded-xl bg-purple-50 p-3 text-purple-800"><Icon size={22} aria-hidden="true"/></span>
+            <span className="flex-1"><strong className="block text-lg font-semibold">{name}</strong>
+              <span className="mt-1 block text-sm leading-5 text-slate-700">{description}</span>
+            </span>
+            <ChevronRight className="shrink-0 text-purple-800" size={18} aria-hidden="true"/>
+          </Link>)}
+      </div>
+    </>:<>
+      <p className="my-4 text-sm leading-6 text-slate-700">{recruiter?
+        "Recruiters can register without an activation code. Online registration is coming soon.":
+        "You’ll need the email address you gave CRT and your "+(selected.id==="student"?"student":"client")+" activation code. Online activation is coming soon."}</p>
+      <fieldset disabled className="mb-5 grid gap-4">
+        <legend className="mb-3 text-sm font-semibold">Preview only · These fields are inactive</legend>
+        {(recruiter?recruiterFields:["Email address","Activation code"]).map(label=>
+          <label className="text-sm font-medium" key={label}>{label}
+            <input disabled autoComplete="off" type={label.toLowerCase().includes("password")?"password":"text"} className="mt-1.5 block w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-50 p-3"/>
+          </label>)}
+        <button type="button" disabled className="cursor-not-allowed rounded-lg bg-purple-800 px-5 py-3 font-semibold text-white opacity-60">{recruiter?"Create account":"Verify activation code"}</button>
+      </fieldset>
+      {selected.id!=="student"&&<Link className={linkStyle} href={recruiter?"/contact?inquiry=talent#start-conversation":"/contact?inquiry=engineering#start-conversation"}>
+        {recruiter?"Send a recruitment enquiry":"Ask about your project"} →
+      </Link>}
+    </>}
+    {(!selected||selected.id==="student")&&<p className="text-sm leading-6">Interested in training but haven’t enrolled yet? <Link href="/contact#appointments" className={linkStyle}>Book an office visit →</Link></p>}
+    <p className="mt-5 border-t border-slate-200 pt-5 text-sm">Already have an account? <Link href="/login" className={linkStyle}>Log in</Link></p>
+  </AccountLayout>
+}
