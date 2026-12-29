@@ -9,7 +9,7 @@
   isolation: isolate;
   max-width: 80rem;
   margin-inline: auto;
-  padding: clamp(3rem, 5.5vw, 5rem) 1.5rem;
+  padding: clamp(6.5rem, 9vw, 8rem) 1.5rem clamp(3rem, 5.5vw, 5rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
@@ -69,7 +69,7 @@
   .visual { max-width: none; }
 }
 @media (max-width: 639px) {
-  .layout { gap: 1.55rem; padding-block: 2.75rem; }
+  .layout { gap: 1.55rem; padding-block: 6.25rem 2.75rem; }
   .heading { margin-top: 1rem; font-size: clamp(2rem, 7.5vw, 2.6rem); }
   .description { margin-top: 1.1rem; line-height: 1.65; }
   .visual::before { inset: 5% -4% 5% -4%; }
