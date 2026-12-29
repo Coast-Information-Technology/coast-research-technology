@@ -16,7 +16,7 @@ const prices: Record<string, Fee> = {
   "mobile-development": standard,
   "data-analytics": standard,
   "data-science-ai": standard,
-  "database-administration": { total: 300000, visible: true },
+  "database-administration": standard,
 };
 /** Resolve total and equal halves without applying the standard three-payment split to other fees. */
 export function feeFor(slug: string) {
