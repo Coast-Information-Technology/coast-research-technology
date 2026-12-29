@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import VisitPicker, {visitDays} from "./VisitPicker";
+import VisitPicker from "./VisitPicker";
 import Link from "next/link";
 import {inbox} from "@/lib/enquiry-routing";
 
@@ -29,6 +29,7 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
   const [changed,markChanged]=useState(false);
   const current=serviceFor(service);
   const [state,setState]=useState<"idle"|"sending"|"sent"|"failed">("idle");
+  const [reference,setReference]=useState("");
   const appointment=topic==="appointment";
   const [scheduleVersion,refreshSchedule]=useState(0);
   const [unavailable,setUnavailable]=useState(false);
@@ -56,18 +57,27 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
       name:get("Your name"),email:get("Email address"),message:get("Message")||(appointment?get("Meeting purpose"):""),
       details:lines.join("\n"),consent:get("consent")
     });
-    if(get("website")||!get("Your name")||(!appointment&&!get("Message"))){setState("failed");return;}
+    if(get("website")||!get("Your name")||!get("Message")){setState("failed");return;}
     setState("sending");
     try{
       if(appointment){
+        if(!get("Visit time (WAT)")){setUnavailable(true);setState("idle");return;}
         setUnavailable(false);
-        const days=await visitDays();
-        if(!days[get("Visit date")]?.includes(get("Visit time (WAT)"))){
+        const result=await fetch("/api/visit-days",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+          action:"request",slot:get("Visit date")+"T"+get("Visit time (WAT)"),name:get("Your name"),email:get("Email address"),
+          phone:get("Phone"),reason:get("Message"),purpose:get("Meeting purpose"),attendees:get("Expected attendees"),
+          organisation:get("Organisation (optional)"),website:get("website"),consent:get("consent")
+        })});
+        if(result.status===409||!get("Visit time (WAT)")){
           setUnavailable(true);
           refreshSchedule(value=>value+1);
           setState("idle");
           return;
         }
+        if(!result.ok)throw Error();
+        setReference((await result.json()).ref);
+        setState("sent");
+        return;
       }
       const response=await fetch("/enquiries.html",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
       if(!response.ok)throw Error();
@@ -76,6 +86,7 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
   }
   if(state==="sent")return <div className="rounded-xl bg-emerald-50 p-6" role="status">
     <h3 className="text-xl font-bold">Thank you. Your request has been submitted.</h3>
+    {appointment&&<p className="break-all">Pending review · Reference {reference}</p>}
     <p className="my-3">CRT will respond using the email address you provided.{topic==="appointment"?" Please wait for confirmation before visiting.":""}</p>
     <button className="underline" onClick={()=>setState("idle")}>Start another enquiry</button>
   </div>;
@@ -139,13 +150,13 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
       <div className="grid gap-5 sm:grid-cols-2">
         {(guidance?["Your name","Email address"]:["Your name","Email address",appointment?"Phone":"Phone (optional)","Organisation (optional)",...prompts[topic]]).map(label=>(
           <label key={label} className="min-w-0 font-semibold">{label}
-            <input className={input} name={label} maxLength={100} required={["Your name","Email address"].includes(label)|| (topic==="siwes" && prompts.siwes.includes(label)) || (topic==="introduction" && prompts.introduction.slice(0,4).includes(label)) || (topic==="verification" && prompts.verification.includes(label)) || (appointment && label==="Phone")}
+            <input className={input} name={label} pattern={label==="Phone"?"[+0-9 ()\\\\-]{7,25}":undefined} maxLength={100} required={["Your name","Email address"].includes(label)|| (topic==="siwes" && prompts.siwes.includes(label)) || (topic==="introduction" && prompts.introduction.slice(0,4).includes(label)) || (topic==="verification" && prompts.verification.includes(label)) || (appointment && label==="Phone")}
               type={label==="Email address"?"email":label.startsWith("Phone")?"tel":"text"} defaultValue={label.startsWith("Reference")?example:label==="Programme of interest"||label==="What needs checking?"?preset:undefined}/>
           </label>
         ))}
       </div>
-      <label className="block font-semibold">{guidance?"What would you like to achieve or get help with?":engineering?"What problem should the system solve?":appointment?"Additional information (optional)":"Your message"}
-        <textarea name="Message" required={!appointment} rows={4} maxLength={800} className={input} placeholder={engineering?"Who will use it? What do they do today? What should change?":"Tell us how we can help."}/>
+      <label className="block font-semibold">{guidance?"What would you like to achieve or get help with?":engineering?"What problem should the system solve?":appointment?"Why would you like to visit CRT?":"Your message"}
+        <textarea name="Message" required rows={4} maxLength={800} className={input} placeholder={engineering?"Who will use it? What do they do today? What should change?":"Tell us how we can help."}/>
       </label>
       <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" name="consent" required/>CRT may contact me about this enquiry.</label>
       <button disabled={state==="sending"} className="rounded-lg bg-purple-800 px-6 py-3 font-semibold text-white hover:bg-purple-950 disabled:opacity-60">{state==="sending"?"Sending…":guidance?"Request programme guidance":topic==="introduction"?"Request an introduction":topic==="appointment"?"Request appointment":"Send enquiry"}</button>
