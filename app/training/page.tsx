@@ -64,11 +64,9 @@ const summaries:Record<string,string>={
   "mobile-development":"Learn how to design, build, test and deploy mobile applications. Understand how mobile interfaces, application logic, databases and connected services work together to deliver functional and reliable mobile experiences."
 };
 const admissions = [
-  ["Apply","Tell us about your chosen programme, background and training goals."],
-  ["Check eligibility","Admissions reviews your application. Accelerator applicants complete a practical assessment."],
-  ["Review your offer","Check the confirmed class dates, tuition and payment options."],
-  ["Confirm payment","Follow CRT’s payment instructions and wait for confirmation of receipt."],
-  ["Set up your account","Follow the instructions from admissions to complete your student profile and prepare for class."]
+  ["Visit CRT","Discuss your goals and apply at our Ibadan office."],
+  ["Make payment","Once admitted, pay the agreed amount."],
+  ["Activate your account","After payment confirmation, use your CRT code online."]
 ] as const;
 const faqs = [
   ["Is training online or physical?", "CRT's established format is physical, instructor-led and hands-on training in Ibadan."],
@@ -231,26 +229,25 @@ export default function TrainingPage() {
       <div className="flex flex-wrap items-center gap-5"><CTA href="/contact?inquiry=training#start-conversation">Speak With Admissions</CTA><a className="font-semibold text-purple-800 hover:underline" href="https://www.google.com/maps/dir/?api=1&destination=Coast+Research+Technology+Ibadan+Nigeria">Get Directions →</a></div>
     </section>
 
+    <section id="faqs" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8" aria-labelledby="faqs-heading"><Heading id="faqs-heading" label="Frequently Asked Questions" title="Training Questions, Answered" />
+      <div className="grid gap-3 md:grid-cols-2">{faqs.map(([question,answer])=><details key={question} className="group rounded-lg border border-slate-200 bg-white p-5"><summary className="cursor-pointer list-item rounded font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">{question}</summary><p className="mt-4 leading-relaxed text-slate-700">{answer}</p></details>)}</div>
+    </section>
+
     <section className="bg-slate-50 px-6 py-20 lg:px-8" aria-labelledby="admissions-heading"><div className="mx-auto max-w-7xl">
       <Heading id="admissions-heading" label="Admissions & Enrolment" title="Let’s Find the Right Starting Point for You" description="You may still be exploring your options, already have a field in mind or be ready to begin. Choose the next step that best reflects where you are."/>
       <div className="grid gap-5 md:grid-cols-2">{[
         ["I Want to Explore the Programmes","Compare subjects, practical projects and skills across each field.","Explore Training Programmes","#programmes"],
         ["I Need Help Choosing a Programme","Use CRT PathFinder to talk through your interests, strengths, background and ambitions with an adviser.","Help Me Choose a Programme","/training/pathfinder"],
         ["I Have Questions About Training","Ask about requirements, tuition, instalments, schedules, available places and upcoming intakes.","Speak With Admissions","/contact?inquiry=training#start-conversation"],
-        ["I’m Ready to Begin","Tell admissions which programme you want to join and when. We’ll send you the application requirements and next steps.","Start My Application","/contact?inquiry=training&type=application#start-conversation"]
+        ["I’m Ready to Begin","Check that you can attend weekday classes in Ibadan and bring a laptop. Applications are completed in person.","How to Apply","#how-to-apply"]
       ].map(([title,body,label,href],i)=><article className="flex flex-col items-start rounded-2xl border border-slate-200 bg-white p-7" key={title}>
         <h3 className="text-xl font-semibold">{title}</h3><p className="mb-6 mt-3 flex-1 leading-7 text-slate-700">{body}</p>
         {i===3?<CTA href={href}>{label}</CTA>:<Link className="font-semibold text-purple-800 hover:underline" href={href}>{label} →</Link>}
       </article>)}</div>
-      <h3 className="mb-6 mt-12 text-2xl font-semibold">How admission works</h3>
-      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">{admissions.map(([name,value],i)=><li className="rounded-lg border border-slate-200 bg-white p-5" key={name}><span className="text-sm font-bold text-purple-800">{String(i+1).padStart(2,"0")}</span><h4 className="mt-3 font-semibold">{name}</h4><p className="mt-3 text-sm leading-relaxed text-slate-700">{value}</p></li>)}</ol>
-      <p className="mt-7 max-w-3xl leading-7">Before applying, check that you can attend weekday classes in Ibadan, bring a laptop and set aside time to practise. Ask admissions to confirm the current fee and payment schedule.</p>
+      <h3 id="how-to-apply" className="mb-6 mt-12 scroll-mt-24 text-2xl font-semibold">How to apply</h3>
+      <ol className="grid gap-4 md:grid-cols-3">{admissions.map(([name,value],i)=><li className="rounded-lg border border-slate-200 bg-white p-5" key={name}><span className="text-sm font-bold text-purple-800">{String(i+1).padStart(2,"0")}</span><h4 className="mt-3 font-semibold">{name}</h4><p className="mt-3 text-sm leading-relaxed text-slate-700">{value}</p></li>)}</ol>
+      <div className="mt-8"><CTA href="/contact?visit=admissions#appointments">Book an Office Visit</CTA></div>
     </div></section>
 
-    <section id="faqs" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8" aria-labelledby="faqs-heading"><Heading id="faqs-heading" label="Frequently Asked Questions" title="Training Questions, Answered" />
-      <div className="grid gap-3 md:grid-cols-2">{faqs.map(([question,answer])=><details key={question} className="group rounded-lg border border-slate-200 bg-white p-5"><summary className="cursor-pointer list-item rounded font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">{question}</summary><p className="mt-4 leading-relaxed text-slate-700">{answer}</p></details>)}</div>
-    </section>
-
-    <section className="bg-slate-950 px-6 py-20 text-white lg:px-8" aria-labelledby="final-heading"><div className="mx-auto max-w-7xl"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-200">Next Step</p><h2 id="final-heading" className="mt-4 text-3xl font-semibold md:text-5xl">Build Capability. Build Real Systems. Create Your Future.</h2><p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-200">Whether you want to begin in technology, deepen your technical skills or learn to build your own solutions, CRT provides a structured environment for practice, implementation and professional growth.</p><div className="mt-8 flex flex-wrap gap-4"><Link href="#programmes" className="rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100">Explore Programmes →</Link><Link href="/contact?inquiry=training#start-conversation" className="rounded-md border border-white/50 px-6 py-3 font-semibold hover:bg-white/10">Contact Admissions →</Link></div></div></section>
   </main>;
 }
