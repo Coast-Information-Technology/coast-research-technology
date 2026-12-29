@@ -30,6 +30,15 @@ function ListSection({ eyebrow, title, items, id }: { eyebrow: string; title: st
     <ul className="mt-6 grid gap-3 sm:grid-cols-2">{items.map(item=><li key={item} className="rounded-lg border border-slate-200 bg-white px-5 py-4 text-slate-800">{item}</li>)}</ul>
   </section>;
 }
+const projectExamples:Record<string,string>={
+  "software-development": "Build a business application for assigning tasks, managing employee access and generating reports. Demonstrate how a manager can follow a task from assignment to completion.",
+  "cyber-security": "Review a simulated incident in a supervised training environment. Document the evidence, identify the risks and explain how the organisation could improve its protections.",
+  "data-analytics": "Turn sales and customer records into an interactive dashboard. Clean the data, explain why sales changed and present recommendations to a business owner.",
+  "data-science-ai": "Use historical orders to forecast demand. Compare your forecast with actual results and explain when the business should be cautious about relying on it.",
+  "database-administration": "Design a database for stock and orders, set access permissions and demonstrate how you would recover the records after a simulated failure.",
+  "mobile-development": "Build a service booking app that lets customers choose a time, change a reservation and receive updates. Show what happens if a slot is already booked."
+};
+
 export default function ProgramPage({ params }: Props) {
   const program = programBySlug[params.slug];
   if (!program) notFound();
@@ -71,18 +80,18 @@ export default function ProgramPage({ params }: Props) {
         </dl>
       </section>
       <section aria-labelledby="identity-title" className="border-b border-slate-200 pb-12">
-        <p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">01 · Professional Identity</p>
+        <p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">Professional Identity</p>
         <h2 id="identity-title" className="mt-3 text-3xl font-semibold">{program.identity}</h2>
         <p className="mt-5 max-w-4xl text-lg leading-relaxed text-slate-700">{program.intro}</p>
       </section>
-      <ListSection eyebrow="02 · Learner fit" title="Who This Pathway Is For" items={program.audience} id="audience" />
-      <section aria-labelledby="purpose-title" className="border-b border-slate-200 py-12"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">03 · Purpose</p><h2 id="purpose-title" className="mt-3 text-3xl font-semibold">What This Programme Is Designed To Develop</h2><p className="mt-5 max-w-4xl text-lg text-slate-700">{program.purpose}</p></section>
-      <ListSection eyebrow="04 · Capabilities" title="Capability Developed" items={program.capabilities} id="capabilities" />
-      <ListSection eyebrow="05 · Progression" title="Professional Progression Path" items={program.progression} id="progression" />
-      <ListSection eyebrow="06 · Curriculum scope" title="CRT Coverage" items={program.coverage} id="coverage" />
-      <section aria-labelledby="project-title" className="border-b border-slate-200 py-12"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">Practice and evidence</p><h2 id="project-title" className="mt-3 text-3xl font-semibold">Illustrative Project Outcome</h2><p className="mt-5 max-w-4xl text-lg text-slate-700">{program.project}</p><p className="mt-3 text-sm text-slate-600">Illustrative scope only. The actual assigned project depends on the cohort, instructor and programme requirements; no completed student work is represented here.</p></section>
-      <section aria-labelledby="growth-title" className="border-b border-slate-200 py-12"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">07 · Continued Development</p><h2 id="growth-title" className="mt-3 text-3xl font-semibold">Future Growth</h2><p className="mt-5 max-w-4xl text-lg text-slate-700">{program.growth}</p></section>
-      <section aria-labelledby="perspective-title" className="border-b border-slate-200 py-12"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">08 · CRT Perspective</p><h2 id="perspective-title" className="mt-3 text-3xl font-semibold">Our Approach To {program.title}</h2><blockquote className="mt-6 border-l-4 border-purple-700 bg-purple-50 px-6 py-5 text-xl leading-relaxed text-purple-950">{program.perspective}</blockquote></section>
+      <ListSection eyebrow="Learner fit" title="Who This Pathway Is For" items={program.audience} id="audience" />
+      <section aria-labelledby="purpose-title" className="border-b border-slate-200 py-12"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">Purpose</p><h2 id="purpose-title" className="mt-3 text-3xl font-semibold">What This Programme Is Designed To Develop</h2><p className="mt-5 max-w-4xl text-lg text-slate-700">{program.purpose}</p></section>
+      <ListSection eyebrow="Capabilities" title="Capability Developed" items={program.capabilities} id="capabilities" />
+      <ListSection eyebrow="Progression" title="Professional Progression Path" items={program.progression} id="progression" />
+      <ListSection eyebrow="Curriculum scope" title="CRT Coverage" items={program.coverage} id="coverage" />
+      <section aria-labelledby="project-title" className="border-b border-slate-200 py-12"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">Practice and evidence</p><h2 id="project-title" className="mt-3 text-3xl font-semibold">What Could You Work On?</h2><p className="mt-5 max-w-4xl text-lg text-slate-700">{projectExamples[program.slug] || program.project}</p><p className="mt-3 text-sm text-slate-600">This is an example. Your instructor will confirm the project for your class.</p></section>
+      <section aria-labelledby="growth-title" className="border-b border-slate-200 py-12"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">Continued Development</p><h2 id="growth-title" className="mt-3 text-3xl font-semibold">Future Growth</h2><p className="mt-5 max-w-4xl text-lg text-slate-700">{program.growth}</p></section>
+      <section aria-labelledby="perspective-title" className="border-b border-slate-200 py-12"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">CRT Perspective</p><h2 id="perspective-title" className="mt-3 text-3xl font-semibold">Our Approach To {program.title}</h2><blockquote className="mt-6 border-l-4 border-purple-700 bg-purple-50 px-6 py-5 text-xl leading-relaxed text-purple-950">{program.perspective}</blockquote></section>
       <section aria-labelledby="faq-title" className="border-b border-slate-200 py-12"><h2 id="faq-title" className="text-3xl font-semibold">Admissions and Learning Requirements</h2>
         <dl className="mt-6 grid gap-5 md:grid-cols-2">{([
           ["Is training online?",trainingPolicy.delivery+"; "+trainingPolicy.days+"."],
@@ -93,7 +102,7 @@ export default function ProgramPage({ params }: Props) {
           ["When does the next cohort begin?",trainingPolicy.schedule+"."],
         ] as const).map(([q,a])=><div key={q} className="rounded-lg border border-slate-200 bg-white p-6"><dt className="font-semibold">{q}</dt><dd className="mt-3 text-slate-700">{a}</dd></div>)}</dl>
       </section>
-      <section aria-labelledby="cta-title" className="mt-12 rounded-xl bg-purple-950 p-8 text-white md:p-12"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-200">09 · Take the next step</p><h2 id="cta-title" className="mt-4 text-3xl font-semibold">Develop Capability Through {program.title}</h2><p className="mt-4 max-w-3xl leading-relaxed text-purple-100">Talk to CRT about entry requirements, available intake, the full curriculum, programme fees and the next stage of your technical development.</p><div className="mt-8 flex flex-wrap gap-3"><Link className="rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100" href={inquiry}>Make a Training Inquiry →</Link><Link href="/training" className="rounded-md border border-white/50 px-6 py-3 font-semibold text-white hover:bg-white/10">Compare Programmes →</Link></div></section>
+      <section aria-labelledby="cta-title" className="mt-12 rounded-xl bg-purple-950 p-8 text-white md:p-12"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-200">Take the next step</p><h2 id="cta-title" className="mt-4 text-3xl font-semibold">Develop Capability Through {program.title}</h2><p className="mt-4 max-w-3xl leading-relaxed text-purple-100">Talk to CRT about entry requirements, available intake, the full curriculum, programme fees and the next stage of your technical development.</p><div className="mt-8 flex flex-wrap gap-3"><Link className="rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100" href={inquiry}>Make a Training Inquiry →</Link><Link href="/training#programmes" className="rounded-md border border-white/50 px-6 py-3 font-semibold text-white hover:bg-white/10">Compare Programmes →</Link></div></section>
     </div>
   </main>;
 }

@@ -24,7 +24,7 @@ export default function EngineeringSection() {
           <div className="mt-7 grid gap-5 lg:grid-cols-3">
             {featured.map((project) => (
               <article key={project.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
-                <p className="text-xs font-bold uppercase tracking-widest text-purple-800">{project.sector} · {projectBySlug(project.slug)?.country}</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-purple-800">{project.sector} <span className="inline-block normal-case tracking-normal font-medium">({projectBySlug(project.slug)?.country})</span></p>
                 <h4 className="mt-4 text-xl font-bold text-slate-950">{project.title}</h4>
                 <p className="mt-2 font-semibold text-slate-800">{project.lead}</p>
                 <p className="mt-3 flex-1 text-sm leading-7 text-slate-700">{project.description}</p>

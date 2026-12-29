@@ -39,7 +39,7 @@ export default function Engineering(){
     </section>
     <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
       <h2 className="text-3xl font-semibold">See the work behind the services</h2>
-      <div className="my-8 grid gap-5 md:grid-cols-3">{projects.slice(0,3).map(p=><Link key={p.slug} className="rounded-2xl border p-6 hover:border-purple-500" href={"/projects/"+p.slug}><span className="text-sm text-purple-800">{p.industry} · {p.country}</span><h3 className="my-3 text-xl font-semibold">{p.name} ↗</h3><p className="leading-7">{p.headline}</p></Link>)}</div>
+      <div className="my-8 grid gap-5 md:grid-cols-3">{projects.slice(0,3).map(p=><Link key={p.slug} className="rounded-2xl border p-6 hover:border-purple-500" href={"/projects/"+p.slug}><span className="text-sm text-purple-800">{p.industry} <span className="inline-block normal-case tracking-normal font-medium">({p.country})</span></span><h3 className="my-3 text-xl font-semibold">{p.name} ↗</h3><p className="leading-7">{p.headline}</p></Link>)}</div>
       <h2 className="mt-14 text-2xl font-semibold">Have a process you’d like us to look at?</h2>
       <p className="my-5">A short description is enough to start. Leave private customer data and access credentials out of your enquiry.</p>
       <EngineeringCTA/>

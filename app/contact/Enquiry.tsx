@@ -28,6 +28,7 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
   const [changed,markChanged]=useState(false);
   const current=serviceFor(service);
   const [state,setState]=useState<"idle"|"sending"|"sent"|"failed">("idle");
+  const guidance=topic==="training" && title==="CRT PathFinder";
   const engineering=topic==="engineering";
   const minimum=prices[service]||0;
   const bands=Array.from(new Set([minimum,200000,500000,1000000,2000000,3000000,5000000,10000000,20000000])).filter(n=>n>0&&n>=minimum).sort((a,b)=>a-b);
@@ -109,19 +110,29 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
         </ul>
       </div>}
       {topic==="training" && <p>Classes take place in Ibadan. Bring a personal laptop for practical work.</p>}
+      {guidance&&<fieldset className="space-y-5">
+        <legend className="mb-4 text-xl font-semibold">What interests you?</legend>
+        <p>Imagine a business is expanding. Which jobs would you like to try? Choose as many as you like.</p>
+        <div className="grid gap-3 sm:grid-cols-2">{[
+          "Build an application to manage orders","Investigate unusual account activity","Explain why sales changed","Forecast customer demand","Organise and protect business records","Create a mobile booking app","I’m still exploring"
+        ].map(task=><label className="flex items-start gap-3 rounded-xl border border-purple-200 p-4" key={task}><input type="checkbox" name="Interest" value={task} className="mt-1 accent-purple-800"/>{task}</label>)}</div>
+        {["What have you studied or tried so far?","What comes naturally to you?","How do you like to work and learn?","How much time can you set aside for weekday classes and practice?"].map(question=>
+          <label key={question} className="block font-semibold">{question}<input className={input} name={question} maxLength={180} placeholder="Optional"/></label>)}
+        <p className="text-sm text-slate-700">Your answers go to CRT admissions with your email so an adviser can respond. Please leave out sensitive personal details.</p>
+      </fieldset>}
       <div className="grid gap-5 sm:grid-cols-2">
-        {["Your name","Email address","Phone (optional)","Organisation (optional)",...prompts[topic]].map(label=>(
+        {(guidance?["Your name","Email address"]:["Your name","Email address","Phone (optional)","Organisation (optional)",...prompts[topic]]).map(label=>(
           <label key={label} className="min-w-0 font-semibold">{label}
             <input className={input} name={label} maxLength={100} required={["Your name","Email address"].includes(label)|| (topic==="siwes" && prompts.siwes.includes(label)) || (topic==="introduction" && prompts.introduction.slice(0,4).includes(label)) || (topic==="verification" && prompts.verification.includes(label)) || (topic==="appointment" && prompts.appointment.includes(label))}
               type={label==="Email address"?"email":label.startsWith("Phone")?"tel":"text"} defaultValue={label.startsWith("Reference")?example:label==="Programme of interest"||label==="What needs checking?"?preset:undefined}/>
           </label>
         ))}
       </div>
-      <label className="block font-semibold">{engineering?"What problem should the system solve?":"Your message"}
+      <label className="block font-semibold">{guidance?"What would you like to achieve or get help with?":engineering?"What problem should the system solve?":"Your message"}
         <textarea name="Message" required rows={4} maxLength={800} className={input} placeholder={engineering?"Who will use it? What do they do today? What should change?":"Tell us how we can help."}/>
       </label>
       <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" name="consent" required/>CRT may contact me about this enquiry.</label>
-      <button disabled={state==="sending"} className="rounded-lg bg-purple-800 px-6 py-3 font-semibold text-white hover:bg-purple-950 disabled:opacity-60">{state==="sending"?"Sending…":topic==="introduction"?"Request an introduction":topic==="appointment"?"Request appointment":"Send enquiry"}</button>
+      <button disabled={state==="sending"} className="rounded-lg bg-purple-800 px-6 py-3 font-semibold text-white hover:bg-purple-950 disabled:opacity-60">{state==="sending"?"Sending…":guidance?"Request programme guidance":topic==="introduction"?"Request an introduction":topic==="appointment"?"Request appointment":"Send enquiry"}</button>
       {state==="failed"&&<p role="alert">We couldn’t confirm your submission. Check the fields and your connection, or <a className="underline" href="#contact-options">contact CRT directly</a>.</p>}
     </form>
   );

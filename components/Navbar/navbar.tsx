@@ -20,7 +20,7 @@ const menus:Record<string,{heading:string;links:string[][]}[]>={
   {heading:"Applications & platforms",links:[...engineering.slice(0,6),["/systems-engineering","All engineering services →"]]},
   {heading:"Data, infrastructure & integration",links:[...engineering.slice(6),["/projects","View projects →"]]}],
  Training:[
-  {heading:"Professional programmes · 7 months",links:[...courses(diplomas),["/training#programmes","Compare professional programmes"]]},
+  {heading:"Professional programmes · 7 months",links:[["/training/pathfinder","CRT PathFinder · Programme guidance"],...courses(diplomas),["/training#programmes","Compare professional programmes"]]},
   {heading:"Accelerator programmes · 3 months",links:[...acceleratorList.map(a=>["/training/accelerators/"+a.slug,a.title]),["/training#accelerators","Compare tracks & entry requirements"],["/training#it-siwes","IT & SIWES"],["/training#admissions-heading","Admissions"],["/training#faqs","Training FAQs"],["/training","Explore all training →"]]}],
  About:[{heading:"",links:[["/about","About CRT"],["/about#philosophy","Our philosophy"],["/systems-engineering#approach","How we work"],["/contact?inquiry=partnership#start-conversation","Partnerships"],["/contact","Contact CRT"],["/contact#appointments","Appointments"],["/contact#location","Visit CRT"]]}],
  Account:[{heading:"",links:[["/login","Log in"],["/register","Create an account"]]}]
@@ -80,7 +80,7 @@ export function Navbar(){
  {wide&&<aside><small>{tech?"Featured project":"Training guidance"}</small>
  <strong>{tech?"Asancha":"Which course fits your goals?"}</strong>
  <span>{tech?"AI-powered property sourcing. Transparent, intelligent review.":"Tell us what you want to learn and how much experience you have. We’ll help you choose a programme."}</span>
- <Link href={tech?"/projects/asancha":"/contact?inquiry=training#start-conversation"} onClick={close}>{tech?"Explore Asancha":"Talk to admissions"} <ArrowRight size={16}/></Link></aside>}
+ <Link href={tech?"/projects/asancha":"/training/pathfinder"} onClick={close}>{tech?"Explore Asancha":"Find your path"} <ArrowRight size={16}/></Link></aside>}
  </div></div>
  })}
  <Link href={projectEnquiry} className={css.action} onMouseEnter={()=>hover("")} onClick={close}>Discuss a Project <ArrowRight size={16}/></Link>

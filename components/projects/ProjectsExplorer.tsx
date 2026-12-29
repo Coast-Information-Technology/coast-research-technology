@@ -83,7 +83,7 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
         <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {visible.map(project=>(
             <article key={project.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-purple-400">
-              <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} · {project.country}</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} <span className="inline-block normal-case tracking-normal font-medium">({project.country})</span></p>
               <h3 className="mt-4 text-xl font-bold text-slate-950">{project.name}</h3>
               <p className="mt-2 font-semibold text-slate-800">{project.headline}</p>
               <p className="mt-3 flex-1 text-sm leading-7 text-slate-700">{project.summary}</p>

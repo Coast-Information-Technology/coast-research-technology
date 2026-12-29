@@ -22,7 +22,7 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
   const [topic,title] = topics.find(([id])=>id===(searchParams.inquiry||searchParams.type)) || topics[topics.length-1];
   const selected=topic==="talent" ? findPerson(searchParams.person) : undefined;
   const person=selected?.status==="Unavailable" ? undefined : selected;
-  const heading=person ? "Contact "+person.name+" through CRT" : title;
+  const heading=topic==="training" && searchParams.type==="application" ? "Start your admission enquiry" : person ? "Contact "+person.name+" through CRT" : title;
   const example = topic==="engineering" && searchParams.project ? projectBySlug(searchParams.project)?.name : undefined;
   const selectedService=topic==="engineering" ? serviceFor(searchParams.service)||serviceFor(example?projectService(searchParams.project!):undefined) : undefined;
   const prices=topic==="engineering"?await getServicePrices():{};

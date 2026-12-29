@@ -64,11 +64,11 @@ const summaries:Record<string,string>={
   "mobile-development":"Learn how to design, build, test and deploy mobile applications. Understand how mobile interfaces, application logic, databases and connected services work together to deliver functional and reliable mobile experiences."
 };
 const admissions = [
-  ["Explore", "Compare the programmes and the capability each develops."],
-  ["Ask Questions", "Contact CRT to clarify programme fit, requirements and intake information."],
-  ["Apply", "Provide your training interest and the required application information through the appropriate admission route."],
-  ["Admissions Review", "CRT reviews your application. Accelerator applicants must also demonstrate the required skills in a practical assessment before admission."],
-  ["Complete Enrollment", "Successful applicants follow confirmed enrolment and payment instructions before joining a cohort."]
+  ["Apply","Tell us about your chosen programme, background and training goals."],
+  ["Check eligibility","Admissions reviews your application. Accelerator applicants complete a practical assessment."],
+  ["Review your offer","Check the confirmed class dates, tuition and payment options."],
+  ["Confirm payment","Follow CRT’s payment instructions and wait for confirmation of receipt."],
+  ["Set up your account","Follow the instructions from admissions to complete your student profile and prepare for class."]
 ] as const;
 const faqs = [
   ["Is training online or physical?", "CRT's established format is physical, instructor-led and hands-on training in Ibadan."],
@@ -90,7 +90,7 @@ const disciplineLinks = [
   ["Mobile Application Development","/training/mobile-development"]
 ] as const;
 function Heading({id,label,title,description}:{id:string;label:string;title:string;description?:string}) {
-  return <header className="mb-9 max-w-4xl"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">{label}</p><h2 id={id} className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">{title}</h2>{description && <p className="mt-5 text-lg leading-relaxed text-slate-700">{description}</p>}</header>;
+  return <header className="mb-9 max-w-4xl"><p className="text-sm font-bold uppercase tracking-[.2em] text-purple-800">{label}</p><h2 id={id} className="scroll-mt-32 mt-3 text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">{title}</h2>{description && <p className="mt-5 text-lg leading-relaxed text-slate-700">{description}</p>}</header>;
 }
 function CTA({href,children}:{href:string;children:React.ReactNode}){
   return <Link href={href} className="inline-flex min-h-12 items-center rounded-md bg-purple-800 px-6 py-3 font-semibold text-white transition-colors hover:bg-purple-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700">{children} <span aria-hidden="true" className="ml-2">→</span></Link>;
@@ -173,7 +173,7 @@ export default function TrainingPage() {
         </div>
       <div className="rounded-2xl border border-purple-200 bg-white p-6 sm:p-8">
         <p className="text-sm font-semibold text-purple-800">Accelerator Programmes · 3 months</p>
-        <h3 className="mt-2 text-2xl font-semibold">January 2027 intake</h3>
+
         <p className="mt-3 font-medium">Prior experience and a practical entry assessment are required for all three tracks.</p>
         <div className="my-6 grid gap-4 lg:grid-cols-3">
           {acceleratorList.map(track=><Link key={track.slug} href={"/training/accelerators/"+track.slug} className="flex flex-col rounded-xl border border-purple-200 bg-purple-50 p-5 hover:border-purple-500">
@@ -201,23 +201,50 @@ export default function TrainingPage() {
       </ProgrammeTabs>
     </div></section>
 
-    <section className="bg-purple-50 px-6 py-20 lg:px-8" aria-labelledby="projects-heading"><div className="mx-auto max-w-7xl"><Heading id="projects-heading" label="Student Projects and Outcomes" title="Capability Should Be Demonstrated Through Work." description="Assignments and project work develop technical reasoning, functional implementation, debugging, iteration and the ability to deliver useful solutions." />
-      <p className="max-w-4xl text-lg leading-relaxed text-slate-700">Evidence can include working applications, databases, documented designs, code repositories, demonstrations, assessment reports and capstone work. Public showcases will contain only authorized projects and accurately described results.</p>
-      <p className="mt-4 text-slate-700">CRT does not guarantee job placement, earnings or publication of any particular student project.</p>
-      <div className="mt-8"><CTA href="/projects?category=student">Explore Student Projects</CTA></div>
+    <section id="opportunities" className="scroll-mt-24 bg-purple-50 px-6 py-20 lg:px-8" aria-labelledby="projects-heading"><div className="mx-auto max-w-7xl">
+      <Heading id="projects-heading" label="Beyond the classroom" title="Turn Your Training Into Opportunities" description="Whether you want to work for a company, take on independent projects or build a business of your own, your work at CRT can help you show others what you can do."/>
+      <div className="grid gap-5 lg:grid-cols-3">{[
+        ["Showcase Your Work","Build a portfolio of your projects. With your permission, CRT can feature approved work and highlight your contribution to team projects.","Explore Student Projects","/projects?category=student"],
+        ["Get Discovered Through CRT Talent","Choose which skills, projects and availability to share with employers and recruiters looking for people to hire or work with.","Explore CRT Talent","/talent"],
+        ["Verify Your Achievements","Complete your programme requirements to earn a CRT certificate. Employers and institutions can use CRT verification to check eligible credentials.","Explore Credential Verification","/verify"]
+      ].map(([title,body,label,href])=><article className="flex flex-col rounded-2xl border border-purple-100 bg-white p-6" key={title}>
+        <h3 className="text-xl font-semibold">{title}</h3><p className="mb-6 mt-3 flex-1 leading-7 text-slate-700">{body}</p>
+        <Link className="font-semibold text-purple-800 hover:underline" href={href}>{label} →</Link>
+      </article>)}</div>
     </div></section>
 
-    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8" aria-labelledby="environment-heading"><Heading id="environment-heading" label="Training Environment" title="A Learning Environment Designed for Focus and Practice" description="CRT's physical learning environment in Ibadan supports direct instructor engagement, hands-on technical work, practical exercises and technical feedback." />
+    <section id="environment" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8" aria-labelledby="environment-heading">
+      <Heading id="environment-heading" label="Our learning environment" title="A Comfortable Space to Learn, Practise and Grow" description="At our training centre in Ibadan, you work face-to-face with an instructor. When you get stuck, you can show them exactly where you need help."/>
       <TrainingFilm scene="room"/>
-      <dl className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{([
-        ["Location","Ibadan, Oyo State, Nigeria"],["Delivery",trainingPolicy.delivery],["Schedule",trainingPolicy.days],["Equipment",trainingPolicy.laptop],["Learning approach",trainingPolicy.projects],["Group format",trainingPolicy.cohort]
-      ] as const).map(([name,value])=><div key={name} className="rounded-lg border border-slate-200 bg-slate-50 p-6"><dt className="text-sm font-bold text-purple-800">{name}</dt><dd className="mt-3 leading-relaxed">{value}</dd></div>)}</dl>
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className="rounded-2xl bg-purple-950 p-8 text-white">
+          <p className="text-6xl font-semibold text-purple-200">6</p><h3 className="mt-3 text-2xl font-semibold">Students maximum per class</h3>
+          <p className="mt-5 leading-7">Small classes give you time to ask questions, practise alongside classmates and get individual feedback as your instructor follows your progress.</p>
+        </div>
+        <div className="grid gap-6 rounded-2xl border border-slate-200 p-7 lg:col-span-2">
+          <div><h3 className="text-xl font-semibold">Physical, instructor-led training</h3><p className="mt-2 leading-7 text-slate-700">Watch a demonstration, try it on your own laptop and discuss your approach with the instructor during class.</p></div>
+          <div><h3 className="text-xl font-semibold">Comfort and ambience</h3><p className="mt-2 leading-7 text-slate-700">We pay attention to lighting, seating, cleanliness and the way the classroom is arranged so you can see the teaching screen, work comfortably and concentrate.</p></div>
+          <div><h3 className="text-xl font-semibold">A community of learners</h3><p className="mt-2 leading-7 text-slate-700">Compare approaches with classmates, collaborate on assignments and build professional relationships that can continue after training.</p></div>
+        </div>
+      </div>
+      <dl className="my-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{[["Location","Ibadan, Oyo State, Nigeria"],["Schedule",trainingPolicy.days],["Equipment",trainingPolicy.laptop],["Duration","7 months for professional programmes, 3 for accelerators"]].map(([key,value])=><div key={key}><dt className="font-semibold">{key}</dt><dd className="mt-1 text-slate-700">{value}</dd></div>)}</dl>
+      <div className="flex flex-wrap items-center gap-5"><CTA href="/contact?inquiry=training#start-conversation">Speak With Admissions</CTA><a className="font-semibold text-purple-800 hover:underline" href="https://www.google.com/maps/dir/?api=1&destination=Coast+Research+Technology+Ibadan+Nigeria">Get Directions →</a></div>
     </section>
 
-    <section className="bg-slate-50 px-6 py-20 lg:px-8" aria-labelledby="admissions-heading"><div className="mx-auto max-w-7xl"><Heading id="admissions-heading" label="Admissions and Enrollment" title="Begin Your Capability Development Journey" description="Choose a programme, understand its requirements and ask CRT admissions about the applicable intake, fees and application process." />
-      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">{admissions.map(([name,value],i)=><li className="rounded-lg border border-slate-200 bg-white p-5" key={name}><span className="text-sm font-bold text-purple-800">{String(i+1).padStart(2,"0")}</span><h3 className="mt-3 font-semibold">{name}</h3><p className="mt-3 text-sm leading-relaxed text-slate-700">{value}</p></li>)}</ol>
-      <p className="mt-7 text-sm text-slate-700">Intake dates, programme prices, schedules, instalments and enrollment availability are controlled by current CRT programme records.</p>
-      <div className="mt-7"><CTA href="/contact?inquiry=training#start-conversation">Make a Training Inquiry</CTA></div>
+    <section className="bg-slate-50 px-6 py-20 lg:px-8" aria-labelledby="admissions-heading"><div className="mx-auto max-w-7xl">
+      <Heading id="admissions-heading" label="Admissions & Enrolment" title="Let’s Find the Right Starting Point for You" description="You may still be exploring your options, already have a field in mind or be ready to begin. Choose the next step that best reflects where you are."/>
+      <div className="grid gap-5 md:grid-cols-2">{[
+        ["I Want to Explore the Programmes","Compare subjects, practical projects and skills across each field.","Explore Training Programmes","#programmes"],
+        ["I Need Help Choosing a Programme","Use CRT PathFinder to talk through your interests, strengths, background and ambitions with an adviser.","Help Me Choose a Programme","/training/pathfinder"],
+        ["I Have Questions About Training","Ask about requirements, tuition, instalments, schedules, available places and upcoming intakes.","Speak With Admissions","/contact?inquiry=training#start-conversation"],
+        ["I’m Ready to Begin","Tell admissions which programme you want to join and when. We’ll send you the application requirements and next steps.","Start My Application","/contact?inquiry=training&type=application#start-conversation"]
+      ].map(([title,body,label,href],i)=><article className="flex flex-col items-start rounded-2xl border border-slate-200 bg-white p-7" key={title}>
+        <h3 className="text-xl font-semibold">{title}</h3><p className="mb-6 mt-3 flex-1 leading-7 text-slate-700">{body}</p>
+        {i===3?<CTA href={href}>{label}</CTA>:<Link className="font-semibold text-purple-800 hover:underline" href={href}>{label} →</Link>}
+      </article>)}</div>
+      <h3 className="mb-6 mt-12 text-2xl font-semibold">How admission works</h3>
+      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">{admissions.map(([name,value],i)=><li className="rounded-lg border border-slate-200 bg-white p-5" key={name}><span className="text-sm font-bold text-purple-800">{String(i+1).padStart(2,"0")}</span><h4 className="mt-3 font-semibold">{name}</h4><p className="mt-3 text-sm leading-relaxed text-slate-700">{value}</p></li>)}</ol>
+      <p className="mt-7 max-w-3xl leading-7">Before applying, check that you can attend weekday classes in Ibadan, bring a laptop and set aside time to practise. Ask admissions to confirm the current fee and payment schedule.</p>
     </div></section>
 
     <section id="faqs" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8" aria-labelledby="faqs-heading"><Heading id="faqs-heading" label="Frequently Asked Questions" title="Training Questions, Answered" />

@@ -20,7 +20,7 @@ export default function ProjectDetailPage({params}:PageProps){
       <section className="bg-slate-950 px-6 py-16 text-white lg:px-8">
         <div className="mx-auto max-w-6xl">
           <Link href="/projects" className="text-sm font-semibold text-purple-200 hover:underline">← All projects</Link>
-          <p className="mt-8 text-xs font-bold uppercase tracking-widest text-purple-200">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} · {project.country}</p>
+          <p className="mt-8 text-xs font-bold uppercase tracking-widest text-purple-200">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} <span className="inline-block normal-case tracking-normal font-medium">({project.country})</span></p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{project.name}</h1>
           <p className="mt-4 text-2xl font-semibold text-slate-100">{project.headline}</p>
           <p className="mt-5 max-w-4xl text-lg leading-8 text-slate-200">{project.summary}</p>

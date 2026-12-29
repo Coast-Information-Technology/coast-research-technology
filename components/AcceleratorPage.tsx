@@ -10,7 +10,7 @@ export default function AcceleratorPage({track}:{track:Track}) {
         <Link className="text-purple-200 hover:underline" href="/training#accelerators">← All accelerator programmes</Link>
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <p className="text-sm font-bold uppercase tracking-widest text-purple-200">Accelerator programme · January 2027 intake</p>
+            <p className="text-sm font-bold uppercase tracking-widest text-purple-200">Accelerator programme · 3 months</p>
             <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">{track.title}</h1>
             <p className="my-6 max-w-2xl text-xl leading-8 text-slate-200">{track.summary}</p>
             <Link className="inline-block rounded-lg bg-purple-700 px-5 py-3 font-semibold text-white hover:bg-purple-800" href="#entry">Check entry requirements ↓</Link>
