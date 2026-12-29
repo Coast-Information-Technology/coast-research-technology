@@ -323,16 +323,17 @@
     pointer-events: none;
     background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20800%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%22.9%22%20x2%3D%221%22%20y2%3D%22.1%22%3E%3Cstop%20stop-color%3D%22%23c8a0ee%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23a675d7%22%20stop-opacity%3D%22.5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237536bc%22%20stop-opacity%3D%22.9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%23b98fe3%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%239f69ce%22%20stop-opacity%3D%22.45%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b77ae3%22%20stop-opacity%3D%22.75%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M-120%20640%20C%2050%20730%20150%20440%20320%20520%20S%20520%20360%20720%20190%20L720%20350%20C530%20420%20510%20630%20320%20590%20S30%20830%20-120%20710Z%22%20fill%3D%22url(%23r)%22%2F%3E%3Cpath%20d%3D%22M-100%20700%20C95%20760%20165%20505%20330%20575%20S550%20400%20730%20270%22%20fill%3D%22none%22%20stroke%3D%22url(%23s)%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M-90%20740%20C100%20790%20190%20550%20360%20624%20S570%20460%20730%20330%22%20fill%3D%22none%22%20stroke%3D%22url(%23s)%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M-80%20577%20C80%20660%20180%20390%20355%20468%20S540%20270%20720%20125%22%20fill%3D%22none%22%20stroke%3D%22url(%23s)%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
     opacity: .18;
-    animation: mobileAmbientWave 18s ease-in-out infinite alternate;
+    animation: mobileAmbientWave 7s ease-in-out -2s infinite alternate;
+    will-change: transform;
   }
   :global(html.dark) .hero::before {
     opacity: .24;
   }
   @keyframes mobileAmbientWave {
-    from { transform: translate3d(-5%, 3%, 0) rotate(-4deg); }
-    to { transform: translate3d(5%, -3%, 0) rotate(4deg); }
+    from { transform: translate3d(-16%, 7%, 0) rotate(-7deg); }
+    to { transform: translate3d(16%, -7%, 0) rotate(7deg); }
   }
 }
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
-  .hero::before { animation: none; transform: none; }
+  .hero::before { animation: none; transform: none; will-change: auto; }
 }
