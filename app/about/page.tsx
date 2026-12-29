@@ -65,10 +65,10 @@ export default function AboutPage() {
         </div>
         <figure className={gapStyles.media}>
           <Image
-            src="/media/about/crt-web-about-img-capability-gap.webp"
-            alt="Conceptual illustration of a familiar digital interface revealing its internal circuits and systems, with an engineer fitting a module."
-            width={1120}
-            height={1400}
+            src="/media/about/crt-web-about-img-capability-workspace.webp"
+            alt="A woman wearing a headset works on a laptop surrounded by purple digital technology displays."
+            width={1024}
+            height={1024}
             sizes="(min-width: 1280px) 540px, (min-width: 1024px) 44vw, (min-width: 640px) 576px, calc(100vw - 48px)"
             className={gapStyles.image}
             loading="lazy"

@@ -1,8 +1,7 @@
 # About — Why CRT Exists illustration
 
-- Asset: `public/media/about/crt-web-about-img-capability-gap.webp`
-- Purpose: depict the difference between using a familiar digital interface and understanding, building, and maintaining the system behind it.
-- Source: original AI-generated conceptual editorial illustration created for the CRT frontend design; the fictional hands and apparatus do not depict actual CRT personnel, equipment, products, or facilities.
-- Source dimensions: 1122 × 1402 PNG; optimized 1120 × 1400 WebP, full composition. Content is left and the illustration right on desktop; content precedes the illustration at smaller widths.
-- Alt text: describes the digital interface, its underlying circuitry, and an engineer fitting a module. Responsive sizes and lazy loading.
+- Asset: `public/media/about/crt-web-about-img-capability-workspace.webp`
+- Source: replacement artwork supplied by the frontend developer (1024 × 1024 PNG); optimized as a 1024 × 1024 WebP without cropping. Conceptual artwork, not a verified photograph of CRT staff or facilities.
+- Placement: content left and image right on desktop; content precedes image at smaller widths.
+- Alt text describes a woman working on a laptop with purple digital displays. Responsive sizes and lazy loading retained.
 - Review: proposed frontend design asset; management/editorial approval required before production.
