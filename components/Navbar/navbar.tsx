@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, User, ArrowRight, GraduationCap } from "lucide-react";
+import { Menu, X, ChevronDown, User, ArrowRight, Compass, GraduationCap } from "lucide-react";
 import { disableNavWithFooter, matchPath } from "@/utils/disableNavWithFooter";
 
 import {services,servicePath,projectEnquiry} from "@/lib/engineering";
@@ -15,13 +15,24 @@ import css from "./navigation.module.css";
 
 const engineering=services.map(s=>[servicePath(s.slug),s.title,s.slug]);
 const courses=(list:string[][])=>list.map(([slug,title])=>["/training/"+slug,title]);
-const menus:Record<string,{heading:string;links:string[][]}[]>={
+type LinkGroup = {heading:string;links:string[][]};
+const menus:Record<string,(LinkGroup & {secondary?:LinkGroup})[]>={
  Engineering:[
   {heading:"Applications & platforms",links:[...engineering.slice(0,6),["/systems-engineering","All engineering services →"]]},
   {heading:"Data, infrastructure & integration",links:[...engineering.slice(6),["/projects","View projects →"]]}],
  Training:[
-  {heading:"Professional programmes · 7 months",links:[["/training/pathfinder","CRT PathFinder · Programme guidance"],...courses(diplomas),["/training#programmes","Compare professional programmes"]]},
-  {heading:"Accelerator programmes · 3 months",links:[...acceleratorList.map(a=>["/training/accelerators/"+a.slug,a.title]),["/training#accelerators","Compare tracks & entry requirements"],["/training#it-siwes","IT & SIWES"],["/training#admissions-heading","Admissions"],["/training#faqs","Training FAQs"],["/training","Explore all training →"]]}],
+  {heading:"Professional programmes · 7 months",links:courses(diplomas)},
+  {heading:"Accelerator programmes · 3 months",
+   links:acceleratorList.map(a=>["/training/accelerators/"+a.slug,a.title]),
+   secondary:{heading:"Training information",links:[
+     ["/training#programmes","Compare professional programmes"],
+     ["/training#accelerators","Compare tracks & entry requirements"],
+     ["/training#it-siwes","IT & SIWES"],
+     ["/training#admissions-heading","Admissions"],
+     ["/training#faqs","Training FAQs"],
+     ["/training","Explore all training →"]
+   ]}
+  }],
  About:[{heading:"",links:[["/about","About CRT"],["/about#philosophy","Our philosophy"],["/systems-engineering#approach","How we work"],["/contact?inquiry=partnership#start-conversation","Partnerships"],["/contact","Contact CRT"],["/contact#appointments","Appointments"],["/contact#location","Visit CRT"]]}],
  Account:[{heading:"",links:[["/login","Log in"],["/register","Create an account"]]}]
 };
@@ -76,10 +87,15 @@ export function Navbar(){
  {groups.map(group=><div key={group.heading}>
  {group.heading&&<p>{group.heading}</p>}
  {group.links.map(([href,label,slug])=><Link key={href} href={href} onClick={close} aria-current={pathname===href?"page":undefined}>{slug?<ServiceIcon slug={slug}/>:href.startsWith("/training/")?<GraduationCap size={19} className="text-purple-700"/>:null}{label}</Link>)}
+ {group.secondary&&<div className={css.secondary} role="group" aria-label={group.secondary.heading}>
+   <p>{group.secondary.heading}</p>
+   {group.secondary.links.map(([href,label])=><Link key={href} href={href} onClick={close} aria-current={pathname===href?"page":undefined}>{label}</Link>)}
+ </div>}
  </div>)}
- {wide&&<aside><small>{tech?"Featured project":"Training guidance"}</small>
- <strong>{tech?"Asancha":"Which course fits your goals?"}</strong>
- <span>{tech?"AI-powered property sourcing. Transparent, intelligent review.":"Tell us what you want to learn and how much experience you have. We’ll help you choose a programme."}</span>
+ {wide&&<aside className={tech?undefined:css.pathfinder}>
+ {tech?<small>Featured project</small>:<small><Compass size={24} aria-hidden="true"/>CRT PathFinder</small>}
+ <strong>{tech?"Asancha":"Which programme fits your goals?"}</strong>
+ <span>{tech?"AI-powered property sourcing. Transparent, intelligent review.":"Answer a few questions about your interests and goals. A CRT adviser will email you programme recommendations and explain why they may suit you."}</span>
  <Link href={tech?"/projects/asancha":"/training/pathfinder"} onClick={close}>{tech?"Explore Asancha":"Find your path"} <ArrowRight size={16}/></Link></aside>}
  </div></div>
  })}

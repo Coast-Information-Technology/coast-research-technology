@@ -57,3 +57,18 @@
  .bar{padding:0 10px;gap:5px}
  .simple,.account,.action{padding-inline:5px}
 }
+
+/* Separate general training links from the three-month courses. */
+.dropdown .secondary{margin-top:20px;padding-top:16px;border-top:1px solid #e5dbed}
+.dropdown .secondary p{margin-top:0;margin-bottom:8px}
+.dropdown .secondary a{padding-block:8px}
+:global(.dark) .secondary{border-color:#51455e}
+.dropdown .pathfinder small{display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:normal;font-size:18px;color:white}
+@media(max-width:1279px){
+ .dropdown aside.pathfinder{display:flex;grid-column:1/-1;padding:20px;gap:10px}
+ .dropdown .pathfinder strong{font-size:20px}
+}
+@media(max-width:1023px){
+ .dropdown .secondary a{padding-block:12px}
+ .dropdown aside.pathfinder{margin-top:8px}
+}
