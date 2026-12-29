@@ -7,6 +7,7 @@ export type CapabilityAnimation = {
 };
 type Callbacks = {
   onPlaying: (playing: boolean) => void;
+  onReady?: () => void;
 };
 
 export function createCapabilityAnimation(
@@ -38,7 +39,8 @@ export function createCapabilityAnimation(
   let frameId = 0,
     last = 0,
     drawCost = 0,
-    desktopInterval = 1000 / 60;
+    desktopInterval = 1000 / 30;
+  let firstFrame = false;
 
   // Reuse rotation coefficients for every vertex in a frame.
   function projector(angle: number, tilt: number) {
@@ -96,8 +98,8 @@ export function createCapabilityAnimation(
     ][i];
 
     // Smooth translucent metallic surface: an original kinetic sculpture, rather than a dashboard.
-    const nu = w < 480 ? 40 : 56,
-      nv = i === 1 ? 12 : w < 480 ? 16 : 24,
+    const nu = w < 480 ? 40 : 48,
+      nv = i === 1 ? 12 : w < 480 ? 16 : 20,
       vmax = i === 2 ? Math.PI : TAU;
     const faces: { p: Vector[]; z: number; col: number[] }[] = [];
     const base = i === 1 ? [101, 54, 161] : i === 2 ? [137, 49, 147] : [104, 34, 148];
@@ -198,6 +200,7 @@ export function createCapabilityAnimation(
     const blend = transition * transition * (3 - 2 * transition);
     if (blend < 1) drawShape(previous, 1 - blend);
     drawShape(active, blend);
+    if (!firstFrame) { firstFrame = true; callbacks.onReady?.(); }
     const cost = performance.now() - start;
     drawCost = drawCost ? drawCost * 0.9 + cost * 0.1 : cost;
   }
@@ -230,10 +233,9 @@ export function createCapabilityAnimation(
       last = 0;
       return;
     }
-    // Keep mobile at 30fps; render at up to display speed on capable desktop
-    // views, falling back to 30fps when the actual draw cost is too high.
-    if (drawCost > 12) desktopInterval = 1000 / 30;
-    else if (drawCost < 8) desktopInterval = 1000 / 60;
+    // Keep the sculpture smooth without monopolizing slower laptops' CPUs.
+    if (drawCost > 12) desktopInterval = 1000 / 24;
+    else if (drawCost < 8) desktopInterval = 1000 / 30;
     const target = w < 480 ? 1000 / 30 : desktopInterval;
     const dt = last ? now - last : target;
     if (dt >= target - 1) {
@@ -262,13 +264,14 @@ export function createCapabilityAnimation(
     w = bounds.width;
     h = bounds.height;
     // Lower the canvas pixel budget on high-DPI phones without shrinking it visually.
-    const dpr = Math.min(window.devicePixelRatio || 1, w < 480 ? 1.35 : 1.75);
+    const dpr = Math.min(window.devicePixelRatio || 1, w < 480 ? 1.25 : 1.5);
     const pixelWidth = Math.max(1, Math.round(w * dpr));
     const pixelHeight = Math.max(1, Math.round(h * dpr));
     if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
     if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (visible) render();
+    // Draw immediately; the IntersectionObserver only governs subsequent animation.
+    render();
   }
   function pointerMove(event: PointerEvent) {
     if (!play || reduce.matches || event.pointerType === 'touch') return;
