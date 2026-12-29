@@ -87,7 +87,7 @@ export function createCapabilityAnimation(
     if (alpha < 0.002) return;
     const cx = w * 0.5 + dx * 16,
       cy = h * 0.5 + dy * 12,
-      scale = Math.min(w * 0.275, h * 0.275);
+      scale = Math.min(w * 0.31, h * 0.31);
     const angle = t * 0.24 + dx * 0.38 + (0.3 + i * 0.3),
       tilt = 0.56 + dy * 0.30;
     const project = projector(angle, tilt);
