@@ -15,7 +15,7 @@ export default function EngineeringSection() {
     <section className="bg-slate-50 px-6 py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow="Systems engineering" title="We Build Complete Technology Systems That Solve Real Problems." description="From our base in Ibadan, we build and support software for organisations in Nigeria and the United Kingdom. We welcome projects worldwide." />
-        <h3 id="what-we-engineer" className="scroll-mt-24 mb-5 text-xl font-semibold text-slate-950">What we engineer</h3>
+        <h3 id="what-we-engineer" tabIndex={-1} className="scroll-mt-24 mb-5 text-xl font-semibold text-slate-950">What we engineer</h3>
         <ServiceCards compact/>
         <div className="mt-7"><Link href="/systems-engineering" className="font-semibold text-purple-800 hover:underline">Explore Systems Engineering <span aria-hidden="true">→</span></Link></div>
         <div className="mt-14 border-t border-slate-200 pt-10">

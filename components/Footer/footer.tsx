@@ -1,5 +1,7 @@
 "use client";
 
+import BackToTop from "./BackToTop";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { disableNavWithFooter, matchPath } from "@/utils/disableNavWithFooter";
@@ -29,10 +31,11 @@ export function Footer() {
           </nav>
         ))}
       </div>
-      <div className="mx-auto mt-12 flex max-w-7xl flex-wrap justify-between gap-3 border-t border-slate-700 pt-6 text-sm text-slate-300">
+      <div className="mx-auto mt-12 flex max-w-7xl flex-col items-start justify-between gap-5 pr-14 sm:flex-row sm:items-center border-t border-slate-700 pt-6 text-sm text-slate-300">
         <span>© {new Date().getFullYear()} Coast Research Technology. All rights reserved.</span>
-        <Link href="/contact" className="hover:text-white hover:underline">Talk to CRT</Link>
+        <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-purple-700 px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-purple-600 focus-visible:outline focus-visible:outline-offset-4">Talk to CRT <ArrowUpRight size={19} aria-hidden="true"/></Link>
       </div>
+      <BackToTop/>
     </footer>
   );
 }

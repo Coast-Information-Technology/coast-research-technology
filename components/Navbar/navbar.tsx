@@ -20,8 +20,8 @@ const menus:Record<string,{heading:string;links:string[][]}[]>={
   {heading:"Applications & platforms",links:[...engineering.slice(0,6),["/systems-engineering","All engineering services →"]]},
   {heading:"Data, infrastructure & integration",links:[...engineering.slice(6),["/projects","View projects →"]]}],
  Training:[
-  {heading:"Professional programmes · 7 months",links:courses(diplomas)},
-  {heading:"Accelerator programmes · 3 months",links:[...acceleratorList.map(a=>["/training/accelerators/"+a.slug,a.title]),["/training#accelerators","Compare tracks & entry requirements"],["/training/it-siwes","IT & SIWES"],["/training#admissions-heading","Admissions"],["/training#faqs","Training FAQs"],["/training","Explore all training →"]]}],
+  {heading:"Professional programmes · 7 months",links:[...courses(diplomas),["/training#programmes","Compare professional programmes"]]},
+  {heading:"Accelerator programmes · 3 months",links:[...acceleratorList.map(a=>["/training/accelerators/"+a.slug,a.title]),["/training#accelerators","Compare tracks & entry requirements"],["/training#it-siwes","IT & SIWES"],["/training#admissions-heading","Admissions"],["/training#faqs","Training FAQs"],["/training","Explore all training →"]]}],
  About:[{heading:"",links:[["/about","About CRT"],["/about#philosophy","Our philosophy"],["/systems-engineering#approach","How we work"],["/contact?inquiry=partnership#start-conversation","Partnerships"],["/contact","Contact CRT"],["/contact#appointments","Appointments"],["/contact#location","Visit CRT"]]}],
  Account:[{heading:"",links:[["/login","Log in"],["/register","Create an account"]]}]
 };
@@ -63,7 +63,7 @@ export function Navbar(){
  <a href="#main-content" onClick={close} className="sr-only focus:not-sr-only">Skip to main content</a>
  <nav className={css.bar} aria-label="Primary navigation">
  <Link href="/" onClick={close} onMouseEnter={()=>hover("")} aria-label="Coast Research Technology home" className={css.brand}>
- <Image src="/logoCoast.png" alt="" width={44} height={44} priority/><span>COAST RESEARCH<br/>TECHNOLOGY</span></Link>
+ <Image className="crt-mark" src="/logoCoast.png" alt="" width={44} height={44} priority/><span>COAST RESEARCH<br/>TECHNOLOGY</span></Link>
  <button className={css.mobile} ref={toggle} aria-label={mobile?"Close menu":"Open menu"} aria-expanded={mobile} aria-controls="main-menu" onClick={()=>{setPanel("");setMobile(!mobile)}}>{mobile?<X/>:<Menu/>}</button>
  <div className={css.items} data-show={mobile} id="main-menu">
  {["Home","Engineering","Projects","Training","Talent","Verify","About","Contact CRT","Account"].map(name=>{

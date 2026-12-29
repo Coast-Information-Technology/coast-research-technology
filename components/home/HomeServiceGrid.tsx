@@ -7,7 +7,7 @@ import styles from "./HomeServiceGrid.module.css";
 export default function HomeServiceGrid({ children, total }: { children: ReactNode; total: number }) {
   const [expanded, setExpanded] = useState(false);
   const grid = useRef<HTMLDivElement>(null);
-  const control = useRef<HTMLButtonElement>(null);
+
 
   function toggle() {
     const opening = !expanded;
@@ -16,15 +16,9 @@ export default function HomeServiceGrid({ children, total }: { children: ReactNo
       : undefined;
     setExpanded(opening);
     requestAnimationFrame(() => {
-      if (firstNew) {
-        firstNew.focus({preventScroll:true});
-        if (firstNew.getBoundingClientRect().bottom > window.innerHeight) {
-          firstNew.scrollIntoView({block:"center"});
-        }
-      } else if (!opening) {
-        control.current?.focus({preventScroll:true});
-        control.current?.scrollIntoView({block:"center"});
-      }
+      const target = opening ? firstNew : document.getElementById("what-we-engineer");
+      target?.focus({preventScroll:true});
+      target?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
     });
   }
 
@@ -35,7 +29,7 @@ export default function HomeServiceGrid({ children, total }: { children: ReactNo
         {children}
       </div>
       <div className="mt-8 border-t border-slate-200 pt-4 text-center">
-        <button ref={control} type="button" aria-controls="home-engineering-cards"
+        <button type="button" aria-controls="home-engineering-cards"
           aria-expanded={expanded} onClick={toggle}
           className="group inline-flex flex-col items-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold text-purple-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-500 sm:text-base">
           {expanded ? "Show Fewer Services" : <>

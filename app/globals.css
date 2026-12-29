@@ -446,3 +446,19 @@ html.dark .text-amber-800 {color:#ffda96}
 html.dark .bg-amber-50 {background-color:#412d18}
 html.dark :is(a,button).bg-white.text-purple-900, html.dark :is(.bg-slate-950,.bg-purple-950,.text-white) :is(a,button).bg-white {background-color:#f3eaff;color:#491575}
 html.dark :is(.bg-slate-950,.bg-purple-950,.text-white) :is(a,button).bg-white:hover {background-color:#e3caff}
+
+/* Keep the original transparent artwork and change only its ink. */
+html.dark .crt-mark, .crt-mark-white {filter:brightness(0) invert(1)}
+.crt-top {
+  position:fixed; right:max(1rem,env(safe-area-inset-right)); bottom:max(1rem,env(safe-area-inset-bottom));
+  z-index:35; width:48px; height:48px; background:#58058c; color:white;
+  border-radius:50%; box-shadow:0 4px 16px #24053738; display:grid; place-items:center;
+}
+.crt-top:focus-visible {outline:3px solid #f5b942; outline-offset:3px}
+.crt-track {stroke:#ae8dc6}
+html.dark .crt-track {stroke:#855aa1}
+html.dark .crt-top { box-shadow:0 0 14px #a855f744 }
+@media (prefers-reduced-motion:no-preference){
+  .crt-top > svg:last-child {transition:transform .2s}
+  .crt-top:hover > svg:last-child {transform:translateY(-2px)}
+}
