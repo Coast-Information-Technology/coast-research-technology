@@ -1,0 +1,45 @@
+.shell{--ink:#221a33;--muted:#665f72;--paper:white;--line:#e4deeb;--tint:#f5f0fc;--violet:#600e91;--highlight:#600e91;color:var(--ink);background:#f6f5f9;min-height:90vh;padding:42px 5% 70px;font:15px/1.5 Inter,Arial,sans-serif}
+:global(.dark) .shell{--ink:#f5f1fa;--muted:#c7bdd3;--paper:#201a2b;--line:#463852;--tint:#352448;--highlight:#d8a9ff;background:#15111d}
+.shell *{box-sizing:border-box}
+.shell button,.shell input,.shell textarea,.shell select{color:inherit;font:inherit;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:11px 13px;min-width:0}
+.shell button{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;cursor:pointer}
+.shell button:hover:not(:disabled){border-color:var(--highlight);box-shadow:0 3px 12px #33004e14}
+.shell button:disabled{cursor:default;opacity:.4}
+.shell :focus-visible{outline:3px solid #ae80ef;outline-offset:2px}
+.shell svg{width:19px;height:19px;flex:none}
+.shell nav{display:flex;justify-content:center;gap:5px;margin-bottom:24px}
+.shell nav button{padding:10px 21px}
+.shell button[aria-pressed=true],.shell .primary{background:var(--violet);color:white;border-color:transparent}
+.panel{display:grid;grid-template-columns:38% 62%;max-width:1030px;margin:auto;border-radius:24px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 55px #2d094910}
+.panel aside{background:radial-gradient(ellipse at 0 100%,#7822ab,transparent 68%),#29073e;color:white;position:relative;isolation:isolate;overflow:hidden;padding:48px 36px}
+.panel aside:after{content:"";position:absolute;inset:auto -180px -250px auto;width:390px;height:390px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 10px,#ffffff26 11px 12px);z-index:-1}
+.tag,.shell small{font-size:11px;letter-spacing:1.5px;font-weight:700;color:var(--highlight)}
+.tag{color:#e3bcfc}
+.shell h1{font-size:clamp(32px,3.4vw,46px);line-height:1.1;letter-spacing:-1.7px;font-weight:600;color:white;margin:32px 0 18px}
+.shell h2{font-size:24px;font-weight:600;letter-spacing:-.7px;color:var(--ink);margin:12px 0 18px;line-height:1.2}
+.shell p,.role span{color:var(--muted);overflow-wrap:anywhere;font-size:15px;line-height:1.55;font-weight:400}
+.shell aside p{color:#e7dced;font-size:16px}
+.info{margin-top:32px;border-top:1px solid #ffffff38;padding-top:20px;display:grid;gap:14px}
+.info span,.info button{display:flex;align-items:center;justify-content:flex-start;gap:10px;font-size:14px}
+.info button{border:none;background:transparent;color:white;padding:0}
+.shell section{padding:36px 42px;min-width:0}
+.notice{font-size:13px;color:var(--muted);padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.shell .role{display:flex;width:100%;text-align:left;justify-content:flex-start;margin:14px 0;gap:16px;padding:20px}
+.role strong{display:block;font-size:18px;color:var(--ink);margin-bottom:3px}
+.role svg:first-child{width:46px;height:46px;padding:11px;border-radius:14px;background:var(--tint);color:var(--highlight)}
+.role svg:last-child{margin-left:auto;color:var(--highlight)}
+.fields,.times,.calendar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.month{display:flex;align-items:center;gap:6px;margin:12px 0 18px}
+.month h2{margin:0 auto 0 0}
+.month button{padding:7px}
+.calendar{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.calendar small{color:var(--muted);padding:3px}
+.calendar button{background:var(--tint);color:var(--highlight);border:none;padding:8px}
+.calendar button:disabled{background:transparent;color:var(--muted)}
+.times{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.shell label{display:block;margin-bottom:15px;font-size:14px;font-weight:600}
+.shell input,.shell select,.shell textarea{display:block;width:100%;font-weight:400;margin-top:6px}
+.shell .primary{width:100%;margin-top:22px;min-height:48px}
+.shell .back{border:0;color:var(--highlight);padding:0;margin:0 0 10px}
+.shell [role=alert]{color:#c03749}
+@media(max-width:780px){.shell{padding:22px 12px 45px}.panel{display:block}.panel aside,.panel section{padding:24px 19px}.shell h1{font-size:31px;margin:14px 0}.info{margin-top:14px;gap:6px;padding-top:14px}.shell .role{padding:15px;gap:10px}.month h2{font-size:21px}.fields{display:block}.shell nav button{padding:9px 14px}.calendar{gap:3px}.shell aside p{margin:6px 0}.calendar button{padding:9px 0}}

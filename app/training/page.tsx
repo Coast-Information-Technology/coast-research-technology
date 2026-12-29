@@ -246,7 +246,7 @@ export default function TrainingPage() {
       </article>)}</div>
       <h3 id="how-to-apply" className="mb-6 mt-12 scroll-mt-24 text-2xl font-semibold">How to apply</h3>
       <ol className="grid gap-4 md:grid-cols-3">{admissions.map(([name,value],i)=><li className="rounded-lg border border-slate-200 bg-white p-5" key={name}><span className="text-sm font-bold text-purple-800">{String(i+1).padStart(2,"0")}</span><h4 className="mt-3 font-semibold">{name}</h4><p className="mt-3 text-sm leading-relaxed text-slate-700">{value}</p></li>)}</ol>
-      <div className="mt-8"><CTA href="/contact?visit=admissions#appointments">Book an Office Visit</CTA></div>
+      <div className="mt-8"><CTA href="/book-visit">Book an Office Visit</CTA></div>
     </div></section>
 
   </main>;
