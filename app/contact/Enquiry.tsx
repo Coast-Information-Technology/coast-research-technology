@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import PathFinderForm from "./PathFinderForm";
 import Link from "next/link";
-import {inbox} from "@/lib/enquiry-routing";
+import {inbox,contactEmail} from "@/lib/enquiry-routing";
 
 import {services,serviceFor} from "@/lib/engineering";
 import type {Prices} from "@/lib/service-pricing";
@@ -35,7 +35,7 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
   const bands=Array.from(new Set([minimum,200000,500000,1000000,2000000,3000000,5000000,10000000,20000000])).filter(n=>n>0&&n>=minimum).sort((a,b)=>a-b);
   async function send(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
-    if(state==="sending")return;
+    if(guidance||state==="sending")return;
     const form=event.currentTarget;
     const data=new FormData(form);
     const get=(key:string)=>String(data.get(key)||"").trim();
@@ -66,9 +66,10 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
     <p className="my-3">CRT will respond using the email address you provided.{topic==="appointment"?" Please wait for confirmation before visiting.":""}</p>
     <button className="underline" onClick={()=>setState("idle")}>Start another enquiry</button>
   </div>;
-  if(guidance)return <PathFinderForm state={state} send={send}/>;
+  if(guidance)return <PathFinderForm state={state}/>;
   return (
     <form onSubmit={send} method="post" className="space-y-6">
+      <p className="break-words text-sm text-slate-700">Prefer email? <a className="font-semibold text-purple-800 underline" href={"mailto:"+contactEmail(topic)+"?subject="+encodeURIComponent(title)}>{contactEmail(topic)}</a></p>
       <input hidden name="website" autoComplete="off" tabIndex={-1}/>
       {engineering && <fieldset id="project-pricing" className="min-w-0 scroll-mt-24">
         <legend className="mb-4 font-semibold">{expanded?"What would you like to build or improve?":"Your selected service"}</legend>

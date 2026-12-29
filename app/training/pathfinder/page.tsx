@@ -15,14 +15,14 @@ export default function PathFinder(){
         <Link className="text-purple-200 hover:underline" href="/training">← Back to training</Link>
         <div className="mt-10 flex items-center gap-3 text-xl font-semibold text-purple-200"><Compass size={34} aria-hidden="true"/>CRT PathFinder</div>
         <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">Find your path in technology</h1>
-        <p className="my-7 max-w-2xl text-lg leading-8 text-slate-200">Enjoy finding patterns, making things or working out why something went wrong? Tell us what holds your attention. A CRT adviser will help you connect those interests to the work you could do.</p>
+        <p className="my-7 max-w-2xl text-lg leading-8 text-slate-200">Enjoy finding patterns, making things or working out why something went wrong? Explore how those interests connect to work in technology.</p>
         <Link href="#guidance" className="inline-block rounded-xl bg-purple-700 px-6 py-3 font-semibold hover:bg-purple-600">Explore my interests ↓</Link>
       </div>
     </section>
     <div className="mx-auto grid max-w-6xl items-start gap-10 px-6 py-16 lg:grid-cols-3">
       <aside><h2 className="text-2xl font-semibold">How guidance works</h2>
         <p className="my-4 leading-7">Your background, interests, strengths and ambitions all matter. You can start even if you have never written code.</p>
-        <p className="mb-6 leading-7">An adviser will review your answers and reply by email with programmes to consider and why they may suit you. You choose what to pursue.</p>
+        <p className="mb-6 leading-7">You can explore the questions while online submissions are paused. For a personal recommendation, <Link href="/contact?inquiry=training#start-conversation" className="font-semibold text-purple-800 underline">ask the training team</Link> about your interests and goals.</p>
         <p className="mb-6 text-sm text-slate-700">No account required. You can ask for guidance before applying.</p>
         <Link className="font-semibold text-purple-800 underline" href="/training#programmes">Compare all programmes →</Link>
       </aside>

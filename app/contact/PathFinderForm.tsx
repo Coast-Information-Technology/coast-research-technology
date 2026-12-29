@@ -1,5 +1,5 @@
 // app/contact/PathFinderForm.tsx
-// Keep each step mounted so the existing enquiry handler receives all answers together.
+// Local preview only. No request is sent, including on Enter.
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -14,9 +14,8 @@ const activities=[
 ];
 const availability="How much time can you set aside for weekday classes and practice?";
 
-/** Validate the visible step and send one request after the visitor gives consent. */
-export default function PathFinderForm({send,state}:{
-  send:(event:FormEvent<HTMLFormElement>)=>Promise<void>;
+/** Validate the current step and retain answers while moving through the preview. */
+export default function PathFinderForm({state}:{
   state:"idle"|"sending"|"failed";
 }){
   const [step,setStep]=useState(0);
@@ -32,17 +31,16 @@ export default function PathFinderForm({send,state}:{
 
   function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
-    if(busy)return;
+    if(busy||last)return;
     const visible=event.currentTarget.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>("input,textarea");
     for(const field of Array.from(visible)){
       if(!field.closest("[hidden]")&&!field.reportValidity())return;
     }
-    if(last){void send(event);return}
     moved.current=true;
     setStep(step+1);
   }
 
-  return <form method="post" noValidate onSubmit={submit} aria-labelledby="guidance-step">
+  return <form method="dialog" noValidate onSubmit={submit} aria-labelledby="guidance-step">
     <input hidden name="website" autoComplete="off" tabIndex={-1}/>
     <h3 id="guidance-step" ref={heading} tabIndex={-1} className="scroll-mt-28 text-xl font-semibold outline-none">
       <span className="mb-2 block text-sm font-semibold text-purple-800">Step {step+1} of {steps.length}</span>
@@ -74,18 +72,18 @@ export default function PathFinderForm({send,state}:{
         <input className={input} name={availability} maxLength={180}/>
       </label>
     </div>
-    <div hidden={!last}>
-      <p className="mb-5 leading-6">A CRT adviser will review your answers and email you programme recommendations. Please leave out sensitive personal details.</p>
+    <fieldset disabled hidden={!last} className="min-w-0">
+      <p className="mb-5 leading-6">Submissions are temporarily paused. Your answers stay on this page.</p>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="min-w-0 font-semibold">Your name<input className={input} name="Your name" autoComplete="name" maxLength={100} pattern={".*\\S.*"} required={last}/></label>
         <label className="min-w-0 font-semibold">Email address<input className={input} name="Email address" type="email" autoComplete="email" maxLength={100} required={last}/></label>
       </div>
       <label className="mt-5 flex items-start gap-3"><input className="mt-1 accent-purple-800" type="checkbox" name="consent" required={last}/>CRT may contact me about this enquiry.</label>
       {state==="failed"&&<p role="alert" className="mt-4">We couldn’t confirm your submission. Check your connection and try again, or <a className="underline" href="/contact?inquiry=training#start-conversation">contact CRT</a>.</p>}
-    </div>
+    </fieldset>
     <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
       {step>0&&<button disabled={busy} type="button" className="inline-flex items-center gap-2 py-3 font-semibold text-purple-800" onClick={()=>setStep(step-1)}><ArrowLeft size={17} aria-hidden="true"/>Back</button>}
-      <button disabled={busy} type="submit" className={primary+" ml-auto"}>{busy?"Sending…":last?"Request programme guidance":"Next"}{!last&&<ArrowRight size={17} aria-hidden="true"/>}</button>
+      <button disabled={busy||last} type="submit" className={primary+" ml-auto"}>{busy?"Sending…":last?"Request programme guidance":"Next"}{!last&&<ArrowRight size={17} aria-hidden="true"/>}</button>
     </div>
   </form>
 }
