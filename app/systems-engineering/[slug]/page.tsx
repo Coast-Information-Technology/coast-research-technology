@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {notFound, permanentRedirect} from "next/navigation";
 import {EngineeringCTA,ServiceIcon} from "@/components/EngineeringUI";
 import {services,serviceFor,servicePath,discuss} from "@/lib/engineering";
@@ -47,6 +48,10 @@ export default async function ServicePage({params}:Props){
       <p className="text-xs font-bold uppercase tracking-widest text-purple-800">Example workflow</p>
       <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">{guide.heading}</h2>
       <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">{guide.scenario}</p>
+      <figure className="mt-8 max-w-5xl overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+        <Image src={`/media/engineering/examples/${s.slug}.svg`} width={1280} height={720} alt={`Illustrative workflow: ${guide.heading}. Fictional example data.`} unoptimized className="h-auto w-full"/>
+        <figcaption className="px-4 py-3 text-xs leading-6 text-slate-600 sm:px-6 sm:text-sm">Illustrative example using fictional records. The steps below explain the workflow; no client data is shown.</figcaption>
+      </figure>
       <ol className="my-9 grid gap-5 md:grid-cols-3">{guide.steps.map((line,i)=>{
         const [title,body]=line.split("|");
         return <li key={title} className="rounded-2xl bg-slate-50 p-6"><span className="text-sm font-bold text-purple-700">0{i+1}</span><h3 className="my-3 text-xl font-semibold">{title}</h3><p className="leading-7 text-slate-700">{body}</p></li>;
