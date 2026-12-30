@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import AsanchaHomepagePreview from "@/components/projects/AsanchaHomepagePreview";
 import TechEduHomepagePreview from "@/components/projects/TechEduHomepagePreview";
+import NoornestHomepagePreview from "@/components/projects/NoornestHomepagePreview";
 import { notFound } from "next/navigation";
 import { projectBySlug, projects } from "@/lib/projects-data";
 
@@ -17,7 +18,7 @@ export function generateMetadata({params}:PageProps): Metadata {
 export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);
   if(!project)notFound();
-  const hasCover=project.slug === "asancha" || project.slug === "techedu-solution" || project.slug === "sparkling-wave" || project.slug === "hysync-global" || project.slug === "sharpcredit" || project.slug === "conceptual-integrated-consulting";
+  const hasCover=project.slug === "asancha" || project.slug === "techedu-solution" || project.slug === "sparkling-wave" || project.slug === "hysync-global" || project.slug === "sharpcredit" || project.slug === "conceptual-integrated-consulting" || project.slug === "noornest-cleaning";
   const related=projects.filter(item=>item.slug!==project.slug && (item.industry===project.industry || item.relationship===project.relationship)).slice(0,3);
   return (
     <main id="main-content" className="bg-white text-slate-950">
@@ -37,6 +38,9 @@ export default function ProjectDetailPage({params}:PageProps){
             )}
             {project.slug === "techedu-solution" && (
               <TechEduHomepagePreview className="overflow-hidden rounded-xl border border-white/20 bg-slate-800" />
+            )}
+            {project.slug === "noornest-cleaning" && (
+              <NoornestHomepagePreview className="overflow-hidden rounded-xl border border-white/20 bg-slate-800" />
             )}
             {project.slug === "sparkling-wave" && (
               <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">

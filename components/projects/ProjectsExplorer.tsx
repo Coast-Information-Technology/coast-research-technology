@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import AsanchaHomepagePreview from "./AsanchaHomepagePreview";
 import TechEduHomepagePreview from "./TechEduHomepagePreview";
+import NoornestHomepagePreview from "./NoornestHomepagePreview";
 import { useMemo, useState } from "react";
 import { projects, type ProjectCategory } from "@/lib/projects-data";
 
@@ -82,6 +83,9 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
               )}
               {project.slug === "techedu-solution" && (
                 <TechEduHomepagePreview className="mb-5 overflow-hidden rounded-lg border border-slate-200" />
+              )}
+              {project.slug === "noornest-cleaning" && (
+                <NoornestHomepagePreview className="mb-5 overflow-hidden rounded-lg border border-slate-200" />
               )}
               {project.slug === "sparkling-wave" && (
                 <figure className="mb-5 overflow-hidden rounded-lg border border-slate-200">
