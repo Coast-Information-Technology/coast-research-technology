@@ -3,6 +3,7 @@
 import {services,projectServices} from "@/lib/engineering";
 import Link from "next/link";
 import AsanchaHomepagePreview from "./AsanchaHomepagePreview";
+import TechEduHomepagePreview from "./TechEduHomepagePreview";
 import { useMemo, useState } from "react";
 import { projects, type ProjectCategory } from "@/lib/projects-data";
 
@@ -77,6 +78,9 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
             <article key={project.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-purple-400">
               {project.slug === "asancha" && (
                 <AsanchaHomepagePreview className="mb-5 overflow-hidden rounded-lg border border-slate-200" />
+              )}
+              {project.slug === "techedu-solution" && (
+                <TechEduHomepagePreview className="mb-5 overflow-hidden rounded-lg border border-slate-200" />
               )}
               <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry}</p>
               <h3 className="mt-4 text-xl font-bold text-slate-950">{project.name}</h3>
