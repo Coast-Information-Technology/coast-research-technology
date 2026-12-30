@@ -1,12 +1,13 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import AcceleratorPage from "@/components/AcceleratorPage";
 import { acceleratorList } from "@/lib/training-links";
 
 const track = acceleratorList.find(a=>a.slug==="sql-database-design")!;
-export const metadata = {
+export const metadata = withSocialPreview({
   title: track.title+" Accelerator in Ibadan | CRT",
   description: track.summary+" Three months of in-person training in Ibadan. A practical entry assessment is required.",
   alternates:{canonical:"/training/accelerators/"+track.slug}
-};
+}, "accelerator-sql-database-design", "SQL & Database Design", "/training/accelerators/sql-database-design/");
 export default function Page(){
   return <AcceleratorPage track={{...track,...{
   "entry": "You should understand records, unique identifiers and how information in different tables relates. You should be able to spot duplicate or missing records.",

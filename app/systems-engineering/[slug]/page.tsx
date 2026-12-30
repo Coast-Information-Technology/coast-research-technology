@@ -1,11 +1,13 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import { decisions } from "@/lib/service-decisions";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
-import { EngineeringCTA, ServiceIcon } from "@/components/EngineeringUI";
-import { services, serviceFor, servicePath, discuss } from "@/lib/engineering";
-import { guides } from "@/lib/engineering-content";
-import { getServicePrices } from "@/lib/service-pricing";
-import { projects } from "@/lib/projects-data";
+import workflow from "./workflow.module.css";
+import {notFound, permanentRedirect} from "next/navigation";
+import {EngineeringCTA,ServiceIcon} from "@/components/EngineeringUI";
+import {services,serviceFor,servicePath,discuss} from "@/lib/engineering";
+import {guides} from "@/lib/engineering-content";
+import {getServicePrices} from "@/lib/service-pricing";
+import {projects} from "@/lib/projects-data";
 
 type Props = { params: { slug: string } };
 export function generateStaticParams() {
@@ -21,12 +23,12 @@ export function generateMetadata({ params }: Props) {
   const description =
     s.short +
     " Explore how CRT works, what affects pricing and how to discuss your project.";
-  return {
+  return withSocialPreview({
     title,
     description,
     alternates: { canonical: url },
     openGraph: { title, description, url, type: "website" },
-  };
+  }, "service-"+s.slug, s.title, servicePath(s.slug)+"/");
 }
 export default async function ServicePage({ params }: Props) {
   if (params.slug === "ui-ux-design")
@@ -110,20 +112,16 @@ export default async function ServicePage({ params }: Props) {
         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
           {guide.scenario}
         </p>
-        <ol className="my-9 grid gap-5 md:grid-cols-3">
-          {guide.steps.map((line, i) => {
-            const [title, body] = line.split("|");
-            return (
-              <li key={title} className="rounded-2xl bg-slate-50 p-6">
-                <span className="text-sm font-bold text-purple-700">
-                  0{i + 1}
-                </span>
-                <h3 className="my-3 text-xl font-semibold">{title}</h3>
-                <p className="leading-7 text-slate-700">{body}</p>
-              </li>
-            );
-          })}
-        </ol>
+        <ol className={workflow.steps}>{guide.steps.map((line,i)=>{
+        const [title,body]=line.split("|");
+        return <li key={title} className={workflow.step}>
+          <span className={workflow.number}>0{i+1}</span>
+          <article className={workflow.card}>
+            <h3 className={workflow.title}>{title}</h3>
+            <p className={workflow.body}>{body}</p>
+          </article>
+        </li>;
+      })}</ol>
         <section className="mb-12 rounded-3xl bg-slate-950 p-7 text-white md:p-10">
           <p className="text-xs font-bold uppercase tracking-widest text-purple-200">
             A decision to make together

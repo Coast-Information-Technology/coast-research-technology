@@ -1,12 +1,13 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import Link from "next/link";
 import {Compass} from "lucide-react";
 import Enquiry from "@/app/contact/Enquiry";
 
-export const metadata={
+export const metadata=withSocialPreview({
   title:"CRT PathFinder | Technology Programme Guidance in Ibadan",
   description:"Explore your interests and get personal guidance from CRT admissions on choosing a technology programme.",
   alternates:{canonical:"https://coastresearchtechnology.com/training/pathfinder"}
-};
+}, "pathfinder", "CRT PathFinder", "/training/pathfinder/");
 
 export default function PathFinder(){
   return <main id="main-content" className="bg-white text-slate-950">

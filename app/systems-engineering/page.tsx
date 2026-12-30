@@ -1,13 +1,17 @@
+import DevelopmentTeamFilm from "@/components/engineering/DevelopmentTeamFilm";
+import { withSocialPreview } from "@/lib/social-preview";
+import FeaturedProjectCover from "@/components/projects/FeaturedProjectCover";
 import Link from "next/link";
-import { EngineeringCTA, ServiceCards } from "@/components/EngineeringUI";
-import { projects } from "@/lib/projects-data";
+import landing from "./engineering-landing.module.css";
+import {EngineeringCTA,ServiceCards} from "@/components/EngineeringUI";
+import {projects} from "@/lib/projects-data";
 
-export const metadata = {
+export const metadata = withSocialPreview({
   title: "Software Development & Systems Engineering in Ibadan | CRT",
   description:
     "Discuss a website, mobile app, business system, integration or AI project with Coast Research Technology in Ibadan, Nigeria.",
   alternates: { canonical: "/systems-engineering" },
-};
+}, "engineering", "Systems Engineering", "/systems-engineering/");
 
 export default function Engineering() {
   return (
@@ -34,7 +38,9 @@ export default function Engineering() {
               Browse all engineering services ↓
             </a>
           </div>
-          <aside className="rounded-3xl border border-white/20 bg-white/10 p-7 lg:col-span-2">
+          <div className="space-y-5 lg:col-span-2">
+          <DevelopmentTeamFilm />
+          <aside className="rounded-3xl border border-white/20 bg-white/10 p-7">
             <h2 className="mb-5 text-sm font-bold uppercase tracking-widest text-purple-200">
               Where are you starting?
             </h2>
@@ -66,6 +72,7 @@ export default function Engineering() {
               </Link>
             ))}
           </aside>
+          </div>
         </div>
       </section>
       <section
@@ -94,7 +101,7 @@ export default function Engineering() {
             you, explain technical trade-offs and recommend a way forward. You
             decide which approach fits your priorities.
           </p>
-          <ol className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className={landing.process}>
             {[
               [
                 "Understand the business",
@@ -121,19 +128,19 @@ export default function Engineering() {
                 "Agree on deployment, documentation, training and who will operate the system. Set out support responsibilities and recurring costs.",
               ],
             ].map(([title, line], i) => (
-              <li className="border-t border-purple-200 pt-5" key={title}>
-                <span className="text-sm font-bold text-purple-800">
+              <li className={landing.stage} key={title}>
+                <span className={landing.ordinal}>
                   0{i + 1}
                 </span>
-                <h3 className="my-3 text-xl font-semibold">{title}</h3>
-                <p className="leading-7 text-slate-700">{line}</p>
+                <h3 className={landing.stageTitle}>{title}</h3>
+                <p className={landing.stageCopy}>{line}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
-      <section className="mx-auto grid max-w-7xl gap-8 border-b border-slate-200 px-6 py-14 lg:grid-cols-2 lg:px-8">
-        <div>
+      <section className={landing.payment}>
+        <div className={landing.paymentIntro}>
           <p className="text-xs font-bold uppercase tracking-widest text-purple-800">
             An example from everyday operations
           </p>
@@ -146,11 +153,11 @@ export default function Engineering() {
             application, payment provider and internal records.
           </p>
         </div>
-        <div className="rounded-2xl bg-slate-950 p-7 text-white">
+        <div className={landing.verification}>
           <h3 className="text-xl font-semibold">
             What the team needs to verify
           </h3>
-          <ul className="my-5 list-disc space-y-3 pl-5 leading-6 text-slate-200">
+          <ul className={landing.questions}>
             <li>
               Can staff distinguish a delayed update from a failed payment?
             </li>
@@ -201,6 +208,7 @@ export default function Engineering() {
               className="rounded-2xl border p-6 hover:border-purple-500"
               href={"/projects/" + p.slug}
             >
+              <FeaturedProjectCover slug={p.slug} />
               <span className="text-sm text-purple-800">
                 {p.industry}{" "}
                 <span className="inline-block normal-case tracking-normal font-medium">

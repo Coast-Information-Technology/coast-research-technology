@@ -1,30 +1,79 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import {projectServices,projectService,servicePath,discuss} from "@/lib/engineering";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import AsanchaHomepagePreview from "@/components/projects/AsanchaHomepagePreview";
+import TechEduHomepagePreview from "@/components/projects/TechEduHomepagePreview";
+import NoornestHomepagePreview from "@/components/projects/NoornestHomepagePreview";
 import { notFound } from "next/navigation";
-import { projectBySlug, projects } from "@/lib/projects-data";
+import { projectBySlug, projects, listedProjects } from "@/lib/projects-data";
 
 type PageProps = {params:{slug:string}};
 export function generateStaticParams(){return projects.map(({slug})=>({slug}));}
 export function generateMetadata({params}:PageProps): Metadata {
   const project=projectBySlug(params.slug);
   if(!project)return {title:"Project Not Found | Coast Research Technology",robots:{index:false}};
-  return {title:`${project.name} — Engineering Case Study | Coast Research Technology`,description:project.summary,openGraph:{title:`${project.name} | Coast Research Technology`,description:project.summary,type:"article"}};
+  return withSocialPreview({title:`${project.name} — Engineering Case Study | Coast Research Technology`,description:project.summary,openGraph:{title:`${project.name} | Coast Research Technology`,description:project.summary,type:"article"}}, "project-"+project.slug, project.name, "/projects/"+project.slug+"/");
 }
 export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);
   if(!project)notFound();
-  const related=projects.filter(item=>item.slug!==project.slug && (item.industry===project.industry || item.relationship===project.relationship)).slice(0,3);
+  const hasCover=project.slug === "asancha" || project.slug === "techedu-solution" || project.slug === "sparkling-wave" || project.slug === "hysync-global" || project.slug === "sharpcredit" || project.slug === "conceptual-integrated-consulting" || project.slug === "noornest-cleaning" || project.slug === "coastlink24" || project.slug === "coast-infrastructure-systems";
+  const related=listedProjects.filter(item=>item.slug!==project.slug && (item.industry===project.industry || item.relationship===project.relationship)).slice(0,3);
   return (
     <main id="main-content" className="bg-white text-slate-950">
       <section className="bg-slate-950 px-6 py-16 text-white lg:px-8">
         <div className="mx-auto max-w-6xl">
           <Link href="/projects" className="text-sm font-semibold text-purple-200 hover:underline">← All projects</Link>
-          <p className="mt-8 text-xs font-bold uppercase tracking-widest text-purple-200">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} <span className="inline-block normal-case tracking-normal font-medium">({project.country})</span></p>
+          <div className={hasCover ? "mt-8 grid items-center gap-8 lg:grid-cols-2 lg:gap-12" : ""}>
+            <div>
+          <p className={`${hasCover ? "" : "mt-8 "}text-xs font-bold uppercase tracking-widest text-purple-200`}>{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} <span className="inline-block normal-case tracking-normal font-medium">({project.country})</span></p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{project.name}</h1>
           <p className="mt-4 text-2xl font-semibold text-slate-100">{project.headline}</p>
           <p className="mt-5 max-w-4xl text-lg leading-8 text-slate-200">{project.summary}</p>
           {project.publicUrl && <a href={project.publicUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-lg border border-purple-200 px-5 py-3 font-semibold text-white hover:bg-white hover:text-slate-950">Visit public website <span className="ml-2" aria-hidden="true">↗</span></a>}
+            </div>
+            {project.slug === "asancha" && (
+              <AsanchaHomepagePreview className="overflow-hidden rounded-xl border border-white/20 bg-slate-800" />
+            )}
+            {project.slug === "techedu-solution" && (
+              <TechEduHomepagePreview className="overflow-hidden rounded-xl border border-white/20 bg-slate-800" />
+            )}
+            {project.slug === "noornest-cleaning" && (
+              <NoornestHomepagePreview className="overflow-hidden rounded-xl border border-white/20 bg-slate-800" />
+            )}
+            {project.slug === "sparkling-wave" && (
+              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                <Image src="/media/projects/sparkling-wave-hero.webp" alt="Sparkling Wave public homepage and eligibility interface" width={1280} height={587} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
+              </figure>
+            )}
+            {project.slug === "hysync-global" && (
+              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                <Image src="/media/projects/hysync-global-hero.webp" alt="Hysync Global public homepage and logistics hero" width={1280} height={582} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
+              </figure>
+            )}
+            {project.slug === "sharpcredit" && (
+              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                <Image src="/media/projects/sharpcredit-ussd-cover.webp" alt="SharpCredit USSD lending project cover" width={1280} height={589} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
+              </figure>
+            )}
+            {project.slug === "conceptual-integrated-consulting" && (
+              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                <Image src="/media/projects/cicl-hero.webp" alt="CICL public homepage and consulting hero" width={1280} height={588} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
+              </figure>
+            )}
+            {project.slug === "coastlink24" && (
+              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                <Image src="/media/projects/coastlink24-hero.webp" alt="CoastLink24 public homepage and lending infrastructure hero" width={1280} height={592} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
+              </figure>
+            )}
+            {project.slug === "coast-infrastructure-systems" && (
+              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                <Image src="/media/projects/coast-infrastructure-hero.webp" alt="Coast Infrastructure Systems public homepage hero" width={1280} height={591} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
+              </figure>
+            )}
+          </div>
         </div>
       </section>
       <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8">

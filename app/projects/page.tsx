@@ -1,21 +1,41 @@
+import { withSocialPreview, socialOriginForRequest } from "@/lib/social-preview";
+import { headers } from "next/headers";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import heroStyles from "./projects-hero.module.css";
 import ProjectsExplorer from "@/components/projects/ProjectsExplorer";
 
-export const metadata: Metadata = {
+export function generateMetadata(): Metadata {
+  const request = headers();
+  return withSocialPreview({
   title: "Engineering Projects & Case Studies | Coast Research Technology",
   description: "Explore CRT engineering projects: intelligent platforms, automated lending, business websites, integrated systems, and applied technical work.",
   robots: { index: true, follow: true },
-};
+}, "projects", "Engineering Projects & Case Studies", "/projects/", socialOriginForRequest(request.get("x-forwarded-host"), request.get("x-nf-original-host"), request.get("host")));
+}
 
 export default function ProjectsPage({searchParams}:{searchParams?:{category?:string}}) {
   return (
     <main id="main-content" className="min-h-screen bg-white text-slate-950">
-      <section className="bg-slate-950 px-6 py-20 text-white lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-widest text-purple-200">Our engineering portfolio</p>
-          <h1 className="mt-5 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">Different Challenges. Real Technology Solutions.</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">Every project begins with a need. From intelligent property sourcing and digital education to automated financial operations and practical business websites, explore the technology CRT engineers and the problems it helps solve.</p>
+      <section className={heroStyles.hero} aria-labelledby="projects-hero-title">
+        <div className={heroStyles.layout}>
+          <div className={heroStyles.copy}>
+            <p className={heroStyles.eyebrow}>Our engineering portfolio</p>
+            <h1 id="projects-hero-title" className={heroStyles.heading}>Different Challenges. Real Technology Solutions.</h1>
+            <p className={heroStyles.description}>Every project begins with a need. From intelligent property sourcing and digital education to automated financial operations and practical business websites, explore the technology CRT engineers and the problems it helps solve.</p>
+          </div>
+          <figure className={heroStyles.visual}>
+            <Image
+              src="/media/projects/crt-projects-hero-engineering.webp"
+              alt="Illustration of engineers collaborating around connected software systems, cloud infrastructure, workflows and data analytics."
+              width={1200}
+              height={800}
+              sizes="(min-width: 1280px) 556px, (min-width: 1024px) 45vw, (min-width: 640px) 540px, calc(100vw - 48px)"
+              className={heroStyles.image}
+              priority
+            />
+          </figure>
         </div>
       </section>
       <ProjectsExplorer initialCategory={searchParams?.category} />

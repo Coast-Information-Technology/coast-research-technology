@@ -1,3 +1,5 @@
+import { withSocialPreview, socialOriginForRequest } from "@/lib/social-preview";
+import { headers } from "next/headers";
 import {getServicePrices} from "@/lib/service-pricing";
 import {serviceFor,projectService} from "@/lib/engineering";
 import {diplomas,accelerators} from "@/lib/training-links";
@@ -6,7 +8,10 @@ import Link from "next/link";
 import { projectBySlug } from "@/lib/projects-data";
 import Enquiry from "./Enquiry";
 
-export const metadata = {title: "Contact CRT | Training, projects and appointments"};
+export function generateMetadata() {
+  const request = headers();
+  return withSocialPreview({title: "Contact CRT | Training, projects and appointments"}, "contact", "Contact CRT", "/contact/", socialOriginForRequest(request.get("x-forwarded-host"), request.get("x-nf-original-host"), request.get("host")));
+}
 
 const topics = [
   ["training","Training and admissions","Choose a programme, ask about fees or plan your first class."],
@@ -89,4 +94,3 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
     </main>
   );
 }
-

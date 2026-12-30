@@ -2,8 +2,12 @@
 
 import {services,projectServices} from "@/lib/engineering";
 import Link from "next/link";
+import Image from "next/image";
+import AsanchaHomepagePreview from "./AsanchaHomepagePreview";
+import TechEduHomepagePreview from "./TechEduHomepagePreview";
+import NoornestHomepagePreview from "./NoornestHomepagePreview";
 import { useMemo, useState } from "react";
-import { projects, type ProjectCategory } from "@/lib/projects-data";
+import { listedProjects as projects, type ProjectCategory } from "@/lib/projects-data";
 
 type Category = "all" | ProjectCategory | "student" | "research";
 const categoryOptions: { value: Category; label: string }[] = [
@@ -83,6 +87,45 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
         <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {visible.map(project=>(
             <article key={project.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-purple-400">
+              {project.slug === "asancha" && (
+                <AsanchaHomepagePreview className="mb-5 overflow-hidden rounded-lg border border-slate-200" />
+              )}
+              {project.slug === "techedu-solution" && (
+                <TechEduHomepagePreview className="mb-5 overflow-hidden rounded-lg border border-slate-200" />
+              )}
+              {project.slug === "noornest-cleaning" && (
+                <NoornestHomepagePreview className="mb-5 overflow-hidden rounded-lg border border-slate-200" />
+              )}
+              {project.slug === "sparkling-wave" && (
+                <figure className="mb-5 overflow-hidden rounded-lg border border-slate-200">
+                  <Image src="/media/projects/sparkling-wave-hero.webp" alt="Sparkling Wave public homepage and eligibility interface" width={1280} height={587} className="block h-auto w-full" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 380px" />
+                </figure>
+              )}
+              {project.slug === "hysync-global" && (
+                <figure className="mb-5 overflow-hidden rounded-lg border border-slate-200">
+                  <Image src="/media/projects/hysync-global-hero.webp" alt="Hysync Global public homepage and logistics hero" width={1280} height={582} className="block h-auto w-full" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 380px" />
+                </figure>
+              )}
+              {project.slug === "sharpcredit" && (
+                <figure className="mb-5 overflow-hidden rounded-lg border border-slate-200">
+                  <Image src="/media/projects/sharpcredit-ussd-cover.webp" alt="SharpCredit USSD lending project cover" width={1280} height={589} className="block h-auto w-full" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 380px" />
+                </figure>
+              )}
+              {project.slug === "conceptual-integrated-consulting" && (
+                <figure className="mb-5 overflow-hidden rounded-lg border border-slate-200">
+                  <Image src="/media/projects/cicl-hero.webp" alt="CICL public homepage and consulting hero" width={1280} height={588} className="block h-auto w-full" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 380px" />
+                </figure>
+              )}
+              {project.slug === "coastlink24" && (
+                <figure className="mb-5 overflow-hidden rounded-lg border border-slate-200">
+                  <Image src="/media/projects/coastlink24-hero.webp" alt="CoastLink24 public homepage and lending infrastructure hero" width={1280} height={592} className="block h-auto w-full" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 380px" />
+                </figure>
+              )}
+              {project.slug === "coast-infrastructure-systems" && (
+                <figure className="mb-5 overflow-hidden rounded-lg border border-slate-200">
+                  <Image src="/media/projects/coast-infrastructure-hero.webp" alt="Coast Infrastructure Systems public homepage hero" width={1280} height={591} className="block h-auto w-full" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 380px" />
+                </figure>
+              )}
               <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} <span className="inline-block normal-case tracking-normal font-medium">({project.country})</span></p>
               <h3 className="mt-4 text-xl font-bold text-slate-950">{project.name}</h3>
               <p className="mt-2 font-semibold text-slate-800">{project.headline}</p>

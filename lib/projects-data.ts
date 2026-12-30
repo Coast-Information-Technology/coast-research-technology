@@ -16,6 +16,7 @@ export type Project = {
   evidence: string;
   publicUrl?: string;
   disclosure?: string;
+  listed?: boolean;
 };
 
 export const projects: Project[] = [
@@ -153,10 +154,28 @@ export const projects: Project[] = [
       {title:"Lender operations",description:"Operational tracking, controls and reporting for participating lenders."}
     ],
     engineering:"The approved business-rule architecture treats CoastLink24 as lender infrastructure with separate responsibilities for origination, financial operations and reporting.",
-    evidence:"Project architecture and operational integration records inform this case study. Detailed feature availability and performance outcomes should be distinguished from the complete designed scope."
+    evidence:"Project architecture and operational integration records inform this case study. Detailed feature availability and performance outcomes should be distinguished from the complete designed scope.",
+    publicUrl:"https://coastlink24.netlify.app/"
   },
   {
-    slug:"crt-web-application",country: "Nigeria", name:"CRT Web Application",relationship:"coast",industry:"Education & careers",solutionType:"Institutional platform",
+    slug:"coast-infrastructure-systems",country: "Nigeria", name:"Coast Infrastructure Systems",relationship:"coast",industry:"Infrastructure & technology",solutionType:"Business website",
+    eyebrow:"Infrastructure services · customer inquiries",
+    headline:"Wiring Africa's Future.",
+    summary:"A corporate website presenting power, protection, and connectivity solutions for homes, SMEs, and enterprises, with clear service discovery and quotation pathways.",
+    challenge:"Customers seeking infrastructure services need to understand available solutions and find a clear route to discuss their requirements or request a quote.",
+    solution:"The Coast Infrastructure website brings service information, project presentation, frequently asked questions, and contact pathways into one accessible online experience.",
+    features:[
+      {title:"Power and security",description:"Dedicated service information for solar energy solutions and CCTV and security installations."},
+      {title:"Networking and sourcing",description:"Information about network configuration, procurement, and infrastructure sourcing services."},
+      {title:"Print and device services",description:"Printer repair, managed print services, and device leasing information."},
+      {title:"Customer inquiries",description:"Clear routes to request quotes, talk to an expert, contact the team, and explore frequently asked questions."}
+    ],
+    engineering:"The public website organizes distinct service categories around discovery and customer inquiries, with a consistent navigation and quotation experience.",
+    evidence:"The live public website provides reviewable evidence of service presentation, navigation, inquiry pathways, and project information.",
+    publicUrl:"https://coastinfrastructure.netlify.app/"
+  },
+  {
+    slug:"crt-web-application",country: "Nigeria", name:"CRT Web Application",relationship:"coast",industry:"Education & careers",solutionType:"Institutional platform",listed:false,
     eyebrow:"CRT engineering · institutional operations",
     headline:"Technology for Training, Administration and Capability Evidence.",
     summary:"CRT's full production-application initiative connecting admissions, training operations, institutional administration, communication and evidence of student capability.",
@@ -172,6 +191,9 @@ export const projects: Project[] = [
     evidence:"Approved system architecture, API business rules, and frontend standards define the scope. Features not yet independently confirmed in production are described as architecture rather than measured outcomes."
   },
 ];
+
+// Keep existing linked case studies accessible while controlling the project listing.
+export const listedProjects = projects.filter(project => project.listed !== false);
 
 export function projectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

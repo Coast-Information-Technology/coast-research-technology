@@ -1,7 +1,8 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import CardScanner from "./CardScanner";
 import { Action } from "@/components/home/HomeUI";
 
-export const metadata = { title: "Check a CRT certificate or ID | Coast Research Technology" };
+export const metadata = withSocialPreview({ title: "Check a CRT certificate or ID | Coast Research Technology" }, "verification", "Check a CRT certificate or ID", "/verification/");
 
 const checks = [
   ["certificate", "Certificates and skills", "Find the certificate reference and programme name. Ask CRT to check the issue status. If you need to assess skills, ask the holder for a project they have chosen to share."],

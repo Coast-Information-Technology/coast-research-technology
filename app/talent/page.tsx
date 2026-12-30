@@ -1,6 +1,7 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import Directory from "./Directory";
 
-export const metadata = {title:"Find technical talent | CRT", robots:{index:false}};
+export const metadata = withSocialPreview({title:"Find technical talent | CRT", robots:{index:false}}, "talent", "Find talent for your team", "/talent/");
 
 export default function Page() {
   return <main id="main-content" className="min-h-screen bg-slate-50 px-6 pb-16 pt-32 text-slate-950">

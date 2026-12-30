@@ -1,13 +1,15 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import gapStyles from "./capability-gap.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocialPreview({
   title: "About Coast Research Technology | Systems Engineering & Capability",
   description: "Discover why Coast Research Technology develops people, systems, and technical capability through engineering, implementation, projects, and structured learning.",
   alternates: { canonical: "https://coastresearchtechnology.com/about" },
   openGraph: { title: "About Coast Research Technology", description: "A systems engineering company built to develop capability.", url: "https://coastresearchtechnology.com/about", type: "website" },
-};
+}, "about", "About Coast Research Technology", "/about/");
 
 const model = [
   { heading: "Develop Capability", body: "CRT develops technical capability through structured learning, implementation, engineering practice, projects, review, correction, and system delivery.", href: "/training", cta: "Explore Training" },
@@ -72,12 +74,25 @@ export default function AboutPage() {
       </div>
     </section>
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-      <Heading eyebrow="The capability gap">Why CRT Exists</Heading>
-      <div className="grid gap-8 lg:grid-cols-2">
-        <p className="text-3xl font-semibold tracking-tight text-purple-900 md:text-5xl">Technology is everywhere.<br/>Capability is not.</p>
-        <div className="space-y-4 text-lg leading-relaxed text-slate-700"><p>Technology continues to shape industries, organizations, and everyday life.</p><p>Yet many people are exposed to technology without developing the capability required to understand, build, improve, and sustain real systems.</p><p>Organizations face a similar challenge. They often need people who can think through problems, structure solutions, and implement systems that create lasting value.</p><p>CRT exists to help close that gap.</p><p>Through engineering practice, implementation-focused learning, project delivery, and technical capability development, CRT helps individuals and organizations move beyond exposure into capability.</p></div>
+      <div className={gapStyles.layout}>
+        <div className={gapStyles.content}>
+          <Heading eyebrow="The capability gap">Why CRT Exists</Heading>
+          <p className={`${gapStyles.statement} font-semibold tracking-tight text-purple-900`}>Technology is everywhere.<br/>Capability is not.</p>
+          <div className={`${gapStyles.copy} text-slate-700`}><p>Technology continues to shape industries, organizations, and everyday life.</p><p>Yet many people are exposed to technology without developing the capability required to understand, build, improve, and sustain real systems.</p><p>Organizations face a similar challenge. They often need people who can think through problems, structure solutions, and implement systems that create lasting value.</p><p>CRT exists to help close that gap.</p><p>Through engineering practice, implementation-focused learning, project delivery, and technical capability development, CRT helps individuals and organizations move beyond exposure into capability.</p></div>
+          <p className={`${gapStyles.takeaway} text-slate-700`}>Many people learn technology. Fewer learn systems. <strong>Even fewer learn how to build them.</strong></p>
+        </div>
+        <figure className={gapStyles.media}>
+          <Image
+            src="/media/about/crt-web-about-img-capability-workspace-refined.webp"
+            alt="A woman wearing a headset works on a laptop surrounded by purple digital technology displays."
+            width={1024}
+            height={1024}
+            sizes="(min-width: 1280px) 540px, (min-width: 1024px) 44vw, (min-width: 640px) 576px, calc(100vw - 48px)"
+            className={gapStyles.image}
+            loading="lazy"
+          />
+        </figure>
       </div>
-      <div className="mt-12 grid gap-4 rounded-xl bg-purple-50 p-7 text-center text-lg font-semibold text-purple-950 md:grid-cols-3"><p>Many people learn technology.</p><p>Fewer learn systems.</p><p>Even fewer learn how to build them.</p></div>
     </section>
     <section className="bg-slate-50 px-6 py-20 lg:px-8"><div className="mx-auto max-w-7xl">
       <Heading eyebrow="Develop → Demonstrate → Extend">How CRT Creates Value</Heading>

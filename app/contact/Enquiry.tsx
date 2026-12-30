@@ -130,4 +130,3 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
     </form>
   );
 }
-

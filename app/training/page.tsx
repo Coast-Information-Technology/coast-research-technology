@@ -1,3 +1,4 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import ProgrammeTabs from "./ProgrammeTabs";
 import TrainingFilm from "./TrainingFilm";
 import {Lightbulb,Wrench,Repeat,ClipboardCheck,Pencil,Rocket,Check} from "lucide-react";
@@ -6,7 +7,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { programs, trainingPolicy } from "@/lib/training-programs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocialPreview({
   title: "Software Engineering & Tech Training in Ibadan | CRT",
   description: "Develop practical systems capability at Coast Research Technology, Ibadan. Explore software development, cybersecurity, data analytics, AI, database and mobile training.",
   alternates: { canonical: "https://coastresearchtechnology.com/training" },
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   },
   // The hub is a content reconstruction currently being reviewed in staging.
   robots: { index: false, follow: true }
-};
+}, "training", "Technology Training in Ibadan", "/training/");
 
 const differentiators = [
   { title:"Systems Thinking", desc:"Understand how users, workflows, data, interfaces, services, infrastructure, security, and outcomes connect." },
