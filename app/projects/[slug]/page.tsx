@@ -6,7 +6,7 @@ import AsanchaHomepagePreview from "@/components/projects/AsanchaHomepagePreview
 import TechEduHomepagePreview from "@/components/projects/TechEduHomepagePreview";
 import NoornestHomepagePreview from "@/components/projects/NoornestHomepagePreview";
 import { notFound } from "next/navigation";
-import { projectBySlug, projects } from "@/lib/projects-data";
+import { projectBySlug, projects, listedProjects } from "@/lib/projects-data";
 
 type PageProps = {params:{slug:string}};
 export function generateStaticParams(){return projects.map(({slug})=>({slug}));}
@@ -18,8 +18,8 @@ export function generateMetadata({params}:PageProps): Metadata {
 export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);
   if(!project)notFound();
-  const hasCover=project.slug === "asancha" || project.slug === "techedu-solution" || project.slug === "sparkling-wave" || project.slug === "hysync-global" || project.slug === "sharpcredit" || project.slug === "conceptual-integrated-consulting" || project.slug === "noornest-cleaning" || project.slug === "coastlink24";
-  const related=projects.filter(item=>item.slug!==project.slug && (item.industry===project.industry || item.relationship===project.relationship)).slice(0,3);
+  const hasCover=project.slug === "asancha" || project.slug === "techedu-solution" || project.slug === "sparkling-wave" || project.slug === "hysync-global" || project.slug === "sharpcredit" || project.slug === "conceptual-integrated-consulting" || project.slug === "noornest-cleaning" || project.slug === "coastlink24" || project.slug === "coast-infrastructure-systems";
+  const related=listedProjects.filter(item=>item.slug!==project.slug && (item.industry===project.industry || item.relationship===project.relationship)).slice(0,3);
   return (
     <main id="main-content" className="bg-white text-slate-950">
       <section className="bg-slate-950 px-6 py-16 text-white lg:px-8">
@@ -65,6 +65,11 @@ export default function ProjectDetailPage({params}:PageProps){
             {project.slug === "coastlink24" && (
               <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
                 <Image src="/media/projects/coastlink24-hero.webp" alt="CoastLink24 public homepage and lending infrastructure hero" width={1280} height={592} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
+              </figure>
+            )}
+            {project.slug === "coast-infrastructure-systems" && (
+              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                <Image src="/media/projects/coast-infrastructure-hero.webp" alt="Coast Infrastructure Systems public homepage hero" width={1280} height={591} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
               </figure>
             )}
           </div>

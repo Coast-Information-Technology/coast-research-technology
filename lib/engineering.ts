@@ -9,7 +9,8 @@ export const services = [
       "hysync-global",
       "sparkling-wave",
       "conceptual-integrated-consulting",
-      "noornest-cleaning"
+      "noornest-cleaning",
+      "coast-infrastructure-systems"
     ]
   },
   {

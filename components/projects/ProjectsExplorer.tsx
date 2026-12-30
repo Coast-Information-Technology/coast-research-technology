@@ -7,7 +7,7 @@ import AsanchaHomepagePreview from "./AsanchaHomepagePreview";
 import TechEduHomepagePreview from "./TechEduHomepagePreview";
 import NoornestHomepagePreview from "./NoornestHomepagePreview";
 import { useMemo, useState } from "react";
-import { projects, type ProjectCategory } from "@/lib/projects-data";
+import { listedProjects as projects, type ProjectCategory } from "@/lib/projects-data";
 
 type Category = "all" | ProjectCategory | "student" | "research";
 const categoryOptions: { value: Category; label: string }[] = [
@@ -110,6 +110,11 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
               {project.slug === "coastlink24" && (
                 <figure className="mb-5 overflow-hidden rounded-lg border border-slate-200">
                   <Image src="/media/projects/coastlink24-hero.webp" alt="CoastLink24 public homepage and lending infrastructure hero" width={1280} height={592} className="block h-auto w-full" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 380px" />
+                </figure>
+              )}
+              {project.slug === "coast-infrastructure-systems" && (
+                <figure className="mb-5 overflow-hidden rounded-lg border border-slate-200">
+                  <Image src="/media/projects/coast-infrastructure-hero.webp" alt="Coast Infrastructure Systems public homepage hero" width={1280} height={591} className="block h-auto w-full" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 380px" />
                 </figure>
               )}
               <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry}</p>
