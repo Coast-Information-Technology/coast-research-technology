@@ -1,7 +1,7 @@
 import {projectServices,projectService,servicePath,discuss} from "@/lib/engineering";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import AsanchaHomepagePreview from "@/components/projects/AsanchaHomepagePreview";
 import { notFound } from "next/navigation";
 import { projectBySlug, projects } from "@/lib/projects-data";
 
@@ -30,9 +30,7 @@ export default function ProjectDetailPage({params}:PageProps){
           {project.publicUrl && <a href={project.publicUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-lg border border-purple-200 px-5 py-3 font-semibold text-white hover:bg-white hover:text-slate-950">Visit public website <span className="ml-2" aria-hidden="true">↗</span></a>}
             </div>
             {project.slug === "asancha" && (
-              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
-                <Image src="/media/projects/asancha-cover.webp" alt="Property sourcing and review interface concept" width={1600} height={900} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
-              </figure>
+              <AsanchaHomepagePreview className="overflow-hidden rounded-xl border border-white/20 bg-slate-800" />
             )}
           </div>
         </div>
