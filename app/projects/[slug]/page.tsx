@@ -1,6 +1,7 @@
 import {projectServices,projectService,servicePath,discuss} from "@/lib/engineering";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import AsanchaHomepagePreview from "@/components/projects/AsanchaHomepagePreview";
 import TechEduHomepagePreview from "@/components/projects/TechEduHomepagePreview";
 import { notFound } from "next/navigation";
@@ -16,7 +17,7 @@ export function generateMetadata({params}:PageProps): Metadata {
 export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);
   if(!project)notFound();
-  const hasCover=project.slug === "asancha" || project.slug === "techedu-solution";
+  const hasCover=project.slug === "asancha" || project.slug === "techedu-solution" || project.slug === "sparkling-wave";
   const related=projects.filter(item=>item.slug!==project.slug && (item.industry===project.industry || item.relationship===project.relationship)).slice(0,3);
   return (
     <main id="main-content" className="bg-white text-slate-950">
@@ -36,6 +37,11 @@ export default function ProjectDetailPage({params}:PageProps){
             )}
             {project.slug === "techedu-solution" && (
               <TechEduHomepagePreview className="overflow-hidden rounded-xl border border-white/20 bg-slate-800" />
+            )}
+            {project.slug === "sparkling-wave" && (
+              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                <Image src="/media/projects/sparkling-wave-hero.webp" alt="Sparkling Wave public homepage and eligibility interface" width={1280} height={587} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
+              </figure>
             )}
           </div>
         </div>

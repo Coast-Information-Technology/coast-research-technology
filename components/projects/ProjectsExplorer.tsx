@@ -2,6 +2,7 @@
 
 import {services,projectServices} from "@/lib/engineering";
 import Link from "next/link";
+import Image from "next/image";
 import AsanchaHomepagePreview from "./AsanchaHomepagePreview";
 import TechEduHomepagePreview from "./TechEduHomepagePreview";
 import { useMemo, useState } from "react";
@@ -81,6 +82,11 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
               )}
               {project.slug === "techedu-solution" && (
                 <TechEduHomepagePreview className="mb-5 overflow-hidden rounded-lg border border-slate-200" />
+              )}
+              {project.slug === "sparkling-wave" && (
+                <figure className="mb-5 overflow-hidden rounded-lg border border-slate-200">
+                  <Image src="/media/projects/sparkling-wave-hero.webp" alt="Sparkling Wave public homepage and eligibility interface" width={1280} height={587} className="block h-auto w-full" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 380px" />
+                </figure>
               )}
               <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry}</p>
               <h3 className="mt-4 text-xl font-bold text-slate-950">{project.name}</h3>
