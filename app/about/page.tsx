@@ -41,7 +41,8 @@ const members = [
   {
     name: "Toluwalope Rodney Coast", initials: "TC",
     role: "Managing Director / CEO", secondary: "Founder",
-    body: "Toluwalope sets the direction for CRT’s engineering projects, training programmes and long-term growth."
+    body: "Toluwalope sets the direction for CRT’s engineering projects, training programmes and long-term growth.",
+    photo: "/team/toluwalope-rodney-coast.jpeg"
   },
   {
     name: "Martins Olumide Adeyeni", initials: "MA",
@@ -52,12 +53,14 @@ const members = [
   {
     name: "Segun Michael Adeleke", initials: "SA",
     role: "Project Lead", secondary: "Training Instructor",
-    body: "Segun leads project delivery and teaches students how to plan, build and test software."
+    body: "Segun leads project delivery and teaches students how to plan, build and test software.",
+    photo: "/team/segun-michael-adeleke.jpeg"
   },
   {
     name: "Al-amin Akanji Ibrahim (Iqra)", initials: "AI",
     role: "Design Lead", secondary: "Training Instructor",
-    body: "Al-amin leads design work and helps students turn user needs into practical designs for their projects."
+    body: "Al-amin leads design work and helps students turn user needs into practical designs for their projects.",
+    photo: "/team/al-amin-akanji-ibrahim.webp"
   }
 ];
 function Heading({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
@@ -124,7 +127,7 @@ export default function AboutPage() {
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
                 {photo ? (
                   <Image src={photo} alt={name} width={128} height={128} unoptimized
-                    className="h-32 w-32 shrink-0 rounded-2xl object-cover"/>
+                    className="h-32 w-32 shrink-0 rounded-2xl object-cover" style={photo === "/team/martins-olumide-adeyeni.webp" ? undefined : {objectPosition: "center 18%"}}/>
                 ) : (
                   <div aria-hidden="true" className="grid h-32 w-32 shrink-0 place-items-center rounded-2xl bg-purple-50 text-3xl font-semibold tracking-wide text-purple-800">{initials}</div>
                 )}
