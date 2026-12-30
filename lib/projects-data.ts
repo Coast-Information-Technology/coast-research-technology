@@ -152,7 +152,8 @@ export const projects: Project[] = [
       {title:"Lender operations",description:"Operational tracking, controls and reporting for participating lenders."}
     ],
     engineering:"The approved business-rule architecture treats CoastLink24 as lender infrastructure with separate responsibilities for origination, financial operations and reporting.",
-    evidence:"Project architecture and operational integration records inform this case study. Detailed feature availability and performance outcomes should be distinguished from the complete designed scope."
+    evidence:"Project architecture and operational integration records inform this case study. Detailed feature availability and performance outcomes should be distinguished from the complete designed scope.",
+    publicUrl:"https://coastlink24.netlify.app/"
   },
   {
     slug:"crt-web-application",name:"CRT Web Application",relationship:"coast",industry:"Education & careers",solutionType:"Institutional platform",
