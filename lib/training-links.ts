@@ -20,5 +20,5 @@ export const acceleratorList = [
     "summary": "Test a working application, document faults clearly and verify that fixes solve the original problem."
   }
 ];
-export const accelerators=[["frontend-development","Frontend Development"],["backend-development","Backend Development"],...acceleratorList.map(({slug,title})=>["accelerators/"+slug,title+" (3-month accelerator)"])];
+export const accelerators = acceleratorList.map(({slug,title})=>["accelerators/"+slug,title+" (3-month accelerator)"]);
 export const trainingLink=(slug:string)=>"/contact?inquiry=training&program="+encodeURIComponent(slug)+"#start-conversation";
