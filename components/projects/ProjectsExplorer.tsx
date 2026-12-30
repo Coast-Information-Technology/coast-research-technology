@@ -88,6 +88,11 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
                   <Image src="/media/projects/sparkling-wave-hero.webp" alt="Sparkling Wave public homepage and eligibility interface" width={1280} height={587} className="block h-auto w-full" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 380px" />
                 </figure>
               )}
+              {project.slug === "hysync-global" && (
+                <figure className="mb-5 overflow-hidden rounded-lg border border-slate-200">
+                  <Image src="/media/projects/hysync-global-hero.webp" alt="Hysync Global public homepage and logistics hero" width={1280} height={582} className="block h-auto w-full" sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 380px" />
+                </figure>
+              )}
               <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry}</p>
               <h3 className="mt-4 text-xl font-bold text-slate-950">{project.name}</h3>
               <p className="mt-2 font-semibold text-slate-800">{project.headline}</p>

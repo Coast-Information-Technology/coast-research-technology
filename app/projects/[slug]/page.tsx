@@ -17,7 +17,7 @@ export function generateMetadata({params}:PageProps): Metadata {
 export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);
   if(!project)notFound();
-  const hasCover=project.slug === "asancha" || project.slug === "techedu-solution" || project.slug === "sparkling-wave";
+  const hasCover=project.slug === "asancha" || project.slug === "techedu-solution" || project.slug === "sparkling-wave" || project.slug === "hysync-global";
   const related=projects.filter(item=>item.slug!==project.slug && (item.industry===project.industry || item.relationship===project.relationship)).slice(0,3);
   return (
     <main id="main-content" className="bg-white text-slate-950">
@@ -41,6 +41,11 @@ export default function ProjectDetailPage({params}:PageProps){
             {project.slug === "sparkling-wave" && (
               <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
                 <Image src="/media/projects/sparkling-wave-hero.webp" alt="Sparkling Wave public homepage and eligibility interface" width={1280} height={587} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
+              </figure>
+            )}
+            {project.slug === "hysync-global" && (
+              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                <Image src="/media/projects/hysync-global-hero.webp" alt="Hysync Global public homepage and logistics hero" width={1280} height={582} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
               </figure>
             )}
           </div>
