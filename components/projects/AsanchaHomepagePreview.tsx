@@ -41,11 +41,11 @@ export default function AsanchaHomepagePreview({className = ""}: {className?: st
   return (
     <figure className={className}>
       <button type="button" className="block w-full appearance-none border-0 bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-purple-500 motion-reduce:hidden" aria-label={isPlaying ? "Pause Asancha homepage preview" : "Play Asancha homepage preview"} onClick={togglePreview}>
-        <video ref={videoRef} className="pointer-events-none block aspect-[1280/588] h-auto w-full object-cover" width={1280} height={588} poster="/media/projects/asancha-homepage-recorded-poster.webp" preload="metadata" autoPlay muted loop playsInline aria-hidden="true" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)}>
-          <source src="/media/projects/asancha-homepage-recorded.mp4" type="video/mp4" />
+        <video ref={videoRef} className="pointer-events-none block aspect-[1280/588] h-auto w-full object-cover" width={1280} height={588} poster="/media/projects/asancha-hero-two-passes-poster.webp" preload="metadata" autoPlay muted loop playsInline aria-hidden="true" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)}>
+          <source src="/media/projects/asancha-hero-two-passes.mp4" type="video/mp4" />
         </video>
       </button>
-      <img className="hidden aspect-[1280/588] h-auto w-full object-cover motion-reduce:block" src="/media/projects/asancha-homepage-recorded-poster.webp" width={1280} height={588} alt="Asancha live homepage" />
+      <img className="hidden aspect-[1280/588] h-auto w-full object-cover motion-reduce:block" src="/media/projects/asancha-hero-two-passes-poster.webp" width={1280} height={588} alt="Asancha live homepage" />
     </figure>
   );
 }
