@@ -7,8 +7,9 @@ export default function Page() {
     <div className="mx-auto max-w-6xl">
       <p className="text-xs font-bold uppercase tracking-widest text-purple-800">CRT Talent</p>
       <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">Find talent for your team</h1>
-      <p className="my-4 max-w-2xl text-lg text-slate-700">Explore people by skill, availability and the problems they’ve worked on.</p>
+      <p className="my-4 max-w-2xl text-lg text-slate-700">Explore project contributions and professional skills, then ask CRT for an introduction.</p>
       <Directory/>
+      <a className="mt-7 inline-block font-semibold text-purple-800" href="/contact?inquiry=talent#start-conversation">Request talent →</a>
     </div>
   </main>;
 }

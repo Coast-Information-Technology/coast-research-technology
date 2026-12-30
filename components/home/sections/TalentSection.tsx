@@ -8,10 +8,10 @@ export default function TalentSection() {
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-purple-200">CRT Talent</p>
           <h2 className="mt-4 text-4xl font-semibold tracking-tight">Discover talent through their work.</h2>
-          <p className="mt-4 max-w-xl leading-7 text-purple-100">Explore the work of CRT students, graduates and team members. See the problems they tackled, the tools they used and what each person contributed.</p>
+          <p className="mt-4 max-w-xl leading-7 text-purple-100">See how CRT professionals approach a project, what they contribute and which skills they bring to a team.</p>
           <div className="mt-6 flex flex-wrap items-center gap-6 font-semibold">
             <Link href="/contact?inquiry=talent#start-conversation" className="rounded-lg bg-white px-5 py-3 text-purple-950">Request talent →</Link>
-            <Link href="/talent" className="underline underline-offset-4">Browse all talent →</Link>
+            <Link href="/talent" className="underline underline-offset-4">Explore CRT Talent →</Link>
           </div>
         </div>
         <TalentSlides/>
