@@ -17,7 +17,7 @@ export function generateMetadata({params}:PageProps): Metadata {
 export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);
   if(!project)notFound();
-  const hasCover=project.slug === "asancha" || project.slug === "techedu-solution" || project.slug === "sparkling-wave" || project.slug === "hysync-global" || project.slug === "sharpcredit";
+  const hasCover=project.slug === "asancha" || project.slug === "techedu-solution" || project.slug === "sparkling-wave" || project.slug === "hysync-global" || project.slug === "sharpcredit" || project.slug === "conceptual-integrated-consulting";
   const related=projects.filter(item=>item.slug!==project.slug && (item.industry===project.industry || item.relationship===project.relationship)).slice(0,3);
   return (
     <main id="main-content" className="bg-white text-slate-950">
@@ -51,6 +51,11 @@ export default function ProjectDetailPage({params}:PageProps){
             {project.slug === "sharpcredit" && (
               <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
                 <Image src="/media/projects/sharpcredit-ussd-cover.webp" alt="SharpCredit USSD lending project cover" width={1280} height={589} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
+              </figure>
+            )}
+            {project.slug === "conceptual-integrated-consulting" && (
+              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                <Image src="/media/projects/cicl-hero.webp" alt="CICL public homepage and consulting hero" width={1280} height={588} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
               </figure>
             )}
           </div>
