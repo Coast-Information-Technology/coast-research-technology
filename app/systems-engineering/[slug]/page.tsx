@@ -1,3 +1,4 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import { decisions } from "@/lib/service-decisions";
 import Link from "next/link";
 import workflow from "./workflow.module.css";
@@ -22,12 +23,12 @@ export function generateMetadata({ params }: Props) {
   const description =
     s.short +
     " Explore how CRT works, what affects pricing and how to discuss your project.";
-  return {
+  return withSocialPreview({
     title,
     description,
     alternates: { canonical: url },
     openGraph: { title, description, url, type: "website" },
-  };
+  }, "service-"+s.slug, s.title, servicePath(s.slug)+"/");
 }
 export default async function ServicePage({ params }: Props) {
   if (params.slug === "ui-ux-design")

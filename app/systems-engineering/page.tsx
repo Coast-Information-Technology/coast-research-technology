@@ -1,15 +1,16 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import FeaturedProjectCover from "@/components/projects/FeaturedProjectCover";
 import Link from "next/link";
 import landing from "./engineering-landing.module.css";
 import {EngineeringCTA,ServiceCards} from "@/components/EngineeringUI";
 import {projects} from "@/lib/projects-data";
 
-export const metadata = {
+export const metadata = withSocialPreview({
   title: "Software Development & Systems Engineering in Ibadan | CRT",
   description:
     "Discuss a website, mobile app, business system, integration or AI project with Coast Research Technology in Ibadan, Nigeria.",
   alternates: { canonical: "/systems-engineering" },
-};
+}, "engineering", "Systems Engineering", "/systems-engineering/");
 
 export default function Engineering() {
   return (

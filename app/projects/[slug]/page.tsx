@@ -1,3 +1,4 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import {projectServices,projectService,servicePath,discuss} from "@/lib/engineering";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -13,7 +14,7 @@ export function generateStaticParams(){return projects.map(({slug})=>({slug}));}
 export function generateMetadata({params}:PageProps): Metadata {
   const project=projectBySlug(params.slug);
   if(!project)return {title:"Project Not Found | Coast Research Technology",robots:{index:false}};
-  return {title:`${project.name} — Engineering Case Study | Coast Research Technology`,description:project.summary,openGraph:{title:`${project.name} | Coast Research Technology`,description:project.summary,type:"article"}};
+  return withSocialPreview({title:`${project.name} — Engineering Case Study | Coast Research Technology`,description:project.summary,openGraph:{title:`${project.name} | Coast Research Technology`,description:project.summary,type:"article"}}, "project-"+project.slug, project.name, "/projects/"+project.slug+"/");
 }
 export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);

@@ -1,7 +1,8 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import type { Metadata } from "next";
 import Homepage from "@/components/home/Homepage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocialPreview({
   title: "Coast Research Technology | Systems Built. Capability Developed.",
   description:
     "Based in Ibadan, Nigeria, Coast Research Technology develops technical capability through systems engineering, implementation, practical training, and real-world projects.",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     siteName: "Coast Research Technology",
     type: "website",
   },
-};
+}, "home", "Systems Built. Capability Developed.", "/");
 
 const structuredData = {
   "@context": "https://schema.org",

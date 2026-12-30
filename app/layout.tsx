@@ -1,3 +1,4 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -6,7 +7,7 @@ import { Navbar } from "@/components/Navbar/navbar";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocialPreview({
   metadataBase: new URL("https://coastresearchtechnology.com"),
   applicationName: "Coast Research Technology",
   title: {
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image" },
-};
+}, "home", "Coast Research Technology");
 
 export const viewport: Viewport = {
   width: "device-width",

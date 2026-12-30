@@ -1,12 +1,13 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import AcceleratorPage from "@/components/AcceleratorPage";
 import { acceleratorList } from "@/lib/training-links";
 
 const track = acceleratorList.find(a=>a.slug==="software-testing-qa")!;
-export const metadata = {
+export const metadata = withSocialPreview({
   title: track.title+" Accelerator in Ibadan | CRT",
   description: track.summary+" Three months of in-person training in Ibadan. A practical entry assessment is required.",
   alternates:{canonical:"/training/accelerators/"+track.slug}
-};
+}, "accelerator-software-testing-qa", "Software Testing & Quality Assurance", "/training/accelerators/software-testing-qa/");
 export default function Page(){
   return <AcceleratorPage track={{...track,...{
   "entry": "You should be comfortable using web applications, following written requirements and explaining the difference between expected and actual results.",

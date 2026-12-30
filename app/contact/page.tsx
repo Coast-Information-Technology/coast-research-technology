@@ -1,3 +1,4 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import {getServicePrices} from "@/lib/service-pricing";
 import {serviceFor,projectService} from "@/lib/engineering";
 import {diplomas,accelerators} from "@/lib/training-links";
@@ -6,7 +7,7 @@ import Link from "next/link";
 import { projectBySlug } from "@/lib/projects-data";
 import Enquiry from "./Enquiry";
 
-export const metadata = {title: "Contact CRT | Training, projects and appointments"};
+export const metadata = withSocialPreview({title: "Contact CRT | Training, projects and appointments"}, "contact", "Contact CRT", "/contact/");
 
 const topics = [
   ["training","Training and admissions","Choose a programme, ask about fees or plan your first class."],

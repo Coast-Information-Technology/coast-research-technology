@@ -1,14 +1,15 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import heroStyles from "./projects-hero.module.css";
 import ProjectsExplorer from "@/components/projects/ProjectsExplorer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocialPreview({
   title: "Engineering Projects & Case Studies | Coast Research Technology",
   description: "Explore CRT engineering projects: intelligent platforms, automated lending, business websites, integrated systems, and applied technical work.",
   robots: { index: true, follow: true },
-};
+}, "projects", "Engineering Projects & Case Studies", "/projects/");
 
 export default function ProjectsPage({searchParams}:{searchParams?:{category?:string}}) {
   return (

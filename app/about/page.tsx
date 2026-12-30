@@ -1,14 +1,15 @@
+import { withSocialPreview } from "@/lib/social-preview";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import gapStyles from "./capability-gap.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocialPreview({
   title: "About Coast Research Technology | Systems Engineering & Capability",
   description: "Discover why Coast Research Technology develops people, systems, and technical capability through engineering, implementation, projects, and structured learning.",
   alternates: { canonical: "https://coastresearchtechnology.com/about" },
   openGraph: { title: "About Coast Research Technology", description: "A systems engineering company built to develop capability.", url: "https://coastresearchtechnology.com/about", type: "website" },
-};
+}, "about", "About Coast Research Technology", "/about/");
 
 const model = [
   { heading: "Develop Capability", body: "CRT develops technical capability through structured learning, implementation, engineering practice, projects, review, correction, and system delivery.", href: "/training", cta: "Explore Training" },

@@ -1,3 +1,4 @@
+import { withSocialPreview } from "@/lib/social-preview";
 // app/training/[slug]/page.tsx
 // Shared public diploma guide. Only public capability summaries are rendered.
 import {
@@ -37,7 +38,7 @@ export function generateMetadata({ params }: Props): Metadata {
     return { title: "Program Not Found | CRT", robots: { index: false } };
   const url = `${base}/training/${program.slug}`;
   const description = `${program.title} training at Coast Research Technology, Ibadan. Learn through systems thinking, real projects, technical reviews, and practical implementation.`;
-  return {
+  return withSocialPreview({
     title: `${program.title} Training in Ibadan | CRT`,
     description,
     alternates: { canonical: url },
@@ -49,7 +50,7 @@ export function generateMetadata({ params }: Props): Metadata {
     },
     // Editorial QA still required before production publication.
     robots: { index: false, follow: true },
-  };
+  }, "training-"+program.slug, program.title, "/training/"+program.slug+"/");
 }
 const icons: Record<string, typeof Code2> = {
   "software-development": Code2,
