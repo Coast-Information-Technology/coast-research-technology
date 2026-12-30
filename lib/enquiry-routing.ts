@@ -1,4 +1,4 @@
-// One Netlify form per department. Appointment routing remains unassigned.
+// One Netlify form per department. Appointments go to the general office.
 export const departmentForms = {
   academy: "crt-training",
   pm: "crt-projects",
@@ -14,3 +14,9 @@ export const inbox:Record<string,string>={
   verification:departmentForms.hello, partnership:departmentForms.hello,
   general:departmentForms.hello, appointment:departmentForms.appointments
 };
+
+/** Talent and training share the Academy mailbox but retain separate form records. */
+export function contactEmail(topic:string){
+  const local:Record<string,string>={"crt-training":"academy","crt-projects":"pm","crt-talent":"academy","crt-general":"hello","crt-appointments":"hello"};
+  return (local[inbox[topic]]||"hello")+"@coastresearchtechnology.com";
+}

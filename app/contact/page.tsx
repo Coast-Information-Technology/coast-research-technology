@@ -22,7 +22,7 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
   const [topic,title] = topics.find(([id])=>id===(searchParams.inquiry||searchParams.type)) || topics[topics.length-1];
   const selected=topic==="talent" ? findPerson(searchParams.person) : undefined;
   const person=selected?.status==="Unavailable" ? undefined : selected;
-  const heading=person ? "Contact "+person.name+" through CRT" : title;
+  const heading=topic==="training" && searchParams.type==="application" ? "Start your admission enquiry" : person ? "Contact "+person.name+" through CRT" : title;
   const example = topic==="engineering" && searchParams.project ? projectBySlug(searchParams.project)?.name : undefined;
   const selectedService=topic==="engineering" ? serviceFor(searchParams.service)||serviceFor(example?projectService(searchParams.project!):undefined) : undefined;
   const prices=topic==="engineering"?await getServicePrices():{};
@@ -72,7 +72,7 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
         <section id="appointments" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-9">
           <h2 className="mb-4 text-3xl font-semibold">Request an appointment</h2>
           <p className="mb-5">Suggest a weekday during office hours. Please wait for CRT to confirm your visit before travelling.</p>
-          <Enquiry topic="appointment" title="Appointment request"/>
+          <Enquiry key={programme} preset={programme?"Admissions discussion — "+programme:undefined} topic="appointment" title="Appointment request"/>
         </section>
         <section id="location" className="scroll-mt-24 py-12">
           <h2 className="text-3xl font-semibold">Find CRT in Ibadan</h2>

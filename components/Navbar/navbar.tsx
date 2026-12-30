@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, User, ArrowRight, GraduationCap, Compass } from "lucide-react";
+import { Menu, X, ChevronDown, User, ArrowRight, Compass, GraduationCap } from "lucide-react";
 import { disableNavWithFooter, matchPath } from "@/utils/disableNavWithFooter";
 
 import {services,servicePath,projectEnquiry} from "@/lib/engineering";
@@ -74,7 +74,7 @@ export function Navbar(){
  <a href="#main-content" onClick={close} className="sr-only focus:not-sr-only">Skip to main content</a>
  <nav className={css.bar} aria-label="Primary navigation">
  <Link href="/" onClick={close} onMouseEnter={()=>hover("")} aria-label="Coast Research Technology home" className={css.brand}>
- <Image src="/logoCoast.png" alt="" width={44} height={44} priority/><span>COAST RESEARCH<br/>TECHNOLOGY</span></Link>
+ <Image className="crt-mark" src="/logoCoast.png" alt="" width={44} height={44} priority/><span>COAST RESEARCH<br/>TECHNOLOGY</span></Link>
  <button className={css.mobile} ref={toggle} aria-label={mobile?"Close menu":"Open menu"} aria-expanded={mobile} aria-controls="main-menu" onClick={()=>{setPanel("");setMobile(!mobile)}}>{mobile?<X/>:<Menu/>}</button>
  <div className={css.items} data-show={mobile} id="main-menu">
  {["Home","Engineering","Projects","Training","Talent","Verify","About","Contact CRT","Account"].map(name=>{
@@ -95,7 +95,7 @@ export function Navbar(){
  {wide&&<aside className={tech?undefined:css.pathfinder}>
  {tech?<small>Featured project</small>:<small><Compass size={24} aria-hidden="true"/>CRT PathFinder</small>}
  <strong>{tech?"Asancha":"Which programme fits your goals?"}</strong>
- <span>{tech?"AI-powered property sourcing. Transparent, intelligent review.":"Explore questions about your interests and goals and reach out to CRT admissions for personal guidance."}</span>
+ <span>{tech?"AI-powered property sourcing. Transparent, intelligent review.":"Answer a few questions about your interests and goals. A CRT adviser will email you programme recommendations and explain why they may suit you."}</span>
  <Link href={tech?"/projects/asancha":"/training/pathfinder"} onClick={close}>{tech?"Explore Asancha":"Find your path"} <ArrowRight size={16}/></Link></aside>}
  </div></div>
  })}

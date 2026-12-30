@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
 import gapStyles from "./capability-gap.module.css";
 
@@ -111,7 +111,33 @@ export default function AboutPage() {
           <p>What matters most is that they have the knowledge, skills, and confidence to make meaningful contributions wherever they choose to work.</p>
         </div>
       </div><p className="mt-8 text-lg font-semibold">CRT is not building for attention. CRT is building for capability, impact, and long-term value.</p></section>
-    <section className="bg-slate-50 px-6 py-20 lg:px-8"><div className="mx-auto max-w-7xl"><Heading eyebrow="Our people">Built By People Who Practice What They Teach</Heading><p className="mb-10 max-w-3xl text-lg leading-relaxed text-slate-700">CRT's capability-development philosophy is supported by people who contribute to learning, implementation, engineering practice, project delivery, student development, and continuous improvement.</p><div className="grid gap-4 sm:grid-cols-2">{members.map(({name,initials,role,secondary,body,photo})=><article key={name} className="rounded-lg border border-slate-200 bg-white p-7">{photo ? <Image src={photo} alt={name} width={128} height={128} unoptimized className="mb-4 h-32 w-32 rounded-lg object-cover"/> : <div aria-hidden="true" className="mb-4 grid h-32 w-32 place-items-center rounded-lg bg-purple-50 text-3xl font-semibold text-purple-800">{initials}</div>}<h3 className="text-xl font-semibold">{name}</h3><p className="mt-1 text-sm font-semibold text-purple-800">{role}</p><p className="mt-1 text-sm text-slate-600">{secondary}</p><p className="mt-4 text-slate-700">{body}</p></article>)}</div><p className="mt-8 text-sm font-semibold uppercase tracking-wider text-slate-600">Practice · Implementation · Review · Correction · Engineering · Continuous Improvement</p></div></section>
+    <section id="team" className="scroll-mt-20 bg-slate-50 px-6 py-20 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <Heading eyebrow="Our people">Built By People Who Practice What They Teach</Heading>
+        <p className="mb-8 max-w-3xl text-lg leading-relaxed text-slate-700">
+          The people who lead our projects, design our systems and manage our operations also help train our students.
+        </p>
+        <div className="grid gap-5 lg:grid-cols-2">
+          {members.map(({name,initials,role,secondary,body,photo})=>(
+            <article key={name} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                {photo ? (
+                  <Image src={photo} alt={name} width={128} height={128} unoptimized
+                    className="h-32 w-32 shrink-0 rounded-2xl object-cover"/>
+                ) : (
+                  <div aria-hidden="true" className="grid h-32 w-32 shrink-0 place-items-center rounded-2xl bg-purple-50 text-3xl font-semibold tracking-wide text-purple-800">{initials}</div>
+                )}
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-950">{name}</h3>
+                  <p className="mt-2 font-semibold text-purple-800">{role}</p>
+                  <p className="mt-1 text-sm font-medium text-slate-600">{secondary}</p>
+                </div>
+              </div>
+              <p className="mt-5 leading-7 text-slate-700">{body}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-slate-600">Practice · Implementation · Review · Correction · Engineering · Continuous Improvement</p></div></section>
     <section className="bg-slate-950 px-6 py-20 text-white lg:px-8"><div className="mx-auto max-w-7xl"><p className="text-sm font-bold uppercase tracking-widest text-purple-200">Move forward with CRT</p><h2 className="mt-4 text-4xl font-semibold md:text-5xl">Build Capability. Build Systems. Create Value.</h2><p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-200">Whether you are looking to develop technical capability, build meaningful systems, explore evidence of implementation, discover talent, verify credentials, or collaborate with CRT, there is a pathway designed to help you move forward.</p><div className="mt-8 flex flex-wrap gap-3">{([["Develop Capability","/training"],["Build Systems","/systems-engineering"],["Explore Evidence","/projects"],["Discover Talent","/talent"],["Contact CRT","/contact"]] as const).map(([name,href])=><Link key={name} href={href} className="rounded-md border border-white/40 px-5 py-3 font-semibold hover:bg-white/10">{name} →</Link>)}</div></div></section>
   </main>;
 }

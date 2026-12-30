@@ -1,3 +1,4 @@
+import { projectBySlug } from "@/lib/projects-data";
 import Link from "next/link";
 import { SectionHeading } from "../HomeUI";
 
@@ -13,8 +14,8 @@ export default function EngineeringSection() {
   return (
     <section className="bg-slate-50 px-6 py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow="Systems engineering" title="We Build Complete Technology Systems That Solve Real Problems." description="Every organization has different needs. CRT designs, builds, connects, and supports complete software solutions—from websites and business applications to intelligent platforms that coordinate complex operations." />
-        <h3 id="what-we-engineer" className="scroll-mt-24 mb-5 text-xl font-semibold text-slate-950">What we engineer</h3>
+        <SectionHeading eyebrow="Systems engineering" title="We Build Complete Technology Systems That Solve Real Problems." description="From our base in Ibadan, we build and support software for organisations in Nigeria and the United Kingdom. We welcome projects worldwide." />
+        <h3 id="what-we-engineer" tabIndex={-1} className="scroll-mt-24 mb-5 text-xl font-semibold text-slate-950">What we engineer</h3>
         <ServiceCards compact/>
         <div className="mt-7"><Link href="/systems-engineering" className="font-semibold text-purple-800 hover:underline">Explore Systems Engineering <span aria-hidden="true">→</span></Link></div>
         <div className="mt-14 border-t border-slate-200 pt-10">
@@ -23,7 +24,7 @@ export default function EngineeringSection() {
           <div className="mt-7 grid gap-5 lg:grid-cols-3">
             {featured.map((project) => (
               <article key={project.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
-                <p className="text-xs font-bold uppercase tracking-widest text-purple-800">{project.sector}</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-purple-800">{project.sector} <span className="inline-block normal-case tracking-normal font-medium">({projectBySlug(project.slug)?.country})</span></p>
                 <h4 className="mt-4 text-xl font-bold text-slate-950">{project.title}</h4>
                 <p className="mt-2 font-semibold text-slate-800">{project.lead}</p>
                 <p className="mt-3 flex-1 text-sm leading-7 text-slate-700">{project.description}</p>

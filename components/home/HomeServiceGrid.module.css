@@ -1,0 +1,22 @@
+.cards { overflow-anchor: none; }
+.cards > a:focus-visible { outline: 3px solid #a871ef; outline-offset: 3px; }
+.cards[data-expanded="false"] > a:nth-child(n+7) { display: none; }
+@media (max-width: 767.98px) {
+  .cards[data-expanded="false"] > a:nth-child(n+4) { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cards[data-expanded="true"] > a:nth-child(n+7) {
+    animation: reveal .3s ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
+    .cards[data-expanded="true"] > a:nth-child(n+4) {
+      animation: reveal .3s ease-out;
+    }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cards > a { scroll-margin-top: clamp(7rem, 19vh, 11rem); }

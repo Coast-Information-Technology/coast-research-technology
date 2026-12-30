@@ -12,6 +12,8 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.min.css';
 import { saveTokenToCookies } from '@/lib/cookies';
 
+// Keep sign-in disabled until the authentication service is opened to the public.
+const loginEnabled = false;
 const LoginPage: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
@@ -24,6 +26,7 @@ const LoginPage: React.FC = () => {
 
   const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!loginEnabled) return;
     setLoading(true);
     setErrors({});
 
@@ -69,19 +72,19 @@ const LoginPage: React.FC = () => {
               Welcome back!
             </h1>
             <p className="text-gray-500 dark:text-gray-400 text-sm">
-              Don{"'"}t have an account?{' '}
+              {loginEnabled ? "Don't have an account? " : "Login is temporarily unavailable. "}
               <Link
                 href="/register"
                 className="text-[#800080] dark:text-purple-300 font-bold underline"
               >
-                Sign up
+                View account types
               </Link>
             </p>
           </div>
 
           {/* Email */}
           <Input
-            id="email"
+            id="email" disabled={!loginEnabled}
             placeholder="Please enter your email"
             className="bg-gray-100 rounded-[15px] px-6 py-8 border-0 font-semibold text-slate-900"
             type="email"
@@ -92,7 +95,7 @@ const LoginPage: React.FC = () => {
           {/* Password Input */}
           <div className="relative">
             <Input
-              id="password"
+              id="password" disabled={!loginEnabled}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -101,7 +104,7 @@ const LoginPage: React.FC = () => {
               placeholder="Please enter your password"
               className="bg-gray-100 rounded-[15px] px-6 py-8 border-0 font-semibold text-slate-900"
             />
-            {showPassword ? (
+            {!loginEnabled ? null : showPassword ? (
               <Eye
                 size={22}
                 onClick={() => setShowPassword(!showPassword)}
@@ -121,7 +124,7 @@ const LoginPage: React.FC = () => {
           {/* Submit Button */}
           <Button
             type="submit"
-            disabled={loading}
+            disabled={!loginEnabled || loading}
             className="w-full bg-[#800080] hover:bg-[#bb48bb] text-white py-8 rounded-[15px]"
           >
             {loading ? 'Logging in...' : 'Login'}

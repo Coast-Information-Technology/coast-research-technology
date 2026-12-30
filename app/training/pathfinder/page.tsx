@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {Compass} from "lucide-react";
-import PathFinderForm from "@/app/contact/PathFinderForm";
+import Enquiry from "@/app/contact/Enquiry";
 
 export const metadata={
   title:"CRT PathFinder | Technology Programme Guidance in Ibadan",
@@ -28,7 +28,7 @@ export default function PathFinder(){
       </aside>
       <section id="guidance" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-8 lg:col-span-2">
         <h2 className="mb-5 text-2xl font-semibold">Tell us about yourself</h2>
-        <PathFinderForm state="idle"/>
+        <Enquiry topic="training" title="CRT PathFinder"/>
       </section>
     </div>
   </main>
