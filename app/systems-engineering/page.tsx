@@ -1,3 +1,4 @@
+import DevelopmentTeamFilm from "@/components/engineering/DevelopmentTeamFilm";
 import { withSocialPreview } from "@/lib/social-preview";
 import FeaturedProjectCover from "@/components/projects/FeaturedProjectCover";
 import Link from "next/link";
@@ -37,7 +38,9 @@ export default function Engineering() {
               Browse all engineering services ↓
             </a>
           </div>
-          <aside className="rounded-3xl border border-white/20 bg-white/10 p-7 lg:col-span-2">
+          <div className="space-y-5 lg:col-span-2">
+          <DevelopmentTeamFilm />
+          <aside className="rounded-3xl border border-white/20 bg-white/10 p-7">
             <h2 className="mb-5 text-sm font-bold uppercase tracking-widest text-purple-200">
               Where are you starting?
             </h2>
@@ -69,6 +72,7 @@ export default function Engineering() {
               </Link>
             ))}
           </aside>
+          </div>
         </div>
       </section>
       <section
