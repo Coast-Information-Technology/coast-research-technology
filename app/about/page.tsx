@@ -68,17 +68,17 @@ function Heading({ eyebrow, children }: { eyebrow: string; children: React.React
 }
 export default function AboutPage() {
   return <main className="bg-white text-slate-900">
-    <section className={`${gapStyles.aboutHero} bg-slate-950 px-6 pb-24 pt-40 text-white lg:px-8`}>
+    <section className={`${gapStyles.aboutHero} px-6 pb-24 pt-40 lg:px-8`}>
       <div className={gapStyles.panelWall} aria-hidden="true">
         <div className={gapStyles.panelGrid}>
           {Array.from({ length: 15 }, (_, index) => <span key={index} className={gapStyles.panelCell} />)}
         </div>
       </div>
       <div className={`${gapStyles.aboutHeroContent} mx-auto max-w-7xl`}>
-        <p className="text-xs font-bold uppercase tracking-[.25em] text-purple-200">ABOUT COAST RESEARCH TECHNOLOGY</p>
+        <p className={`${gapStyles.aboutEyebrow} text-xs font-bold uppercase tracking-[.25em]`}>ABOUT COAST RESEARCH TECHNOLOGY</p>
         <h1 className="mt-6 max-w-5xl text-4xl font-semibold tracking-tight md:text-6xl">A Systems Engineering Company Built To Develop Capability.</h1>
-        <p className="mt-7 max-w-3xl text-lg leading-relaxed text-slate-200">Coast Research Technology develops people, systems, and technical capability through structured learning, engineering practice, implementation, project work, and real-world problem solving.</p>
-        <div className="mt-9 flex flex-wrap gap-4"><Link href="/training" className="rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100">Explore Training →</Link><Link href="/systems-engineering" className="rounded-md border border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10">Explore Systems Engineering →</Link></div>
+        <p className={`${gapStyles.aboutLead} mt-7 max-w-3xl text-lg leading-relaxed`}>Coast Research Technology develops people, systems, and technical capability through structured learning, engineering practice, implementation, project work, and real-world problem solving.</p>
+        <div className="mt-9 flex flex-wrap gap-4"><Link href="/training" className={`${gapStyles.aboutPrimary} rounded-md px-6 py-3 font-semibold`}>Explore Training →</Link><Link href="/systems-engineering" className={`${gapStyles.aboutSecondary} rounded-md border px-6 py-3 font-semibold`}>Explore Systems Engineering →</Link></div>
       </div>
     </section>
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
