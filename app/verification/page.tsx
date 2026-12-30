@@ -1,3 +1,4 @@
+import Image from "next/image";
 import CardScanner from "./CardScanner";
 import { Action } from "@/components/home/HomeUI";
 
@@ -10,6 +11,17 @@ const checks = [
   ["clients", "Client and project references", "For a business reference, tell us which public project you are asking about and why. CRT can confirm a client relationship only with the client’s permission."]
 ];
 
+const guides: Record<string, { src: string; alt: string }> = {
+  certificate: {
+    src: "/media/verification/certificate-reference-guide.webp",
+    alt: "Sample certificate reference guide highlighting the programme name and certificate reference. Not a valid credential.",
+  },
+  "qr-verification": {
+    src: "/media/verification/id-reference-guide.webp",
+    alt: "Sample student, instructor and staff IDs highlighting the printed ID reference and scan area. No working identifiers.",
+  },
+};
+
 export default function VerificationPage() {
   return (
     <main id="main-content" className="bg-slate-50 pb-20 pt-20 text-slate-950">
@@ -21,14 +33,27 @@ export default function VerificationPage() {
         </div>
         <CardScanner/>
         <div className="grid gap-5 md:grid-cols-2">
-          {checks.map(([id, title, body], i) => (
-            <article key={id} id={id} className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-7">
-              <span className="text-sm font-bold text-purple-700">0{i+1}</span>
-              <h2 className="my-3 text-xl font-semibold">{title}</h2>
-              <p className="leading-7 text-slate-700">{body}</p>
-              <a href={"/contact?inquiry=verification&check="+id+"#start-conversation"} className="mt-4 inline-block font-semibold text-purple-800">Ask about this check →</a>
-            </article>
-          ))}
+          {checks.map(([id, title, body], i) => {
+            const guide = guides[id];
+            return (
+              <article key={id} id={id} className={`scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-7 ${guide ? "md:col-span-2 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-8" : ""}`}>
+                <div>
+                  <span className="text-sm font-bold text-purple-700">0{i+1}</span>
+                  <h2 className="my-3 text-xl font-semibold">{title}</h2>
+                  <p className="leading-7 text-slate-700">{body}</p>
+                  <a href={"/contact?inquiry=verification&check="+id+"#start-conversation"} className="mt-4 inline-block font-semibold text-purple-800">Ask about this check →</a>
+                </div>
+                {guide && (
+                  <figure className="mt-6 min-w-0 overflow-hidden rounded-xl border border-purple-200 bg-purple-50 lg:mt-0">
+                    <a href={guide.src} target="_blank" rel="noopener noreferrer" className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-purple-700" aria-label={"View full-size reference guide for " + title}>
+                      <Image src={guide.src} alt={guide.alt} width={1200} height={760} sizes="(max-width: 1023px) 90vw, 640px" unoptimized className="block h-auto w-full" />
+                    </a>
+                    <figcaption className="border-t border-purple-200 px-4 py-2 text-xs text-purple-800">Reference guide · Select to view full size</figcaption>
+                  </figure>
+                )}
+              </article>
+            );
+          })}
         </div>
         <div className="mt-8 rounded-2xl bg-purple-100 p-7">
           <h2 className="text-xl font-semibold">Keep personal records private</h2>
