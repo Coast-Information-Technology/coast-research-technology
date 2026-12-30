@@ -1,6 +1,7 @@
 import type {Person} from "@/lib/talent";
 
 export function Availability({status}:{status:string}) {
+  if(!status)return null;
   const job=status==='Open to employment', free=status==="Available", busy=status==="Unavailable";
   return <span className={"inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold "+(free?"bg-emerald-50 text-emerald-900":job?"bg-blue-50 text-blue-800":busy?"bg-slate-100 text-slate-700":"bg-amber-50 text-amber-900")}>
     <span aria-hidden="true" className={free?"text-emerald-600":job?"text-blue-700":busy?"text-slate-600":"text-amber-700"}>{free?"●":job?"▣":busy?"⊘":"◆"}</span>{status}
@@ -9,6 +10,7 @@ export function Availability({status}:{status:string}) {
 
 export function Portrait({person,size=80}:{person:Person;size?:number}) {
   const i=person.portrait;
+  if(i===null)return <span aria-hidden="true" style={{width:size,height:size,fontSize:size*0.33}} className="inline-flex shrink-0 items-center justify-center rounded-full bg-purple-100 font-bold tracking-tight text-purple-900">{person.name.split(" ").map(part=>part[0]).join("")}</span>;
   const bg=["#ded3ff","#fce4d9","#c3ece9","#f8d5e3","#dee8ff","#fbe3bf","#e2dafe","#c9e9ce"][i];
   const skin=["#88452f","#aa6246","#6d3829","#b46a45","#78402c","#945039","#703927","#a05738"][i];
   const shirt=["#54329b","#007165","#354489","#833552","#69339e","#285974","#873f26","#2c4487"][i];
