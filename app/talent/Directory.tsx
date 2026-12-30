@@ -8,7 +8,7 @@ export default function Directory(){
   return <div className="grid gap-6">
     {people.map(p=><article key={p.id} id={p.id} className="grid scroll-mt-28 gap-7 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-2 md:p-9">
       <div>
-        <Portrait person={p} size={88}/>
+        <Portrait person={p} size={128}/>
         <h2 className="mt-5 text-2xl font-bold">{p.name}</h2>
         <p className="my-2 text-lg text-slate-700">{p.role}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3"><Availability status={p.status}/><span className="text-sm text-slate-700">{p.modes.join(" · ")}</span></div>

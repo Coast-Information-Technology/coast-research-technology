@@ -10,8 +10,8 @@ export default function Profile({params}:{params:{id:string}}) {
   if(!p) notFound();
   return <main id="main-content" className="mx-auto max-w-4xl px-6 pb-20 pt-32 text-slate-950">
     <Link href="/talent" className="font-semibold text-purple-800">← CRT Talent</Link>
-    <header className="my-7 flex flex-wrap items-center gap-6 rounded-2xl bg-purple-950 p-8 text-white">
-      <Portrait person={p} size={124}/><div className="min-w-0 flex-1 basis-60"><p className="text-xs uppercase tracking-widest text-purple-200">CRT Talent</p>
+    <header className="my-7 flex flex-wrap items-center gap-6 rounded-2xl bg-purple-950 p-5 sm:p-8 text-white">
+      <Portrait person={p} size={224} large/><div className="min-w-0 flex-1 basis-60"><p className="text-xs uppercase tracking-widest text-purple-200">CRT Talent</p>
       <h1 className="mt-3 text-3xl sm:text-4xl font-semibold">{p.name}</h1><p className="my-3 text-lg">{p.role}</p><Availability status={p.status}/></div>
     </header>
     {p.modes.length>0&&<p className="mb-3"><strong>Preferred work arrangement</strong> · {p.modes.join(" or ")}</p>}

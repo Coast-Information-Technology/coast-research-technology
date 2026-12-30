@@ -4,13 +4,14 @@ export type Person = {
   id:string; name:string; field:string; role:string;
   skills:string; project:string; problem:string; work:string; modes:string[];
   status:string; specialisations?:string[]; skillGroups?:Record<string,string[]>;
-  projectUrl?:string; githubUrl?:string;
+  photo?:string; projectUrl?:string; githubUrl?:string;
 };
 
 export const people:Person[] = [
   {
     id:"ibrahim-al-amin-akanji",
     name:"Ibrahim Al-amin Akanji",
+    photo:"/team/ibrahim-al-amin-akanji.webp",
     role:"Brand Strategist | UI/UX Designer | Creative Technologist",
     field:"Brand strategy and product design",
     status:"Unavailable", modes:["Hybrid"],
