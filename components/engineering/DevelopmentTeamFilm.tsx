@@ -48,19 +48,19 @@ export default function DevelopmentTeamFilm() {
         }}>
         <video ref={ref}
           className="pointer-events-none block aspect-video h-auto w-full object-cover"
-          width={640} height={360}
+          width={1024} height={576}
           muted loop playsInline preload="metadata" disablePictureInPicture
-          poster="/media/engineering/crt-development-team-poster.webp"
+          poster="/media/engineering/crt-development-team-original-poster.webp"
           aria-hidden="true"
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
           onError={() => setFailed(true)}>
-          <source src="/media/engineering/crt-development-team.mp4" type="video/mp4" />
+          <source src="/media/engineering/crt-development-team-original.mp4" type="video/mp4" />
         </video>
       </button>}
       {/* A still for reduced-motion viewers or browsers unable to play the file. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={`${failed ? "block" : "hidden motion-reduce:block"} aspect-video h-auto w-full object-cover`}
-        width={640} height={360} src="/media/engineering/crt-development-team-poster.webp"
+        width={1024} height={576} src="/media/engineering/crt-development-team-original-poster.webp"
         alt="CRT development team working at their computers in the office" />
     </figure>
   );
