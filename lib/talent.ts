@@ -36,7 +36,7 @@ export const people:Person[] = [
     photo:"/talent-photos/martins-olumide-adeyeni.webp",
     role:"Software Developer",
     field:"Software Development",
-    status:"", modes:[],
+    status:"Unavailable", modes:["Hybrid"],
     specialisations:["Software Development"],
     skills:"React · Next.js · TypeScript · JavaScript · PostgreSQL · Git",
     skillsTitle:"Technical skills",
