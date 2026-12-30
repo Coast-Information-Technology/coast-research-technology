@@ -117,6 +117,12 @@ export default function TrainingPage() {
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{programs.map(program=><article key={program.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-7"><p className="text-xs font-bold uppercase tracking-[.16em] text-purple-800">Professional / PRO</p><h3 className="mt-3 text-2xl font-semibold">{program.title}</h3><p className="mt-3 flex-1 leading-relaxed text-slate-700">{program.intro}</p><p className="mt-5 text-sm font-medium text-slate-600">{trainingPolicy.professionalDuration} · Physical training · Personal laptop required</p><Link href={`/training/${program.slug}`} className="mt-6 font-semibold text-purple-800 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">Explore {program.title} →</Link></article>)}</div>
       <h3 className="mb-5 mt-10 text-2xl font-semibold">Accelerators and industrial training</h3>
       <div className="grid gap-4 md:grid-cols-3">{[["frontend-development","Frontend Development"],["backend-development","Backend Development"],["it-siwes","IT / SIWES"]].map(([slug,label])=><Link key={slug} className="rounded-xl border border-purple-200 bg-white p-6 font-semibold text-purple-800" href={"/training/"+slug}>{label} →</Link>)}</div>
+      <div id="accelerators" className="mt-4 grid scroll-mt-24 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Link className="rounded-xl border border-purple-200 bg-white p-6 font-semibold text-purple-800" href="/training/accelerators/data-analytics">Data Analytics with Excel &amp; Power BI →</Link>
+        <Link className="rounded-xl border border-purple-200 bg-white p-6 font-semibold text-purple-800" href="/training/accelerators/sql-database-design">SQL &amp; Database Design →</Link>
+        <Link className="rounded-xl border border-purple-200 bg-white p-6 font-semibold text-purple-800" href="/training/accelerators/software-testing-qa">Software Testing &amp; Quality Assurance →</Link>
+        <Link className="rounded-xl border border-purple-200 bg-white p-6 font-semibold text-purple-800" href="/training/pathfinder">CRT PathFinder →</Link>
+      </div>
       <p className="mt-8 text-sm text-slate-700">Data Analytics and Data Science & AI are distinct programmes within CRT's wider Data Intelligence and AI capability group.</p>
     </div></section>
 
