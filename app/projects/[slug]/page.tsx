@@ -1,3 +1,4 @@
+import ProjectMedia from "@/components/projects/ProjectMedia";
 import {findPerson} from "@/lib/talent";
 import {projectServices,projectService,servicePath,discuss} from "@/lib/engineering";
 import type { Metadata } from "next";
@@ -10,7 +11,8 @@ export function generateStaticParams(){return projects.map(({slug})=>({slug}));}
 export function generateMetadata({params}:PageProps): Metadata {
   const project=projectBySlug(params.slug);
   if(!project)return {title:"Project Not Found | Coast Research Technology",robots:{index:false}};
-  return {title:`${project.name} — ${project.relationship==="student"?"Student Project":"Engineering Case Study"} | Coast Research Technology`,description:project.summary,openGraph:{title:`${project.name} | Coast Research Technology`,description:project.summary,type:"article"}};
+  const socialCard = ["asancha", "coast-infrastructure-systems", "coastlink24", "conceptual-integrated-consulting", "crt-web-application", "hysync-global", "noornest-cleaning", "sharpcredit", "sparkling-wave", "techedu-solution"].includes(project.slug) ? "project-" + project.slug : "projects";
+  return {title:`${project.name} — ${project.relationship==="student"?"Student Project":"Engineering Case Study"} | Coast Research Technology`,description:project.summary,openGraph: { images: [`/media/social/${socialCard}.png`], title:`${project.name} | Coast Research Technology`,description:project.summary,type:"article"}};
 }
 export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);
@@ -27,6 +29,7 @@ export default function ProjectDetailPage({params}:PageProps){
           <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{project.name}</h1>
           <p className="mt-4 text-2xl font-semibold text-slate-100">{project.headline}</p>
           <p className="mt-5 max-w-4xl text-lg leading-8 text-slate-200">{project.summary}</p>
+          <ProjectMedia slug={project.slug} title={project.name} detail />
           {project.publicUrl && <a href={project.publicUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-lg border border-purple-200 px-5 py-3 font-semibold text-white hover:bg-white hover:text-slate-950">Visit public website <span className="ml-2" aria-hidden="true">↗</span></a>}
         </div>
       </section>

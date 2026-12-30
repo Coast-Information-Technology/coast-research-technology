@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Software Engineering & Tech Training in Ibadan | CRT",
   description: "Develop practical systems capability at Coast Research Technology, Ibadan. Explore software development, cybersecurity, data analytics, AI, database and mobile training.",
   alternates: { canonical: "https://coastresearchtechnology.com/training" },
-  openGraph: {
+  openGraph: { images: ["/media/social/training.png"], 
     title: "Technology Training in Ibadan | Coast Research Technology",
     description: "Learn to work in tech—or build your own systems. Practice-led training, projects and technical reviews at CRT in Ibadan.",
     url: "https://coastresearchtechnology.com/training",

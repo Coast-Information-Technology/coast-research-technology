@@ -1,6 +1,8 @@
 import Directory from "./Directory";
 
-export const metadata = {title:"Find technical talent | CRT", robots:{index:false}};
+export const metadata = {
+  openGraph: { images: ["/media/social/talent.png"] },
+  title:"Find technical talent | CRT", robots:{index:false}};
 
 export default function Page() {
   return <main id="main-content" className="min-h-screen bg-slate-50 px-6 pb-16 pt-32 text-slate-950">

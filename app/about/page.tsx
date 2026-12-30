@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "About Coast Research Technology | Systems Engineering & Capability",
   description: "Discover why Coast Research Technology develops people, systems, and technical capability through engineering, implementation, projects, and structured learning.",
   alternates: { canonical: "https://coastresearchtechnology.com/about" },
-  openGraph: { title: "About Coast Research Technology", description: "A systems engineering company built to develop capability.", url: "https://coastresearchtechnology.com/about", type: "website" },
+  openGraph: { images: ["/media/social/about.png"],  title: "About Coast Research Technology", description: "A systems engineering company built to develop capability.", url: "https://coastresearchtechnology.com/about", type: "website" },
 };
 
 const model = [
@@ -38,6 +38,7 @@ const future = [
 const members = [
   {
     name: "Toluwalope Rodney Coast", initials: "TC",
+    photo: "/team/toluwalope-rodney-coast.jpeg",
     role: "Managing Director / CEO", secondary: "Founder",
     body: "Toluwalope sets the direction for CRT’s engineering projects, training programmes and long-term growth."
   },
@@ -49,11 +50,13 @@ const members = [
   },
   {
     name: "Segun Michael Adeleke", initials: "SA",
+    photo: "/team/segun-michael-adeleke.jpeg",
     role: "Project Lead", secondary: "Training Instructor",
     body: "Segun leads project delivery and teaches students how to plan, build and test software."
   },
   {
     name: "Al-amin Akanji Ibrahim (Iqra)", initials: "AI",
+    photo: "/team/al-amin-akanji-ibrahim.webp",
     role: "Design Lead", secondary: "Training Instructor",
     body: "Al-amin leads design work and helps students turn user needs into practical designs for their projects."
   }
@@ -74,7 +77,10 @@ export default function AboutPage() {
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
       <Heading eyebrow="The capability gap">Why CRT Exists</Heading>
       <div className="grid gap-8 lg:grid-cols-2">
+          <div>
         <p className="text-3xl font-semibold tracking-tight text-purple-900 md:text-5xl">Technology is everywhere.<br/>Capability is not.</p>
+            <Image src="/media/about/crt-web-about-img-capability-workspace-refined.webp" width={1024} height={1024} sizes="(min-width: 1024px) 544px, 90vw" alt="A woman works on a laptop surrounded by digital displays." className="mx-auto mt-6 h-auto w-full max-w-lg rounded-xl" />
+          </div>
         <div className="space-y-4 text-lg leading-relaxed text-slate-700"><p>Technology continues to shape industries, organizations, and everyday life.</p><p>Yet many people are exposed to technology without developing the capability required to understand, build, improve, and sustain real systems.</p><p>Organizations face a similar challenge. They often need people who can think through problems, structure solutions, and implement systems that create lasting value.</p><p>CRT exists to help close that gap.</p><p>Through engineering practice, implementation-focused learning, project delivery, and technical capability development, CRT helps individuals and organizations move beyond exposure into capability.</p></div>
       </div>
       <div className="mt-12 grid gap-4 rounded-xl bg-purple-50 p-7 text-center text-lg font-semibold text-purple-950 md:grid-cols-3"><p>Many people learn technology.</p><p>Fewer learn systems.</p><p>Even fewer learn how to build them.</p></div>

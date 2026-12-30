@@ -21,11 +21,12 @@ export function generateMetadata({ params }: Props) {
   const description =
     s.short +
     " Explore how CRT works, what affects pricing and how to discuss your project.";
+  const socialCard = ["ai-solutions", "api-development-integration", "business-automation", "business-systems", "cloud-infrastructure-deployment", "database-design", "enterprise-software-development", "mobile-app-development", "software-maintenance", "ussd-application-development", "web-application-development", "website-development"].includes(s.slug) ? "service-" + s.slug : "engineering";
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website" },
+    openGraph: { images: [`/media/social/${socialCard}.png`],  title, description, url, type: "website" },
   };
 }
 export default async function ServicePage({ params }: Props) {

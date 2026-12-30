@@ -1,5 +1,7 @@
 import Link from "next/link";
-export const metadata={title:"Industrial Training (IT / SIWES) in Ibadan | CRT",description:"University and polytechnic students can complete their placement through CRT’s paid, supervised technical training in Ibadan.",alternates:{canonical:"/training/it-siwes"}};
+export const metadata={
+  openGraph: { images: ["/media/social/it-siwes.png"] },
+  title:"Industrial Training (IT / SIWES) in Ibadan | CRT",description:"University and polytechnic students can complete their placement through CRT’s paid, supervised technical training in Ibadan.",alternates:{canonical:"/training/it-siwes"}};
 export default function Page(){
   return <main id="main-content" className="bg-white pt-20 text-slate-950">
     <header className="bg-purple-950 px-6 py-16 text-white"><div className="mx-auto max-w-5xl">

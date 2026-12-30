@@ -37,11 +37,12 @@ export function generateMetadata({ params }: Props): Metadata {
     return { title: "Program Not Found | CRT", robots: { index: false } };
   const url = `${base}/training/${program.slug}`;
   const description = `${program.title} training at Coast Research Technology, Ibadan. Learn through systems thinking, real projects, technical reviews, and practical implementation.`;
+  const socialCard = ["cyber-security", "data-analytics", "data-science-ai", "database-administration", "mobile-development", "software-development"].includes(program.slug) ? "training-" + program.slug : "training";
   return {
     title: `${program.title} Training in Ibadan | CRT`,
     description,
     alternates: { canonical: url },
-    openGraph: {
+    openGraph: { images: [`/media/social/${socialCard}.png`], 
       title: `${program.title} | Coast Research Technology`,
       description,
       url,

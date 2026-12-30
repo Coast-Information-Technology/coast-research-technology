@@ -1,8 +1,12 @@
+import ProjectMedia from "@/components/projects/ProjectMedia";
+import MediaFilm from "@/components/MediaFilm";
 import Link from "next/link";
 import { EngineeringCTA, ServiceCards } from "@/components/EngineeringUI";
 import { projects } from "@/lib/projects-data";
 
 export const metadata = {
+  openGraph: { images: ["/media/social/engineering.png"] },
+  
   title: "Software Development & Systems Engineering in Ibadan | CRT",
   description:
     "Discuss a website, mobile app, business system, integration or AI project with Coast Research Technology in Ibadan, Nigeria.",
@@ -80,6 +84,7 @@ export default function Engineering() {
           pricing. A single project can combine several services.
         </p>
         <ServiceCards />
+        <div className="mx-auto max-w-3xl"><MediaFilm film={{src:"/media/engineering/crt-development-team-original.mp4", poster:"/media/engineering/crt-development-team-original-poster.webp", label:"CRT development team at work"}} /></div>
       </section>
       <section id="approach" className="scroll-mt-20 bg-purple-50">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
@@ -201,6 +206,7 @@ export default function Engineering() {
               className="rounded-2xl border p-6 hover:border-purple-500"
               href={"/projects/" + p.slug}
             >
+              <ProjectMedia slug={p.slug} title={p.name} />
               <span className="text-sm text-purple-800">
                 {p.industry}{" "}
                 <span className="inline-block normal-case tracking-normal font-medium">

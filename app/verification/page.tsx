@@ -6,7 +6,9 @@ import Samples from "./Samples";
 import {Action} from "@/components/home/HomeUI";
 import {ShieldCheck,ArrowRight} from "lucide-react";
 
-export const metadata = {title:"Check a CRT certificate or ID | Coast Research Technology"};
+export const metadata = {
+  openGraph: { images: ["/media/social/verification.png"] },
+  title:"Check a CRT certificate or ID | Coast Research Technology"};
 
 const checks=[
   ["certificate","Verify a certificate","Find the certificate number beside the QR code at the bottom left. Check the holder’s name, programme and issue date against the details CRT confirms.","For evidence of skills, ask the holder to share a project and explain their contribution.","Request a certificate check"],

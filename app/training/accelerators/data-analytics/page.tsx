@@ -3,6 +3,8 @@ import { acceleratorList } from "@/lib/training-links";
 
 const track = acceleratorList.find(a=>a.slug==="data-analytics")!;
 export const metadata = {
+  openGraph: { images: ["/media/social/accelerator-data-analytics.png"] },
+  
   title: track.title+" Accelerator in Ibadan | CRT",
   description: track.summary+" Three months of in-person training in Ibadan. A practical entry assessment is required.",
   alternates:{canonical:"/training/accelerators/"+track.slug}

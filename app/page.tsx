@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Based in Ibadan, Nigeria, Coast Research Technology develops technical capability through systems engineering, implementation, practical training, and real-world projects.",
   alternates: { canonical: "https://coastresearchtechnology.com/" },
-  openGraph: {
+  openGraph: { images: ["/media/social/home.png"], 
     title: "Systems Built. Capability Developed. | Coast Research Technology",
     description:
       "Engineering, implementation, and practice that develop capability and build meaningful systems.",

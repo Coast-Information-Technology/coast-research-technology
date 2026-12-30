@@ -1,3 +1,4 @@
+import MediaFilm from "@/components/MediaFilm";
 import {getServicePrices} from "@/lib/service-pricing";
 import {serviceFor,projectService} from "@/lib/engineering";
 import {diplomas,accelerators} from "@/lib/training-links";
@@ -6,7 +7,9 @@ import Link from "next/link";
 import { projectBySlug } from "@/lib/projects-data";
 import Enquiry from "./Enquiry";
 
-export const metadata = {title: "Contact CRT | Training, projects and appointments"};
+export const metadata = {
+  openGraph: { images: ["/media/social/contact.png"] },
+  title: "Contact CRT | Training, projects and appointments"};
 
 const topics = [
   ["training","Training and admissions","Choose a programme, ask about fees or plan your first class."],
@@ -78,6 +81,7 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
           <h2 className="text-3xl font-semibold">Find CRT in Ibadan</h2>
           <p className="my-4">Bring any relevant documents and your appointment confirmation.</p>
           <a className="font-semibold text-purple-800" href="https://www.google.com/maps/dir/?api=1&destination=Coast+Research+Technology+Ibadan+Nigeria">Get directions →</a>
+          <div className="mx-auto max-w-3xl"><MediaFilm film={{src:"/media/contact/crt-reception.mp4", poster:"/media/contact/crt-reception-poster.webp", label:"CRT office reception"}} /></div>
           <iframe title="CRT office in Ibadan" className="mt-5 h-72 w-full rounded-2xl" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15825.64383068179!2d3.8716554!3d7.4196884!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x10398d7fb999f27b%3A0xeb0ad645e4453680!2sCoast%20Research%20Technology%20-Best%20software%20engineering%20company%20%7C%20Best%20software%20company%20in%20ibadan%20%7C%20Top%20computer%20training%20school!5e0!3m2!1sen!2sng!4v1723323828230"/>
         </section>
         <div className="rounded-2xl bg-purple-950 p-8 text-white">
