@@ -20,16 +20,16 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
   const [service,setService] = useState("all");
   const [kind, setKind] = useState("all");
   const [query, setQuery] = useState("");
-  const countries = Array.from(new Set(projects.map(p=>p.country))).sort();
+  const countries = Array.from(new Set(projects.flatMap(p=>p.country?[p.country]:[]))).sort();
   const industries = Array.from(new Set(projects.map(p=>p.industry))).sort();
   const kinds = Array.from(new Set(projects.map(p=>p.solutionType))).sort();
   const visible = useMemo(() => projects.filter(p =>
     (category === "all" || p.relationship === category) &&
     (country === "all" || p.country === country) &&
     (industry === "all" || p.industry === industry) &&
-    (service === "all" || projectServices(p.slug).some(s=>s.slug===service)) &&
+    (service === "all" || (p.relationship==="student"&&service==="web-application-development") || projectServices(p.slug).some(s=>s.slug===service)) &&
     (kind === "all" || p.solutionType === kind) &&
-    (p.name + " " + p.summary + " " + p.headline + " " + p.industry + " " + p.country).toLowerCase().includes(query.trim().toLowerCase())
+    (p.name + " " + p.summary + " " + p.headline + " " + p.industry + " " + (p.country||"") + " " + p.solutionType + " " + p.features.map(f=>f.title).join(" ")).toLowerCase().includes(query.trim().toLowerCase())
   ), [category, country, industry, kind, service, query]);
 
   return (
@@ -75,15 +75,13 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
           <h3 className="mt-3 text-xl font-bold text-slate-950">CRT Systems Reliability Lab</h3>
           <p className="mt-3 max-w-3xl leading-7 text-slate-700">An investigation concept exploring how software detects uncertain transaction outcomes and recovers safely after network timeouts—using simulated transactions and synthetic data. Results will be shared only after experiments have been performed and documented.</p>
         </div>
-      ) : category === "student" ? (
-        <div className="mt-7 rounded-xl border border-slate-200 bg-white p-8"><h3 className="text-lg font-semibold">Student project evidence is being prepared</h3><p className="mt-3 text-slate-700">We will publish selected student implementations when the work and publication permissions have been reviewed.</p><Link className="mt-5 inline-block font-semibold text-purple-800 hover:underline" href="/training">Explore CRT training →</Link></div>
       ) : visible.length === 0 ? (
         <div className="mt-7 rounded-xl border border-slate-200 p-8"><h3 className="font-semibold">No projects match these filters</h3><p className="mt-2 text-slate-700">Try a broader search or another industry.</p><button onClick={()=>{setCategory("all");setCountry("all");setIndustry("all");setService("all");setKind("all");setQuery("");}} className="mt-4 font-semibold text-purple-800 hover:underline">Clear filters</button></div>
       ) : (
-        <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className={"mt-7 grid gap-5 "+(visible.length>1?"md:grid-cols-2 lg:grid-cols-3":"max-w-3xl")}>
           {visible.map(project=>(
             <article key={project.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-purple-400">
-              <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} <span className="inline-block normal-case tracking-normal font-medium">({project.country})</span></p>
+              <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="student"?"Student project":project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} {project.country&&<span className="inline-block normal-case tracking-normal font-medium">({project.country})</span>}</p>
               <h3 className="mt-4 text-xl font-bold text-slate-950">{project.name}</h3>
               <p className="mt-2 font-semibold text-slate-800">{project.headline}</p>
               <p className="mt-3 flex-1 text-sm leading-7 text-slate-700">{project.summary}</p>

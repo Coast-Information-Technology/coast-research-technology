@@ -21,6 +21,7 @@ export default function Profile({params}:{params:{id:string}}) {
     <p className="leading-7">{p.problem}</p>
     <h3 className="mb-2 mt-6 text-xl font-semibold">{p.projectUrl?"My contribution":"My contribution and testing"}</h3>
     <p className="mb-7 leading-7">{p.work}</p>
+    {p.id==="ibrahim-al-amin-akanji"&&<Link href="/projects/padeespace" className="mr-6 inline-block font-semibold text-purple-800 underline underline-offset-4">Explore the student project →</Link>}
     {p.projectUrl&&<a className="font-semibold text-purple-800 underline underline-offset-4" href={p.projectUrl} target="_blank" rel="noopener noreferrer">Visit {p.project} ↗</a>}
     {p.skillGroups&&<section className="my-9 rounded-2xl border border-slate-200 bg-white p-6">
       <h2 className="text-2xl font-semibold">Creative and technical skills</h2>

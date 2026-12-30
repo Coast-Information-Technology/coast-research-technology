@@ -1,8 +1,9 @@
-export type ProjectCategory = "client" | "coast";
+export type ProjectCategory = "client" | "coast" | "student";
 export type Project = {
   slug: string;
   name: string;
-  country: "Nigeria" | "United Kingdom";
+  country?: "Nigeria" | "United Kingdom";
+  contributorId?: string;
   relationship: ProjectCategory;
   industry: string;
   solutionType: string;
@@ -170,6 +171,22 @@ export const projects: Project[] = [
     ],
     engineering:"This is the full institutional application, not the obsolete earlier MVP concept. Public portfolio descriptions should not expose internal security design or unpublished business specifications.",
     evidence:"Approved system architecture, API business rules, and frontend standards define the scope. Features not yet independently confirmed in production are described as architecture rather than measured outcomes."
+  },
+  {
+    slug:"padeespace", name:"PadeeSpace", relationship:"student", industry:"Education & careers",
+    solutionType:"Web application", contributorId:"ibrahim-al-amin-akanji",
+    eyebrow:"Collaborative learning", headline:"A place for students to find support and learn together.",
+    summary:"Ibrahim Al-amin Akanji shaped the PadeeSpace brand and contributed to product planning, design and frontend development as part of the team.",
+    challenge:"Students need a way to find academic support and connect with peers who are working through similar problems.",
+    solution:"PadeeSpace brings peer connections, academic support and collaborative learning together on one platform.",
+    features:[
+      {title:"Brand development",description:"Ibrahim initiated the branding process and established the platform’s visual direction."},
+      {title:"Product planning and design",description:"He helped the team plan the product and design the student experience."},
+      {title:"Frontend development",description:"He worked with the frontend team to implement the product interface."}
+    ],
+    engineering:"The project brought brand development, interface design and frontend implementation together.",
+    evidence:"Explore the live site to see the visual identity and interface in use.",
+    publicUrl:"https://padeespace.com/"
   },
 ];
 
