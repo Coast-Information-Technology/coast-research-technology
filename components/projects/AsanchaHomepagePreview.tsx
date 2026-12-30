@@ -32,9 +32,10 @@ export default function AsanchaHomepagePreview({className = ""}: {className?: st
   }, []);
   return (
     <figure className={className}>
-      <video ref={videoRef} className="block aspect-video h-auto w-full object-cover" width={1280} height={720} poster="/media/projects/asancha-homepage-poster.webp" preload="none" muted loop playsInline controls aria-label="Silent scrolling preview of the live Asancha homepage">
+      <video ref={videoRef} className="block aspect-video h-auto w-full object-cover motion-reduce:hidden" width={1280} height={720} poster="/media/projects/asancha-homepage-poster.webp" preload="metadata" autoPlay muted loop playsInline controls aria-label="Silent scrolling preview of the live Asancha homepage">
         <source src="/media/projects/asancha-homepage.mp4" type="video/mp4" />
       </video>
+      <img className="hidden aspect-video h-auto w-full object-cover motion-reduce:block" src="/media/projects/asancha-homepage-poster.webp" width={1280} height={720} alt="Asancha live homepage" />
     </figure>
   );
 }
