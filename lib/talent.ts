@@ -13,7 +13,7 @@ export const people:Person[] = [
     name:"Ibrahim Al-amin Akanji",
     role:"Brand Strategist | UI/UX Designer | Creative Technologist",
     field:"Brand strategy and product design",
-    status:"", modes:[],
+    status:"Unavailable", modes:["Hybrid"],
     specialisations:["Brand Strategy","Product Design","Visual Identity","Digital Product Development"],
     skills:"Brand strategy · UI/UX design · React · Next.js",
     skillGroups:{

@@ -11,7 +11,7 @@ export default function Directory(){
         <Portrait person={p} size={88}/>
         <h2 className="mt-5 text-2xl font-bold">{p.name}</h2>
         <p className="my-2 text-lg text-slate-700">{p.role}</p>
-        <Availability status={p.status}/>
+        <div className="mt-4 flex flex-wrap items-center gap-3"><Availability status={p.status}/><span className="text-sm text-slate-700">{p.modes.join(" · ")}</span></div>
         <p className="mt-4 font-semibold text-purple-800">{p.specialisations?.join(" · ")||p.skills}</p>
       </div>
       <div className="border-t border-slate-200 pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
