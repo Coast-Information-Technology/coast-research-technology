@@ -84,6 +84,10 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
             </div>
             <div className="order-1 min-w-0 lg:order-2">
               <ReceptionFilm />
+              <div className="mt-6 hidden lg:block">
+                <h3 className="text-xl font-semibold tracking-tight text-slate-950">A Warm Welcome Awaits You</h3>
+                <p className="mt-3 leading-7 text-slate-700">Our reception area is designed to make every visit to Coast Research Technology comfortable and welcoming, whether you’re here for training, a consultation, or a business meeting.</p>
+              </div>
             </div>
           </div>
         </section>
