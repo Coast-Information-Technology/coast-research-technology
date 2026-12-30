@@ -8,13 +8,31 @@ const origin =
   process.env.URL ||
   "https://coastresearchtechnology.com";
 
+// Dynamic Next.js pages execute after the build, when Netlify's
+// DEPLOY_PRIME_URL may be unavailable. Accept only CRT's known preview and
+// production hosts; never reflect arbitrary request hosts into metadata.
+export function socialOriginForRequest(...hosts: (string | null)[]): string {
+  for (const header of hosts) {
+    const host = header?.split(",")[0]?.trim().toLowerCase();
+    if (host && (
+      host === "coastresearchtechnology.com" ||
+      host === "www.coastresearchtechnology.com" ||
+      host === "crt-public.netlify.app" ||
+      host === "crt-frontend-95.netlify.app" ||
+      /^deploy-preview-\d+--crt-public\.netlify\.app$/.test(host)
+    )) return `https://${host}`;
+  }
+  return origin;
+}
+
 export function withSocialPreview(
   metadata: Metadata,
   imageKey: string,
   imageTitle: string,
   pathname?: string,
+  assetOrigin = origin,
 ): Metadata {
-  const url = new URL(`/media/social/${imageKey}.png`, origin).href;
+  const url = new URL(`/media/social/${imageKey}.png`, assetOrigin).href;
   const image = {
     url,
     width: 1200,
@@ -32,7 +50,7 @@ export function withSocialPreview(
       ...metadata.openGraph,
       ...(title ? { title } : {}),
       ...(description ? { description } : {}),
-      ...(pathname ? { url: new URL(pathname, origin).href } : {}),
+      ...(pathname ? { url: new URL(pathname, assetOrigin).href } : {}),
       images: [image],
     },
     twitter: {
