@@ -1,6 +1,7 @@
 import {projectServices,projectService,servicePath,discuss} from "@/lib/engineering";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { projectBySlug, projects } from "@/lib/projects-data";
 
@@ -20,11 +21,20 @@ export default function ProjectDetailPage({params}:PageProps){
       <section className="bg-slate-950 px-6 py-16 text-white lg:px-8">
         <div className="mx-auto max-w-6xl">
           <Link href="/projects" className="text-sm font-semibold text-purple-200 hover:underline">← All projects</Link>
-          <p className="mt-8 text-xs font-bold uppercase tracking-widest text-purple-200">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry}</p>
+          <div className={project.slug === "asancha" ? "mt-8 grid items-center gap-8 lg:grid-cols-2 lg:gap-12" : ""}>
+            <div>
+          <p className={`${project.slug === "asancha" ? "" : "mt-8 "}text-xs font-bold uppercase tracking-widest text-purple-200`}>{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry}</p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{project.name}</h1>
           <p className="mt-4 text-2xl font-semibold text-slate-100">{project.headline}</p>
           <p className="mt-5 max-w-4xl text-lg leading-8 text-slate-200">{project.summary}</p>
           {project.publicUrl && <a href={project.publicUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-lg border border-purple-200 px-5 py-3 font-semibold text-white hover:bg-white hover:text-slate-950">Visit public website <span className="ml-2" aria-hidden="true">↗</span></a>}
+            </div>
+            {project.slug === "asancha" && (
+              <figure className="overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                <Image src="/media/projects/asancha-cover.webp" alt="Property sourcing and review interface concept" width={1600} height={900} className="block h-auto w-full" sizes="(max-width: 1023px) 90vw, 560px" priority />
+              </figure>
+            )}
+          </div>
         </div>
       </section>
       <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8">
