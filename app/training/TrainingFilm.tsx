@@ -66,7 +66,7 @@ function Player({ film }: { film: Film }) {
             else video.pause();
           }}>
           <video ref={ref} className="pointer-events-none block h-full w-full object-cover"
-            width={film.width} height={film.height} muted loop playsInline preload="none" disablePictureInPicture
+            width={film.width} height={film.height} autoPlay muted loop playsInline preload="metadata" disablePictureInPicture
             poster={film.poster} aria-hidden="true"
             onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
             onError={() => setFailed(true)}>
