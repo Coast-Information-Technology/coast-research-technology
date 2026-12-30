@@ -1,16 +1,24 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function AsanchaHomepagePreview({className = ""}: {className?: string}) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const userPaused = useRef(false);
+  const [isPlaying, setIsPlaying] = useState(true);
+  function togglePreview() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) { userPaused.current = false; video.play().catch(() => {}); }
+    else { userPaused.current = true; video.pause(); }
+  }
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
     const update = () => {
-      if (visible && !motion.matches && !document.hidden) {
+      if (visible && !motion.matches && !document.hidden && !userPaused.current) {
         video.play().catch(() => {});
       } else {
         video.pause();
@@ -32,9 +40,11 @@ export default function AsanchaHomepagePreview({className = ""}: {className?: st
   }, []);
   return (
     <figure className={className}>
-      <video ref={videoRef} className="block aspect-video h-auto w-full object-cover motion-reduce:hidden" width={1280} height={720} poster="/media/projects/asancha-homepage-poster.webp" preload="metadata" autoPlay muted loop playsInline controls aria-label="Silent scrolling preview of the live Asancha homepage">
-        <source src="/media/projects/asancha-homepage.mp4" type="video/mp4" />
-      </video>
+      <button type="button" className="block w-full appearance-none border-0 bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-purple-500 motion-reduce:hidden" aria-label={isPlaying ? "Pause Asancha homepage preview" : "Play Asancha homepage preview"} onClick={togglePreview}>
+        <video ref={videoRef} className="pointer-events-none block aspect-video h-auto w-full object-cover" width={1280} height={720} poster="/media/projects/asancha-homepage-poster.webp" preload="metadata" autoPlay muted loop playsInline aria-hidden="true" onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)}>
+          <source src="/media/projects/asancha-homepage-loop.mp4" type="video/mp4" />
+        </video>
+      </button>
       <img className="hidden aspect-video h-auto w-full object-cover motion-reduce:block" src="/media/projects/asancha-homepage-poster.webp" width={1280} height={720} alt="Asancha live homepage" />
     </figure>
   );
