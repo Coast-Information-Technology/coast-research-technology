@@ -7,6 +7,7 @@ import {findPerson} from "@/lib/talent";
 import Link from "next/link";
 import { projectBySlug } from "@/lib/projects-data";
 import Enquiry from "./Enquiry";
+import ReceptionFilm from "./ReceptionFilm";
 
 export function generateMetadata() {
   const request = headers();
@@ -77,7 +78,14 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
         <section id="appointments" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-9">
           <h2 className="mb-4 text-3xl font-semibold">Request an appointment</h2>
           <p className="mb-5">Suggest a weekday during office hours. Please wait for CRT to confirm your visit before travelling.</p>
-          <Enquiry key={programme} preset={programme?"Admissions discussion — "+programme:undefined} topic="appointment" title="Appointment request"/>
+          <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-start">
+            <div className="order-2 min-w-0 lg:order-1">
+              <Enquiry key={programme} preset={programme?"Admissions discussion — "+programme:undefined} topic="appointment" title="Appointment request"/>
+            </div>
+            <div className="order-1 min-w-0 lg:order-2">
+              <ReceptionFilm />
+            </div>
+          </div>
         </section>
         <section id="location" className="scroll-mt-24 py-12">
           <h2 className="text-3xl font-semibold">Find CRT in Ibadan</h2>
