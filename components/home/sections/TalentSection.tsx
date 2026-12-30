@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function TalentSection() {
   return (
     <section className="bg-purple-950 px-6 py-16 text-white lg:px-8">
-      <div className="mx-auto grid max-w-7xl items-center gap-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-purple-200">CRT Talent</p>
           <h2 className="mt-4 text-4xl font-semibold tracking-tight">Discover talent through their work.</h2>
