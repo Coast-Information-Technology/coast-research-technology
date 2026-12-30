@@ -1,3 +1,4 @@
+import {findPerson} from "@/lib/talent";
 import {projectServices,projectService,servicePath,discuss} from "@/lib/engineering";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,6 +16,7 @@ export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);
   if(!project)notFound();
   const student=project.relationship==="student";
+  const contributor=student?findPerson(project.contributorId):undefined;
   const related=projects.filter(item=>item.slug!==project.slug && (item.industry===project.industry || item.relationship===project.relationship)).slice(0,3);
   return (
     <main id="main-content" className="bg-white text-slate-950">
@@ -35,8 +37,8 @@ export default function ProjectDetailPage({params}:PageProps){
         </div>
         <section className="mt-16" aria-labelledby="features-title">
           <p className="text-xs font-bold uppercase tracking-widest text-purple-800">{student?"Project team":"What the system does"}</p>
-          <h2 id="features-title" className="mt-2 text-3xl font-bold">{student?"Ibrahim’s contribution":"Key capabilities"}</h2>
-          {student?<Link className="mt-4 inline-block font-semibold text-purple-800" href={"/talent/"+project.contributorId}>View Ibrahim Al-amin Akanji’s profile →</Link>:<p className="mt-3 max-w-3xl leading-7 text-slate-700">The most important features explained in everyday language.</p>}
+          <h2 id="features-title" className="mt-2 text-3xl font-bold">{contributor?"Contribution by "+contributor.name:"Key capabilities"}</h2>
+          {contributor?<Link className="mt-4 inline-block font-semibold text-purple-800" href={"/talent/"+project.contributorId}>View {contributor.name}’s profile →</Link>:<p className="mt-3 max-w-3xl leading-7 text-slate-700">The most important features explained in everyday language.</p>}
           <div className="mt-7 grid gap-4 md:grid-cols-2">
             {project.features.map(feature=><article className="rounded-xl border border-slate-200 p-6" key={feature.title}><h3 className="text-lg font-semibold">{feature.title}</h3><p className="mt-3 leading-7 text-slate-700">{feature.description}</p></article>)}
           </div>

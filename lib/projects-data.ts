@@ -188,6 +188,22 @@ export const projects: Project[] = [
     evidence:"Explore the live site to see the visual identity and interface in use.",
     publicUrl:"https://padeespace.com/"
   },
+  {
+    slug:"dailyclose", name:"DailyClose", relationship:"student", industry:"Business services",
+    solutionType:"Web application", contributorId:"martins-olumide-adeyeni",
+    eyebrow:"Daily sales reconciliation", headline:"Did today’s collections match today’s sales?",
+    summary:"Martins Olumide Adeyeni developed DailyClose to help small businesses reconcile sales, investigate collection discrepancies and track their resolution.",
+    challenge:"At the end of the day, a business may find that the money collected differs from the sales recorded. The team needs to identify the difference and follow up until it is resolved.",
+    solution:"DailyClose lets a business compare sales with collections, investigate discrepancies and save reports in the cloud for later review.",
+    features:[
+      {title:"Sales reconciliation",description:"Martins built the report calculations that help businesses compare recorded sales with collections."},
+      {title:"Discrepancy investigation",description:"He developed a way to investigate differences and track progress towards resolution."},
+      {title:"Access and report storage",description:"He added guest access, secure account sign-in and cloud storage for reports."}
+    ],
+    engineering:"The application supports guest access and signed-in accounts with cloud report storage.",
+    evidence:"Martins tested the report calculations, checked that saved data persisted and tested access on desktop and mobile devices.",
+    publicUrl:"https://dailyclose-ng.netlify.app/"
+  },
 ];
 
 export function projectBySlug(slug: string): Project | undefined {

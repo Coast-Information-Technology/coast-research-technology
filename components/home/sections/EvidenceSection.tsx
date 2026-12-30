@@ -4,7 +4,7 @@ import { SectionHeading } from "../HomeUI";
 const categories = [
   {title:"CRT & Coast Systems",description:"Explore CRT engineering initiatives and approved Coast ecosystem systems, including CoastLink24's lending infrastructure and CRT's institutional platform.",href:"/projects?category=coast#crt-coast-systems"},
   {title:"Client Projects",description:"Discover solutions created for organizations—from professional websites to complete applications, automation, and long-term technical support.",href:"/projects?category=client"},
-  {title:"Student Projects",description:"Explore PadeeSpace and see how Ibrahim Al-amin Akanji contributed to its branding, product design and frontend development.",href:"/projects?category=student#crt-coast-systems"},
+  {title:"Student Projects",description:"Explore DailyClose for small business sales reconciliation and PadeeSpace for collaborative learning. See what each contributor built.",href:"/projects?category=student#crt-coast-systems"},
 ];
 
 export default function EvidenceSection() {

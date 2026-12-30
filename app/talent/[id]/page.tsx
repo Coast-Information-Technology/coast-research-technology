@@ -19,12 +19,12 @@ export default function Profile({params}:{params:{id:string}}) {
     {p.projectUrl&&<p className="mt-9 text-xs font-bold uppercase tracking-widest text-purple-800">Featured project</p>}
     <h2 className="my-5 text-3xl font-bold">{p.project}</h2>
     <p className="leading-7">{p.problem}</p>
-    <h3 className="mb-2 mt-6 text-xl font-semibold">{p.projectUrl?"My contribution":"My contribution and testing"}</h3>
-    <p className="mb-7 leading-7">{p.work}</p>
-    {p.id==="ibrahim-al-amin-akanji"&&<Link href="/projects/padeespace" className="mr-6 inline-block font-semibold text-purple-800 underline underline-offset-4">Explore the student project →</Link>}
+    <h3 className="mb-2 mt-6 text-xl font-semibold">{p.testing?"My contribution and testing":"My contribution"}</h3>
+    <p className="mb-7 leading-7">{p.work}{p.testing&&" "+p.testing}</p>
+    {p.projectSlug&&<Link href={"/projects/"+p.projectSlug} className="mr-6 inline-block font-semibold text-purple-800 underline underline-offset-4">Explore the student project →</Link>}
     {p.projectUrl&&<a className="font-semibold text-purple-800 underline underline-offset-4" href={p.projectUrl} target="_blank" rel="noopener noreferrer">Visit {p.project} ↗</a>}
     {p.skillGroups&&<section className="my-9 rounded-2xl border border-slate-200 bg-white p-6">
-      <h2 className="text-2xl font-semibold">Creative and technical skills</h2>
+      <h2 className="text-2xl font-semibold">{p.skillsTitle||"Creative and technical skills"}</h2>
       <dl className="my-5 divide-y divide-slate-200">{Object.entries(p.skillGroups).map(([name,items])=><div key={name} className="grid gap-2 py-4 sm:grid-cols-[12rem_1fr]"><dt className="font-semibold">{name}</dt><dd className="leading-7 text-slate-700">{items.join(" · ")}</dd></div>)}</dl>
       {p.githubUrl&&<a className="font-semibold text-purple-800 underline underline-offset-4" href={p.githubUrl} target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a>}
     </section>}
