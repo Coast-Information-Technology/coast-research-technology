@@ -1,3 +1,4 @@
+import FeaturedProjectCover from "@/components/projects/FeaturedProjectCover";
 import Link from "next/link";
 import landing from "./engineering-landing.module.css";
 import {EngineeringCTA,ServiceCards} from "@/components/EngineeringUI";
@@ -202,6 +203,7 @@ export default function Engineering() {
               className="rounded-2xl border p-6 hover:border-purple-500"
               href={"/projects/" + p.slug}
             >
+              <FeaturedProjectCover slug={p.slug} />
               <span className="text-sm text-purple-800">
                 {p.industry}{" "}
                 <span className="inline-block normal-case tracking-normal font-medium">
