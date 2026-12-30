@@ -1,0 +1,9 @@
+/* app/verification/samples.css */
+html.dark .crt-example { background-color: #24293c; color: #f4f5ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .crt-turn { animation: crt-turn 260ms ease-out; }
+  @keyframes crt-turn {
+    from { transform: perspective(1000px) rotateY(-85deg); }
+    to { transform: perspective(1000px) rotateY(0deg); }
+  }
+}

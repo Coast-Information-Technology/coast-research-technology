@@ -49,6 +49,7 @@
       "flickity": "^3.0.0",
       "framer-motion": "^11.2.10",
       "jsonwebtoken": "^9.0.2",
+      "jsqr": "1.4.0",
       "lucide-react": "^0.359.0",
       "mongodb": "^6.10.0",
       "mongoose": "^8.7.3",
