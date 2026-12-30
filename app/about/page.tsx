@@ -68,8 +68,13 @@ function Heading({ eyebrow, children }: { eyebrow: string; children: React.React
 }
 export default function AboutPage() {
   return <main className="bg-white text-slate-900">
-    <section className="bg-slate-950 px-6 pb-24 pt-40 text-white lg:px-8">
-      <div className="mx-auto max-w-7xl">
+    <section className={`${gapStyles.aboutHero} bg-slate-950 px-6 pb-24 pt-40 text-white lg:px-8`}>
+      <div className={gapStyles.panelWall} aria-hidden="true">
+        <div className={gapStyles.panelGrid}>
+          {Array.from({ length: 15 }, (_, index) => <span key={index} className={gapStyles.panelCell} />)}
+        </div>
+      </div>
+      <div className={`${gapStyles.aboutHeroContent} mx-auto max-w-7xl`}>
         <p className="text-xs font-bold uppercase tracking-[.25em] text-purple-200">ABOUT COAST RESEARCH TECHNOLOGY</p>
         <h1 className="mt-6 max-w-5xl text-4xl font-semibold tracking-tight md:text-6xl">A Systems Engineering Company Built To Develop Capability.</h1>
         <p className="mt-7 max-w-3xl text-lg leading-relaxed text-slate-200">Coast Research Technology develops people, systems, and technical capability through structured learning, engineering practice, implementation, project work, and real-world problem solving.</p>
