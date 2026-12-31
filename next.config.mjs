@@ -10,6 +10,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/services/:path*', destination: '/systems-engineering', permanent: true },
+      { source: '/trainings/:path*', destination: '/training', permanent: true },
+      { source: '/career', destination: '/contact', permanent: false },
+      { source: '/coast-craft', destination: '/contact', permanent: false },
       { source: '/projects/crt-web-application', destination: '/projects/coast-infrastructure-systems', permanent: true },
       { source: '/about-us/our-mission', destination: '/about', permanent: true },
       { source: '/about-us/our-vision', destination: '/about', permanent: true },
