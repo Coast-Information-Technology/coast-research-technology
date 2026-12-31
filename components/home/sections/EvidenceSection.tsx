@@ -11,7 +11,7 @@ const categories = [
 export default function EvidenceSection() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-      <SectionHeading eyebrow="Our work and evidence" title="Real Work. Practical Solutions. Demonstrated Capability." description="Technology is best understood through what it makes possible. Explore systems we engineer, solutions we deliver for organizations, and practical work that demonstrates growing technical capability." />
+      <SectionHeading eyebrow="Our work and evidence" title="Real Work. Practical Solutions. Demonstrated Capability." description="Technology is best understood through what it makes possible. Explore the systems we engineer, the solutions we deliver for organizations, and the practical work that demonstrates growing technical capability." />
       <div className="grid gap-5 md:grid-cols-3">
         {categories.map((item) => (
           <Link key={item.title} href={item.href} className="flex flex-col rounded-xl border border-slate-200 p-6 transition-colors hover:border-purple-500 hover:bg-purple-50/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">

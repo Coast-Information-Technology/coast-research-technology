@@ -19,7 +19,7 @@ export function generateMetadata({ params }: Props) {
     permanentRedirect("/systems-engineering#services");
   const s = serviceFor(params.slug);
   if (!s) notFound();
-  const title = s.title + " in Nigeria | Coast Research Technology";
+  const title = s.title + " in Nigeria and the United Kingdom | CRT";
   const url = servicePath(s.slug);
   const description =
     s.short +

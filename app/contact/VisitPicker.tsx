@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import {localDay,slotOptions} from "@/lib/visits";
+import {localDay,slotOptions,visitsResume} from "@/lib/visits";
 
 const short=new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
 const long=new Intl.DateTimeFormat("en-GB",{dateStyle:"full",timeZone:"UTC"});
@@ -17,12 +17,15 @@ export default function VisitPicker(){
     window.addEventListener("focus",tick);
     return ()=>{clearInterval(interval); window.removeEventListener("focus",tick)};
   },[]);
-  const days=Array.from({length:7},(_,i)=>localDay(now+(week*7+i)*86400000));
+  const onBreak = now > 0 && localDay(now) < visitsResume;
+  const start = onBreak ? Date.parse(visitsResume+"T00:00:00+01:00") : now;
+  const days=Array.from({length:7},(_,i)=>localDay(start+(week*7+i)*86400000));
   const options=slotOptions(date,now);
   function choose(day:string){setDate(day);setTime("")}
   return <fieldset className="min-w-0 rounded-xl border border-purple-200 bg-purple-50 p-4 sm:p-6">
     <legend className="px-2 text-lg font-semibold">Choose a preferred visit time</legend>
     <p className="text-sm leading-6">Times are in Ibadan local time (WAT). Public holidays are excluded. CRT checks availability before confirming your visit.</p>
+    {onBreak && <p className="mt-3 text-sm font-semibold">Office visits resume on Monday, 11 January 2027.</p>}
     {now>0 && <>
       <div className="my-4 flex flex-wrap items-center justify-between gap-2">
         <button type="button" disabled={!week} onClick={()=>{setWeek(week-1);choose("")}} className="min-h-11 rounded-lg border border-purple-300 px-3 text-sm font-semibold disabled:opacity-50">← Earlier</button>

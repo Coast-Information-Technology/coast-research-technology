@@ -5,12 +5,12 @@ import Homepage from "@/components/home/Homepage";
 export const metadata: Metadata = {
   title: "Coast Research Technology | Systems Built. Capability Developed.",
   description:
-    "Based in Ibadan, Nigeria, Coast Research Technology develops technical capability through systems engineering, implementation, practical training, and real-world projects.",
+    "CRT builds and supports technology systems for organisations across Nigeria and the United Kingdom and trains technology professionals in Ibadan.",
   alternates: { canonical: "https://coastresearchtechnology.com/" },
   openGraph: { images: [shareImage("/media/social/home.png")], 
     title: "Systems Built. Capability Developed. | Coast Research Technology",
     description:
-      "Engineering, implementation, and practice that develop capability and build meaningful systems.",
+      "CRT builds and supports technology systems for organisations across Nigeria and the United Kingdom and trains technology professionals in Ibadan.",
     url: "https://coastresearchtechnology.com/",
     siteName: "Coast Research Technology",
     type: "website",
@@ -26,7 +26,8 @@ const structuredData = {
       name: "Coast Research Technology",
       url: "https://coastresearchtechnology.com/",
       logo: "https://coastresearchtechnology.com/logoCoast.png",
-      description: "Systems engineering and practical technical capability development in Ibadan, Nigeria.",
+      description: "CRT builds and supports technology systems for organisations across Nigeria and the United Kingdom and trains technology professionals in Ibadan.",
+      areaServed: ["Nigeria", "United Kingdom"],
       location: { "@type": "Place", address: { "@type": "PostalAddress", streetAddress: "No. 36 Akintola Way, Ibadan Polytechnic Road, Arometa", postalCode: "200285", addressLocality: "Ibadan", addressRegion: "Oyo", addressCountry: "NG" } }
     },
     {

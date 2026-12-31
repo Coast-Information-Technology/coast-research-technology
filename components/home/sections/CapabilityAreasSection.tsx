@@ -15,7 +15,7 @@ export default function CapabilityAreasSection() {
   return (
     <section aria-labelledby="capability-heading" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
       <div className="mb-9 grid items-center gap-6 lg:grid-cols-2 lg:gap-14">
-        <div id="capability-heading"><SectionHeading eyebrow="Practical training in Ibadan" title="What would you like to build?" description="Choose a field, see what the work involves and explore the projects you could tackle. Classes meet in person on weekdays." /></div>
+        <div id="capability-heading"><SectionHeading eyebrow="Practical training in Ibadan" title="What would you like to build?" description="You might want to build a mobile app, turn business records into useful reports or protect a company’s systems. Explore the skills each profession requires and how you’ll practise them at CRT." /></div>
         <TrainingFilm scene="hero" />
       </div>
 

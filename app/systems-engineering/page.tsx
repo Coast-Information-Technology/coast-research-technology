@@ -11,7 +11,7 @@ export const metadata = {
   
   title: "Software Development & Systems Engineering in Ibadan | CRT",
   description:
-    "Discuss a website, mobile app, business system, integration or AI project with Coast Research Technology in Ibadan, Nigeria.",
+    "Based in Ibadan, CRT designs, builds and maintains secure software for organisations across Nigeria and the United Kingdom.",
   alternates: { canonical: "/systems-engineering" },
 };
 
@@ -22,15 +22,13 @@ export default function Engineering() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 lg:grid-cols-5 lg:px-8 lg:py-24">
           <div className="lg:col-span-3">
             <p className="text-xs font-bold uppercase tracking-[.22em] text-purple-200">
-              Based in Ibadan, Nigeria · Available worldwide
+              Based in Ibadan · Available worldwide
             </p>
             <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               Systems engineering for the way your business works.
             </h1>
             <p className="my-7 max-w-xl text-lg leading-8 text-purple-100">
-              Show us a task that slows your team down or a customer journey
-              that breaks. We’ll trace it across people, software and records,
-              then help you decide what to improve, connect or build.
+              We design, build and maintain systems for organisations across Nigeria and the United Kingdom. Show us where a task slows down or a customer gets stuck. We’ll trace the problem and help you decide what to change.
             </p>
             <EngineeringCTA />
             <div className="mt-7 max-w-xl">
@@ -148,7 +146,7 @@ export default function Engineering() {
       <section className="mx-auto grid max-w-7xl gap-8 border-b border-slate-200 px-6 py-14 lg:grid-cols-2 lg:px-8">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-purple-800">
-            An example from everyday operations
+            Payments and access control
           </p>
           <h2 className="mt-4 text-3xl font-semibold">
             A customer paid. Why does the order still say unpaid?
@@ -157,6 +155,10 @@ export default function Engineering() {
             Support sees an unpaid order. Finance sees a payment. Before
             changing the checkout, we would trace the order reference across the
             application, payment provider and internal records.
+          </p>
+          <h3 className="mt-6 text-xl font-semibold">Who can issue a refund?</h3>
+          <p className="mt-3 leading-7 text-slate-700">
+            We take security as seriously as functionality. To balance security with ease of use, we match each check to the risk involved. A support agent can check a payment in one step, while a large refund may need a manager’s approval.
           </p>
         </div>
         <div className="rounded-2xl bg-slate-950 p-7 text-white">
@@ -168,7 +170,7 @@ export default function Engineering() {
               Can staff distinguish a delayed update from a failed payment?
             </li>
             <li>Can a repeated message create a second order?</li>
-            <li>Who reviews unmatched payments and records the decision?</li>
+            <li>Who can approve a refund, and where is that decision recorded?</li>
           </ul>
           <Link
             className="font-semibold text-purple-200 underline underline-offset-4"

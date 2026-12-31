@@ -119,7 +119,7 @@ export default function TrainingPage() {
     </nav>
     <section className="mx-auto max-w-7xl scroll-mt-20 px-6 py-20 lg:px-8" id="why-crt" aria-labelledby="difference-title">
       <Heading id="difference-title" label="Why Train With CRT?" title="Learn from the team that builds real systems." description="At Coast Research Technology, we design, build and maintain applications for clients in Nigeria and the United Kingdom. From our base in Ibadan, we work with organisations anywhere in the world. Our instructors bring that experience into the classroom." />
-      <p className="mb-6 max-w-3xl leading-7 text-slate-700">Think about a booking system. What happens if two people choose the same slot, or a payment goes through but the booking fails? You learn to ask questions like these, test your ideas and explain how your solution works.</p>
+      <p className="mb-6 max-w-3xl leading-7 text-slate-700">Imagine building a booking system. What happens if two people choose the same slot? Can a customer change their own booking without seeing anyone else’s details? You test both situations and explain how your design keeps the service easy to use and protects each customer.</p>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">{differentiators.map(item=><article key={item.title} className="rounded-lg border border-slate-200 bg-slate-50 p-6"><h3 className="text-xl font-semibold">{item.title}</h3><p className="mt-4 leading-relaxed text-slate-700">{item.desc}</p></article>)}</div>
       <Link href="/projects" className="mt-8 inline-block font-semibold text-purple-800 hover:underline">Explore our engineering projects →</Link>
     </section>

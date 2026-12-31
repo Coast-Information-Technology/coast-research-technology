@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 
 const model = [
   { heading: "Develop Capability", body: "CRT develops technical capability through structured learning, implementation, engineering practice, projects, review, correction, and system delivery.", href: "/training", cta: "Explore Training" },
-  { heading: "Demonstrate Capability", body: "Capability must be demonstrated through practical implementation, systems thinking, real-world engineering, and measurable work.", href: "/systems-engineering", cta: "Explore Engineering" },
+  { heading: "Demonstrate Capability", body: "CRT independently designs, builds, maintains, and improves technology systems for businesses and organizations across Nigeria and the United Kingdom.", href: "/systems-engineering", cta: "Explore Engineering" },
   { heading: "Extend Capability", body: "CRT extends capability into organizations, industries, and communities through talent development, project experience, professional growth, and technical contribution.", href: "/talent", cta: "Explore Talent" },
 ];
 const principles = [
   ["Capability Is Built Through Practice", "Technical capability is developed through repetition, implementation, correction, review, and delivery. Exposure alone is not enough."],
   ["Systems Thinking Matters", "Technology should be understood as systems, relationships, workflows, and outcomes—not merely tools and code."],
   ["Implementation Creates Understanding", "People understand technology more deeply when they build, test, improve, and deliver real solutions."],
-  ["Engineering Requires Discipline", "Quality systems are rarely produced by talent alone. They are produced through discipline, structure, review, and continuous improvement."],
+  ["Engineering Requires Discipline", "We test what each person should be able to do and what should stay private. An instructor can record attendance without needing access to a student’s payment history."],
   ["Capability Creates Value", "The purpose of capability is not knowledge accumulation. The purpose of capability is creating value for people, organizations, and society."],
 ] as const;
 const practice = [
@@ -44,13 +44,13 @@ const members = [
     body: "Toluwalope sets the direction for CRT’s engineering projects, training programmes and long-term growth."
   },
   {
-    name: "Martins Olumide Adeyeni", initials: "MA",
+    name: "Martins Olumide Adeyeni (Marthado)", initials: "MA",
     role: "Technology & Operations Manager", secondary: "Training Instructor",
     body: "Martins coordinates CRT’s technology and day-to-day operations. He also guides students through practical assignments and project work.",
     photo: "/team/martins-olumide-adeyeni.webp"
   },
   {
-    name: "Segun Michael Adeleke", initials: "SA",
+    name: "Segun Michael Adeleke (Shege)", initials: "SA",
     photo: "/team/segun-michael-adeleke.jpeg",
     role: "Project Lead", secondary: "Training Instructor",
     body: "Segun leads project delivery and teaches students how to plan, build and test software."

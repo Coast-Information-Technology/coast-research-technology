@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: { images: [shareImage("/media/social/projects.png")] },
   
   title: "Engineering Projects & Case Studies | Coast Research Technology",
-  description: "Explore CRT engineering projects: intelligent platforms, automated lending, business websites, integrated systems, and applied technical work.",
+  description: "Explore CRT projects across Nigeria and the United Kingdom, including property platforms, education services and lending systems.",
   robots: { index: true, follow: true },
 };
 
@@ -20,7 +20,7 @@ export default function ProjectsPage({searchParams}:{searchParams?:{category?:st
         <div className="mx-auto grid max-w-7xl items-center gap-6 lg:grid-cols-2"><div>
           <p className="text-sm font-bold uppercase tracking-widest text-purple-200">Our engineering portfolio</p>
           <h1 className="mt-5 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">Different Challenges. Real Technology Solutions.</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">Every project begins with a need. From intelligent property sourcing and digital education to automated financial operations and practical business websites, explore the technology CRT engineers and the problems it helps solve.</p>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">Explore our work for organisations across Nigeria and the United Kingdom, from helping people find property to helping lenders track repayments. See what each project set out to solve and how the system works.</p>
           </div><Image src="/media/projects/crt-projects-hero-engineering.webp" width={1200} height={800} sizes="(min-width: 1024px) 544px, 90vw" alt="Engineers collaborate on connected software and cloud systems." className="mx-auto mt-6 h-auto w-full max-w-lg rounded-xl" />
         </div>
       </section>

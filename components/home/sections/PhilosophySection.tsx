@@ -10,7 +10,7 @@ export default function PhilosophySection() {
           </div>
               <div className="space-y-4 text-lg leading-relaxed text-slate-800">
                 <p>When a customer pays and an order still says “unpaid”, the problem could be in the application, the payment service or the records connecting them.</p>
-                <p>Someone has to trace what happened, fix the cause and check that the customer gets the right outcome.</p>
+                <p>We trace the payment before asking the customer to pay again. We also ask who can see the transaction. A support agent may need to confirm payment without seeing the customer’s bank details.</p>
                 <p className="font-semibold">That is the kind of judgement we teach and the standard we bring to client work.</p>
                 <div className="pt-5"><Action href="/about">Learn About CRT</Action></div>
               </div>

@@ -6,7 +6,7 @@ export const capabilities = [
   },
   {
     title: "Demonstrate Capability",
-    description: "CRT independently designs, builds, maintains, and improves technology systems for businesses and organizations.\n\nOur engineering work is carried out to solve real problems, improve operations, and deliver reliable solutions. It is a core part of what CRT does—not simply an extension of student training.\n\nOur engineering experience also helps inform the practical standards we teach, while training remains a distinct activity focused on developing people.",
+    description: "CRT independently designs, builds, maintains, and improves technology systems for businesses and organizations across Nigeria and the United Kingdom.\n\nWe take security as seriously as functionality. We design safeguards around the risks of each task so people can work easily while sensitive information and actions stay protected.\n\nOur engineering experience also helps inform the practical standards we teach, while training remains a distinct activity focused on developing people.",
     label: "Explore Systems Engineering", href: "/systems-engineering", number: "02",
   },
   {
@@ -38,4 +38,3 @@ export const verification = [
   ["QR Verification", "/verification"],
   ["Capability Verification", "/verification"],
 ] as const;
-

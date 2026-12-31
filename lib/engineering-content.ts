@@ -17,7 +17,7 @@ export const guides:Record<string,{heading:string;scenario:string;steps:string[]
     "steps": [
       "Book a place|Show open sessions and check capacity before confirming a booking.",
       "Manage payments|Let customers choose an agreed plan and view their payment history.",
-      "Run the class|Give instructors a class list and attendance tools while administrators monitor bookings."
+      "Run the class|Let instructors mark attendance from a class list while keeping payment records private."
     ],
     "faq": "Can we launch one part first?",
     "answer": "Yes. We can map the complete journey, agree on a first release such as registration and booking, and add other features in stages.",
@@ -28,7 +28,7 @@ export const guides:Record<string,{heading:string;scenario:string;steps:string[]
     "scenario": "A field officer moves between sites with patchy coverage. The office needs a reliable account of each visit without asking the officer to retype notes.",
     "steps": [
       "Plan the visit|Show assigned work, directions and the information needed at each stop.",
-      "Capture the result|Record notes or photographs and clearly mark work waiting to sync.",
+      "Capture the result|Protect saved notes and photos on the device. Let officers unlock the app once to resume a visit without losing work.",
       "Update the office|Send outstanding records when service returns and flag conflicting changes for review."
     ],
     "faq": "Do we need both Android and iOS at launch?",
@@ -111,7 +111,7 @@ export const guides:Record<string,{heading:string;scenario:string;steps:string[]
     "heading": "Connect each payment to the right order",
     "scenario": "A distributor records orders and payments in separate spreadsheets. When a customer pays in instalments, staff need to know which orders still have an outstanding balance.",
     "steps": [
-      "Identify each record|Give each customer, order and payment a distinct reference.",
+      "Identify each record|Give each customer, order and payment a distinct reference. Let staff check balances without exposing bank details.",
       "Connect the records|Allow several payments against one order and check for duplicate entries.",
       "Test the reports|Compare the calculated balances with known examples, including refunds and partial payments."
     ],
