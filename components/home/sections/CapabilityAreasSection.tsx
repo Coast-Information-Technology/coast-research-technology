@@ -24,7 +24,7 @@ export default function CapabilityAreasSection() {
           <article key={item.name} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-purple-400 hover:bg-purple-50/40">
             <h3 className="text-lg font-semibold text-slate-950">{item.name}</h3>
             <p className="mt-3 flex-1 text-sm leading-7 text-slate-700">{item.description}</p>
-            <Link href={"/training/"+item.slug} aria-label={"Explore "+item.name} className="mt-5 inline-block text-sm font-semibold text-purple-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600">Explore programme <span aria-hidden="true">→</span></Link>
+            <Link href={"/training/"+item.slug} className="mt-5 inline-block text-sm font-semibold text-purple-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-600">Explore {item.name} <span aria-hidden="true">→</span></Link>
           </article>
         ))}
       </div>

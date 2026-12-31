@@ -1,3 +1,4 @@
+import OfflineSupport from "./OfflineSupport";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -9,6 +10,9 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://coastresearchtechnology.com"),
   applicationName: "Coast Research Technology",
+  manifest: "/manifest.webmanifest",
+  icons: { apple: "/crt-180.png" },
+  appleWebApp: { capable: true, title: "CRT" },
   title: {
     default: "Coast Research Technology | Systems Built. Capability Developed.",
     template: "%s",
@@ -54,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar />
         {children}
         <Footer />
+        <OfflineSupport />
       </body>
     </html>
   );

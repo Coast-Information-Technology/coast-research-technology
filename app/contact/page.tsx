@@ -12,7 +12,7 @@ import Enquiry from "./Enquiry";
 export const metadata = {
   alternates: {canonical:"/contact"},
   description:"Contact CRT in Ibadan about training, technology projects, recruitment or verification. Request a weekday office visit.",
-  openGraph: { images: [shareImage("/media/social/contact.png")] },
+  openGraph: { url:"/contact",  images: [shareImage("/media/social/contact.png")] },
   title: "Contact CRT | Training, projects and appointments"};
 
 const topics = [
@@ -99,4 +99,3 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
     </main>
   );
 }
-

@@ -98,8 +98,8 @@ export function createCapabilityAnimation(
     ][i];
 
     // Smooth translucent metallic surface: an original kinetic sculpture, rather than a dashboard.
-    const nu = w < 480 ? 40 : 48,
-      nv = i === 1 ? 12 : w < 480 ? 16 : 20,
+    const nu = drawCost > 16 ? 32 : w < 480 ? 40 : 48,
+      nv = drawCost > 16 ? 12 : i === 1 ? 12 : w < 480 ? 16 : 20,
       vmax = i === 2 ? Math.PI : TAU;
     const faces: { p: Vector[]; z: number; col: number[] }[] = [];
     const base = i === 1 ? [101, 54, 161] : i === 2 ? [137, 49, 147] : [104, 34, 148];
@@ -236,7 +236,7 @@ export function createCapabilityAnimation(
     // Keep the sculpture smooth without monopolizing slower laptops' CPUs.
     if (drawCost > 12) desktopInterval = 1000 / 24;
     else if (drawCost < 8) desktopInterval = 1000 / 30;
-    const target = w < 480 ? 1000 / 30 : desktopInterval;
+    const target = Math.max(desktopInterval, Math.min(100, drawCost * 2.5));
     const dt = last ? now - last : target;
     if (dt >= target - 1) {
       last = now;
@@ -261,6 +261,7 @@ export function createCapabilityAnimation(
   }
   function resize() {
     const bounds = panel.getBoundingClientRect();
+    if (w === bounds.width && h === bounds.height) return;
     w = bounds.width;
     h = bounds.height;
     // Lower the canvas pixel budget on high-DPI phones without shrinking it visually.
@@ -292,7 +293,7 @@ export function createCapabilityAnimation(
     ([entry]) => {
       // A sliver of the panel below the mobile fold should not run a full animation.
       visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
-      if (entry.isIntersecting) render();
+      if (entry.isIntersecting && !drawCost) render();
       schedule();
     },
     { threshold: [0, 0.5] }

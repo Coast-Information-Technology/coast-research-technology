@@ -2,7 +2,7 @@ import PolicyPage from "@/components/PolicyPage";
 import {shareImage} from "@/lib/share-image";
 const title="Website terms";
 const lead="Use this website to explore CRT’s work, compare programmes and request help from our team.";
-export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/terms"},openGraph:{images:[shareImage("/media/social/home.png")]}};
+export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/terms"},openGraph: { url:"/terms", images:[shareImage("/media/social/home.png")]}};
 const sections=[
   [
     "Enquiries and appointments",

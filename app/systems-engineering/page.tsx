@@ -7,7 +7,7 @@ import { EngineeringCTA, ServiceCards } from "@/components/EngineeringUI";
 import { projects } from "@/lib/projects-data";
 
 export const metadata = {
-  openGraph: { images: [shareImage("/media/social/engineering.png")] },
+  openGraph: { url:"/systems-engineering",  images: [shareImage("/media/social/engineering.png")] },
   
   title: "Software Development & Systems Engineering in Ibadan | CRT",
   description:

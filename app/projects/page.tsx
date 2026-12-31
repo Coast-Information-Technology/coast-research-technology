@@ -6,7 +6,7 @@ import ProjectsExplorer from "@/components/projects/ProjectsExplorer";
 
 export const metadata: Metadata = {
   alternates: {canonical:"/projects"},
-  openGraph: { images: [shareImage("/media/social/projects.png")] },
+  openGraph: { url:"/projects",  images: [shareImage("/media/social/projects.png")] },
   
   title: "Engineering Projects & Case Studies | Coast Research Technology",
   description: "Explore CRT projects across Nigeria and the United Kingdom, including property platforms, education services and lending systems.",

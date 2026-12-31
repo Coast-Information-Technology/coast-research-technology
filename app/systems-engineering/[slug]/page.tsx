@@ -22,8 +22,7 @@ export function generateMetadata({ params }: Props) {
   const title = s.title + " in Nigeria and the United Kingdom | CRT";
   const url = servicePath(s.slug);
   const description =
-    s.short +
-    " Explore how CRT works, what affects pricing and how to discuss your project.";
+    s.short + " CRT serves organisations in Nigeria and the UK.";
   const socialCard = ["ai-solutions", "api-development-integration", "business-automation", "business-systems", "cloud-infrastructure-deployment", "database-design", "enterprise-software-development", "mobile-app-development", "software-maintenance", "ussd-application-development", "web-application-development", "website-development"].includes(s.slug) ? "service-" + s.slug : "engineering";
   return {
     title,

@@ -1,3 +1,4 @@
+import CourseSchema from "@/components/CourseSchema";
 import PracticeExample from "@/components/PracticeExample";
 import {shareImage} from "@/lib/share-image";
 // app/training/[slug]/page.tsx
@@ -39,7 +40,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!program)
     return { title: "Program Not Found | CRT", robots: { index: false } };
   const url = `${base}/training/${program.slug}`;
-  const description = `${program.title} training at Coast Research Technology, Ibadan. Learn through systems thinking, real projects, technical reviews, and practical implementation.`;
+  const description = `${program.title} training in Ibadan. ${guides[program.slug].lead.split(". ")[0].replace(/\.$/, "")}.`;
   const socialCard = ["cyber-security", "data-analytics", "data-science-ai", "database-administration", "mobile-development", "software-development"].includes(program.slug) ? "training-" + program.slug : "training";
   return {
     title: `${program.title} Training in Ibadan | CRT`,
@@ -199,6 +200,7 @@ export default function ProgramPage({ params }: Props) {
   ];
   return (
     <main id="main-content" className="bg-white pt-20 text-slate-900">
+      <CourseSchema name={title} description={g.lead} path={"/training/"+slug} months={7}/>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -2,7 +2,7 @@ import PolicyPage from "@/components/PolicyPage";
 import {shareImage} from "@/lib/share-image";
 const title="Training terms";
 const lead="What to expect when applying for and attending a CRT programme in Ibadan.";
-export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/training/terms"},openGraph:{images:[shareImage("/media/social/home.png")]}};
+export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/training/terms"},openGraph: { url:"/training/terms", images:[shareImage("/media/social/home.png")]}};
 const sections=[
   [
     "Before you enrol",

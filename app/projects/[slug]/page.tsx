@@ -12,8 +12,15 @@ export function generateStaticParams(){return projects.map(({slug})=>({slug}));}
 export function generateMetadata({params}:PageProps): Metadata {
   const project=projectBySlug(params.slug);
   if(!project)return {title:"Project Not Found | Coast Research Technology",robots:{index:false}};
+  const summaries: Record<string,string> = {
+    asancha:"Explore how Asancha connects UK property owners, agents and investors through property search, matching, verification and reviews.",
+    "techedu-solution":"See how CRT brought career guidance, CV creation, bookings, classroom attendance and payments together for TechEdu Solution.",
+    sharpcredit:"Explore SharpCredit’s USSD lending system, from loan applications and disbursement to repayment tracking and reconciliation.",
+    coastlink24:"See how CoastLink24 connects lenders with payroll data, repayment mandates, reconciliation and reporting."
+  };
+  const description=summaries[project.slug] || project.summary;
   const socialCard = ["asancha", "coast-infrastructure-systems", "coastlink24", "conceptual-integrated-consulting", "hysync-global", "noornest-cleaning", "sharpcredit", "sparkling-wave", "techedu-solution"].includes(project.slug) ? "project-" + project.slug : "projects";
-  return {alternates:{canonical:"/projects/"+project.slug},title:`${project.name} — ${project.relationship==="student"?"Student Project":"Engineering Case Study"} | Coast Research Technology`,description:project.summary,openGraph: { images: [shareImage(project.relationship === "student" ? `/media/projects/${project.slug}.webp` : `/media/social/${socialCard}.png`)], title:`${project.name} | Coast Research Technology`,description:project.summary,type:"article"}};
+  return {alternates:{canonical:"/projects/"+project.slug},title:`${project.name} — ${project.relationship==="student"?"Student Project":"Engineering Case Study"} | Coast Research Technology`,description,openGraph: { url:"/projects/"+project.slug, images: [shareImage(project.relationship === "student" ? `/media/projects/${project.slug}.webp` : `/media/social/${socialCard}.png`)], title:`${project.name} | Coast Research Technology`,description,type:"article"}};
 }
 export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);
@@ -23,6 +30,12 @@ export default function ProjectDetailPage({params}:PageProps){
   const related=projects.filter(item=>item.slug!==project.slug && (item.industry===project.industry || item.relationship===project.relationship)).slice(0,3);
   return (
     <main id="main-content" className="bg-white text-slate-950">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
+        "@context":"https://schema.org","@type":"BreadcrumbList",
+        itemListElement:[["Home","/"],["Projects","/projects"],[project.name,"/projects/"+project.slug]].map(([name,path],i)=>({
+          "@type":"ListItem",name,position:i+1,item:"https://coastresearchtechnology.com"+path
+        }))
+      }).replace(/</g,"\\u003c")}}/>
       <section className="bg-slate-950 px-6 py-16 text-white lg:px-8">
         <div className="mx-auto max-w-6xl">
           <Link href="/projects" className="text-sm font-semibold text-purple-200 hover:underline">← All projects</Link>

@@ -4,7 +4,7 @@ import {Compass} from "lucide-react";
 import Enquiry from "@/app/contact/Enquiry";
 
 export const metadata={
-  openGraph: { images: [shareImage("/media/social/pathfinder.png")] },
+  openGraph: { url:"/training/pathfinder",  images: [shareImage("/media/social/pathfinder.png")] },
   
   title:"CRT PathFinder | Technology Programme Guidance in Ibadan",
   description:"Explore your interests and get personal guidance from CRT admissions on choosing a technology programme.",

@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Coast Research Technology",
+  "short_name": "CRT",
+  "description": "Explore CRT systems engineering, practical training, projects and talent.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#500480",
+  "icons": [
+    {"src": "/crt-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/crt-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/crt-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

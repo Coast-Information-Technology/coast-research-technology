@@ -2,7 +2,7 @@ import PolicyPage from "@/components/PolicyPage";
 import {shareImage} from "@/lib/share-image";
 const title="Payments and refunds";
 const lead="Confirm the programme, total tuition and payment dates with CRT admissions before you pay.";
-export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/training/payments"},openGraph:{images:[shareImage("/media/social/home.png")]}};
+export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/training/payments"},openGraph: { url:"/training/payments", images:[shareImage("/media/social/home.png")]}};
 const sections=[
   [
     "Professional programmes",

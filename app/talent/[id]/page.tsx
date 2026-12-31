@@ -7,6 +7,7 @@ export function generateMetadata({params}:{params:{id:string}}){
   const person=findPerson(params.id);
   return {title:person ? person.name+" | CRT Talent" : "Talent profile | CRT",
     description:person ? person.role+" · "+person.project : undefined,
+    openGraph:{url:"/talent/"+params.id,images:["/media/social/talent.png"]},
     alternates:{canonical:"/talent/"+params.id},robots:{index:false}};
 }
 export function generateStaticParams(){return people.map(({id})=>({id}));}
