@@ -133,7 +133,7 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
       <label className="block font-semibold">{engineering?"What problem should the system solve?":"Your message"}
         <textarea name="Message" required rows={4} maxLength={800} className={input} placeholder={engineering?"Who will use it? What do they do today? What should change?":"Tell us how we can help."}/>
       </label>
-      <p className="text-sm leading-6">Read how CRT uses your details in our <Link className="font-semibold underline" href="/privacy" target="_blank" rel="noopener">privacy notice (opens in a new tab)</Link>.</p>
+      <p className="text-sm leading-6">Read how CRT uses your details in our <Link className="font-semibold underline" href="/privacy" target="_blank" rel="noopener">privacy notice</Link>.</p>
       <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" name="consent" required/>CRT may contact me about this enquiry.</label>
       <button disabled={state==="sending"} className="rounded-lg bg-purple-800 px-6 py-3 font-semibold text-white hover:bg-purple-950 disabled:opacity-60">{state==="sending"?"Sending…":topic==="introduction"?"Request an introduction":topic==="appointment"?"Request appointment":"Send enquiry"}</button>
       {state==="failed"&&<p role="alert">We couldn’t confirm your submission. Check the fields and your connection, or <a className="underline" href="#contact-options">contact CRT directly</a>.</p>}
