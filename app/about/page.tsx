@@ -68,13 +68,11 @@ function Heading({ eyebrow, children }: { eyebrow: string; children: React.React
 export default function AboutPage() {
   return <main id="main-content" tabIndex={-1} className="bg-white text-slate-900">
     <section className="bg-slate-950 px-6 pb-24 pt-40 text-white lg:px-8">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.5fr_1fr]"><div>
+      <div className="mx-auto grid max-w-7xl items-center gap-x-10 lg:grid-cols-[1.5fr_1fr]"><div className="min-w-0 lg:self-end">
         <p className="text-xs font-bold uppercase tracking-[.25em] text-purple-200">ABOUT COAST RESEARCH TECHNOLOGY</p>
         <h1 className="mt-6 max-w-5xl text-4xl font-semibold tracking-tight md:text-6xl">A Systems Engineering Company Built To Develop Capability.</h1>
-        <p className="mt-7 max-w-3xl text-lg leading-relaxed text-slate-200">Coast Research Technology develops people, systems, and technical capability through structured learning, engineering practice, implementation, project work, and real-world problem solving.</p>
-        <div className="mt-9 flex flex-wrap gap-4"><Link href="/training" className="rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100">Explore Training →</Link><Link href="/systems-engineering" className="rounded-md border border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10">Explore Systems Engineering →</Link></div>
-        </div>
-        <svg viewBox="0 0 400 300" aria-hidden="true" className="mx-auto w-full max-w-[390px] text-purple-300" fill="none" stroke="currentColor" strokeWidth="2">
+      </div>
+      <svg viewBox="0 0 400 300" aria-hidden="true" className="mx-auto w-full mt-6 max-w-[320px] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-0 lg:max-w-[390px] text-purple-300" fill="none" stroke="currentColor" strokeWidth="2">
           {[0,1,2].map(i=><g key={i} transform={"translate(0 "+(i*59)+")"}>
             <g className="motion-safe:animate-pulse" style={{animationDelay:i*0.5+"s",animationIterationCount:2}}>
               <path d="M34 92 200 15 366 92 200 169Z" fill="#301453" fillOpacity=".85"/>
@@ -83,6 +81,11 @@ export default function AboutPage() {
             </g>
           </g>)}
         </svg>
+      <div className="min-w-0 lg:self-start">
+        <p className="mt-7 max-w-3xl text-lg leading-relaxed text-slate-200">Coast Research Technology develops people, systems, and technical capability through structured learning, engineering practice, implementation, project work, and real-world problem solving.</p>
+        <div className="mt-9 flex flex-wrap gap-4"><Link href="/training" className="rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100">Explore Training →</Link><Link href="/systems-engineering" className="rounded-md border border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10">Explore Systems Engineering →</Link></div>
+        </div>
+        
       </div>
     </section>
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">

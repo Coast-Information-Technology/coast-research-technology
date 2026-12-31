@@ -76,7 +76,7 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
             <a href="mailto:hello@coastresearchtechnology.com">hello@coastresearchtechnology.com</a>
           </div>
         </section>
-        <section id="appointments" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-9">
+        <section id="appointments" className="min-w-0 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-3 sm:p-5 md:p-9">
           <h2 className="mb-4 text-3xl font-semibold">Request an appointment</h2>
           <p className="mb-5">Tell us why you would like to visit. We’ll email you to confirm, decline or suggest another time. Please wait for confirmation before travelling.</p>
           <Enquiry key={programme} preset={programme?"Admissions discussion — "+programme:undefined} topic="appointment" title="Appointment request"/>

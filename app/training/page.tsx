@@ -71,6 +71,7 @@ const admissions = [
   ["Activate your account","Keep your code safe. Admissions will guide you while online activation is paused."]
 ] as const;
 const faqs = [
+  ["Can I complete my IT or SIWES placement at CRT?", <>Yes. University and polytechnic students can complete their placement through supervised, in-person training in Ibadan. You’ll work on assignments and a practical project. The three-month programme costs ₦200,000. <Link className="font-semibold text-purple-800 underline underline-offset-4" href="/training/it-siwes">See IT/SIWES requirements and how to apply</Link>.</>],
   ["Is training online or physical?", "CRT's established format is physical, instructor-led and hands-on training in Ibadan."],
   ["Do I need a laptop?", "Yes. A personal laptop is required for the practical programmes."],
   ["Do I need previous experience?", "Beginners can start with a Professional Programme. For a three-month accelerator, you must first complete a practical task independently and explain your approach. If you need more time on the foundations, we’ll recommend a longer programme."],

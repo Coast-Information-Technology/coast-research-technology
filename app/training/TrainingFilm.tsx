@@ -1,20 +1,14 @@
-import MediaFilm, { type Film } from "@/components/MediaFilm";
+import MediaFilm from "@/components/MediaFilm";
+import { videos, watchPath } from "@/lib/videos";
 
 type Scene = "hero" | "lesson" | "room";
-const films: Partial<Record<Scene, Film>> = {
-  room: {
-    ratio: "848 / 384",
-    src: "/media/training/crt-classroom-walkthrough.mp4",
-    poster: "/media/training/crt-classroom-walkthrough-poster.webp",
-    label: "A walkthrough of the CRT classroom",
-  },
-};
-
-export default function TrainingFilm({ scene }: { scene: Scene }) {
-  // The room tour stands in for the hero film until teaching footage is available.
-  const film = films[scene] ?? (scene === "hero" ? films.room : undefined);
-  return film ? <figure className="mx-auto max-w-3xl">
-    <MediaFilm film={film} />
-    {film===films.room && <figcaption className="text-center text-sm font-medium">Inside our Ibadan classroom · 7-second tour</figcaption>}
-  </figure> : null;
+export default function TrainingFilm({scene}: {scene: Scene}) {
+  const v = videos.find(item => item.slug === "crt-classroom");
+  if (!v || scene === "lesson") return null;
+  return <figure className="mx-auto max-w-3xl">
+    <MediaFilm film={{src:v.src,poster:v.poster,label:v.name,ratio:v.width+" / "+v.height}}/>
+    <figcaption className="text-center text-sm font-medium">Inside our Ibadan classroom · {v.seconds}-second tour{" "}
+      <a href={watchPath(v)} className="inline-block underline underline-offset-4">View video details</a>
+    </figcaption>
+  </figure>;
 }
