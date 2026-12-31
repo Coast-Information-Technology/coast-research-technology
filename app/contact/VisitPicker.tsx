@@ -1,0 +1,52 @@
+"use client";
+import { useEffect, useState } from "react";
+import {localDay,slotOptions} from "@/lib/visits";
+
+const short=new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+const long=new Intl.DateTimeFormat("en-GB",{dateStyle:"full",timeZone:"UTC"});
+
+export default function VisitPicker(){
+  const [now,setNow]=useState(0);
+  const [week,setWeek]=useState(0);
+  const [date,setDate]=useState("");
+  const [time,setTime]=useState("");
+  useEffect(()=>{
+    const tick=()=>setNow(Date.now());
+    tick();
+    const interval=setInterval(tick,30000);
+    window.addEventListener("focus",tick);
+    return ()=>{clearInterval(interval); window.removeEventListener("focus",tick)};
+  },[]);
+  const days=Array.from({length:7},(_,i)=>localDay(now+(week*7+i)*86400000));
+  const options=slotOptions(date,now);
+  function choose(day:string){setDate(day);setTime("")}
+  return <fieldset className="min-w-0 rounded-xl border border-purple-200 bg-purple-50 p-4 sm:p-6">
+    <legend className="px-2 text-lg font-semibold">Choose a preferred visit time</legend>
+    <p className="text-sm leading-6">Times are in Ibadan local time (WAT). Public holidays are excluded. CRT checks availability before confirming your visit.</p>
+    {now>0 && <>
+      <div className="my-4 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" disabled={!week} onClick={()=>{setWeek(week-1);choose("")}} className="min-h-11 rounded-lg border border-purple-300 px-3 text-sm font-semibold disabled:opacity-50">← Earlier</button>
+        <span aria-live="polite" className="text-sm font-semibold">{short.format(Date.parse(days[0]))} – {short.format(Date.parse(days[6]))}</span>
+        <button type="button" onClick={()=>{setWeek(week+1);choose("")}} className="min-h-11 rounded-lg border border-purple-300 px-3 text-sm font-semibold">Later →</button>
+      </div>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+        {days.map(day=>{
+          const available=slotOptions(day,now).length>0;
+          return <label key={day} className="relative min-w-0">
+            <input className="peer sr-only" type="radio" name="Visit date" value={day} required disabled={!available} checked={available&&day===date} onChange={()=>choose(day)}/>
+            <span className="flex min-h-16 cursor-pointer flex-col items-center justify-center rounded-lg border border-slate-300 bg-white px-1 text-center text-sm font-semibold text-slate-950 peer-checked:border-purple-800 peer-checked:bg-purple-800 peer-checked:text-white peer-disabled:cursor-default peer-disabled:opacity-60 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-purple-600">
+              {short.format(Date.parse(day))}<span className="text-xs font-normal">{!available?"Closed":day===date?"Selected":"Request"}</span>
+            </span>
+          </label>
+        })}
+      </div>
+    </>}
+    <label className="mt-5 block font-semibold">Preferred time (WAT)
+      <select className="mt-2 block min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-950" name="Visit time (WAT)" value={options.includes(time)?time:""} required onChange={e=>setTime(e.target.value)}>
+        <option value="">{options.length?"Select a time":"Select a date first"}</option>
+        {options.map(t=><option key={t} value={t}>{t}</option>)}
+      </select>
+    </label>
+    <p role="status" className="mt-3 text-sm">{options.includes(time)?long.format(Date.parse(date))+" at "+time+" WAT · Subject to confirmation":date&&!options.length?"This day has no remaining times. Choose a later day.":""}</p>
+  </fieldset>
+}

@@ -1,3 +1,5 @@
+import PracticeExample from "@/components/PracticeExample";
+import {shareImage} from "@/lib/share-image";
 // app/training/[slug]/page.tsx
 // Shared public diploma guide. Only public capability summaries are rendered.
 import WorkExample from "@/components/WorkExample";
@@ -43,14 +45,13 @@ export function generateMetadata({ params }: Props): Metadata {
     title: `${program.title} Training in Ibadan | CRT`,
     description,
     alternates: { canonical: url },
-    openGraph: { images: [`/media/social/${socialCard}.png`], 
+    openGraph: { images: [shareImage(`/media/social/${socialCard}.png`)], 
       title: `${program.title} | Coast Research Technology`,
       description,
       url,
       type: "website",
     },
-    // Editorial QA still required before production publication.
-    robots: { index: false, follow: true },
+    robots: { index: true, follow: true },
   };
 }
 const icons: Record<string, typeof Code2> = {
@@ -120,6 +121,7 @@ function Tuition({
             </div>
           </dl>
         )}
+        <Link href="/training/payments" className="mt-4 inline-block text-sm font-semibold underline">Payments and refunds</Link>
       </div>
       <div className="p-6">
         <dl className="space-y-3 text-sm">
@@ -407,6 +409,7 @@ export default function ProgramPage({ params }: Props) {
             </h2>
             <h3 className="font-semibold text-slate-950">Portfolio evidence</h3>
             <p>{g.evidence}</p>
+            <PracticeExample slug={slug} />
             <h3 className="mt-6 font-semibold text-slate-950">
               Examples of work you could produce
             </h3>
@@ -477,7 +480,7 @@ export default function ProgramPage({ params }: Props) {
               ],
               [
                 "Activate your account",
-                "After payment confirmation, use your CRT code to access your student dashboard.",
+                "Keep your code safe after payment. Admissions will guide you while online activation is paused.",
               ],
             ].map(([h, d], i) => (
               <li key={h}>

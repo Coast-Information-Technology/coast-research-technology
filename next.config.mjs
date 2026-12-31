@@ -1,6 +1,13 @@
 // next.config.mjs
 /** @type {import('next').NextConfig} */
+// Freeze the public asset origin at build time for both static and dynamic routes.
+const deployment = process.env.DEPLOY_PRIME_URL || process.env.URL || "";
+const preview = /^https:\/\/(?:[a-z0-9-]+--)?crt-public\.netlify\.app\/?$/i.test(deployment);
 const nextConfig = {
+  env: {
+    CRT_MEDIA_ORIGIN: preview ? new URL(deployment).origin :
+      process.env.NETLIFY && !process.env.URL ? "https://crt-public.netlify.app" : "https://coastresearchtechnology.com",
+  },
   async redirects() {
     return [
       { source: '/projects/crt-web-application', destination: '/projects/coast-infrastructure-systems', permanent: true },

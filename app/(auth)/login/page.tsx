@@ -83,9 +83,9 @@ const LoginPage: React.FC = () => {
             </p>
           </div>
 
-          {/* Email */}
+          <label htmlFor="email" className="block font-semibold">Email address</label>
           <Input
-            id="email" disabled={!loginEnabled}
+            id="email" autoComplete="email" disabled={!loginEnabled}
             placeholder="Please enter your email"
             className="bg-gray-100 rounded-[15px] px-6 py-8 border-0 font-semibold text-slate-900"
             type="email"
@@ -93,7 +93,7 @@ const LoginPage: React.FC = () => {
             onChange={(e) => setEmail(e.target.value)}
           />
 
-          {/* Password Input */}
+          <label htmlFor="password" className="block font-semibold">Password</label>
           <div className="relative">
             <Input
               id="password" disabled={!loginEnabled}
@@ -105,19 +105,10 @@ const LoginPage: React.FC = () => {
               placeholder="Please enter your password"
               className="bg-gray-100 rounded-[15px] px-6 py-8 border-0 font-semibold text-slate-900"
             />
-            {!loginEnabled ? null : showPassword ? (
-              <Eye
-                size={22}
-                onClick={() => setShowPassword(!showPassword)}
-                className="cursor-pointer absolute right-4 top-1/2 transform -translate-y-1/2"
-              />
-            ) : (
-              <TbEyeClosed
-                size={22}
-                onClick={() => setShowPassword(!showPassword)}
-                className="cursor-pointer absolute right-4 top-1/2 transform -translate-y-1/2"
-              />
-            )}
+            {loginEnabled && <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 p-2"
+              aria-label={showPassword?"Hide password":"Show password"} onClick={()=>setShowPassword(!showPassword)}>
+              {showPassword?<Eye size={22} />:<TbEyeClosed size={22} />}
+            </button>}
           </div>
 
           {errors.general && <p className="text-red-500">{errors.general}</p>}
@@ -137,7 +128,7 @@ const LoginPage: React.FC = () => {
               href="/forgot-password"
               className="text-[#800080] dark:text-purple-300 font-bold underline"
             >
-              Recover password
+              Password recovery information
             </Link>
           </p>
         </form>

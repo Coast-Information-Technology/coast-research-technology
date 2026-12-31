@@ -1,7 +1,10 @@
+import {shareImage} from "@/lib/share-image";
 import Directory from "./Directory";
 
 export const metadata = {
-  openGraph: { images: ["/media/social/talent.png"] },
+  alternates: {canonical:"/talent"},
+  description:"Explore technical profiles, skills and projects from CRT and request an introduction.",
+  openGraph: { images: [shareImage("/media/social/talent.png")] },
   title:"Find technical talent | CRT", robots:{index:false}};
 
 export default function Page() {

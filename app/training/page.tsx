@@ -1,3 +1,4 @@
+import {shareImage} from "@/lib/share-image";
 import WorkExample from "@/components/WorkExample";
 import ProjectMedia from "@/components/projects/ProjectMedia";
 import ProgrammeTabs from "./ProgrammeTabs";
@@ -12,14 +13,13 @@ export const metadata: Metadata = {
   title: "Software Engineering & Tech Training in Ibadan | CRT",
   description: "Develop practical systems capability at Coast Research Technology, Ibadan. Explore software development, cybersecurity, data analytics, AI, database and mobile training.",
   alternates: { canonical: "https://coastresearchtechnology.com/training" },
-  openGraph: { images: ["/media/social/training.png"], 
+  openGraph: { images: [shareImage("/media/social/training.png")], 
     title: "Technology Training in Ibadan | Coast Research Technology",
     description: "Learn to work in tech—or build your own systems. Practice-led training, projects and technical reviews at CRT in Ibadan.",
     url: "https://coastresearchtechnology.com/training",
     type: "website"
   },
-  // The hub is a content reconstruction currently being reviewed in staging.
-  robots: { index: false, follow: true }
+  robots: { index: true, follow: true }
 };
 
 const differentiators = [
@@ -68,14 +68,14 @@ const summaries:Record<string,string>={
 const admissions = [
   ["Visit CRT","Discuss your goals and apply at our Ibadan office."],
   ["Make payment","Once admitted, pay the agreed amount."],
-  ["Activate your account","After payment confirmation, use your CRT code online."]
+  ["Activate your account","Keep your code safe. Admissions will guide you while online activation is paused."]
 ] as const;
 const faqs = [
   ["Is training online or physical?", "CRT's established format is physical, instructor-led and hands-on training in Ibadan."],
   ["Do I need a laptop?", "Yes. A personal laptop is required for the practical programmes."],
   ["Do I need previous experience?", "Beginners can start with a Professional Programme. For a three-month accelerator, you must first complete a practical task independently and explain your approach. If you need more time on the foundations, we’ll recommend a longer programme."],
   ["How long do programmes last?", "Professional programmes run for seven months. Accelerator programmes run for three months."],
-  ["Can I pay in instalments?", "Available instalment arrangements vary by programme and management's current admissions policy. Please confirm the fee and payment plan with admissions."],
+  ["Can I pay in instalments?", "Yes. For seven-month professional programmes you can pay in full or in two or three instalments. Agree on dates with admissions before paying. Ask separately about accelerators and IT/SIWES."],
   ["Will I build projects?", "Yes. Practical exercises, supervised implementation and project work are central to CRT's learning approach."],
   ["Will I receive a certificate?", "A certificate of completion is issued subject to meeting the programme's completion and institutional requirements."],
   ["Does CRT guarantee employment?", "No. CRT develops demonstrable skills for professional work and independence; employment and specific earnings are not guaranteed."],
@@ -107,13 +107,16 @@ export default function TrainingPage() {
       <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.1fr_1fr]"><div>
         <p className="text-sm font-bold uppercase tracking-[.25em] text-purple-200">Coast Research Technology Training</p>
         <h1 id="training-title" className="mt-6 max-w-5xl text-4xl font-semibold tracking-tight md:text-6xl">Learn to Work in Tech.<br/><span className="text-purple-300">Or Learn to Build Your Own.</span></h1>
-        <p className="mt-7 max-w-3xl text-xl leading-relaxed text-slate-200">CRT provides structured, implementation-driven technology training designed to develop practical technical capability, systems thinking, and real-world problem-solving skills.</p>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">Our training goes beyond learning tools and writing code. We help students understand how systems work, how solutions are structured, and how technology can be applied to solve meaningful problems.</p>
+        <p className="mt-7 max-w-3xl text-xl leading-relaxed text-slate-200">Learn in small, weekday classes in Ibadan. Practise on your laptop, get feedback from working engineers and build projects you can explain.</p>
+
         <div className="mt-9 flex flex-wrap gap-4"><Link href="#programmes" className="rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100">Explore Training Programmes →</Link><Link href="#learning-model" className="rounded-md border border-white/50 px-6 py-3 font-semibold text-white hover:bg-white/10">How We Train →</Link></div>
         </div><TrainingFilm scene="hero"/>
       </div>
     </section>
 
+    <nav className="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-2 border-b border-slate-200 px-6 py-5 text-sm font-semibold text-purple-800" aria-label="On this training page">
+      {[["programmes","Programmes"],["requirements","Requirements"],["fees","Fees and instalments"],["it-siwes","IT / SIWES"],["faqs","FAQs"],["admissions-heading","Admissions"]].map(([id,label])=><a className="inline-flex min-h-11 items-center underline underline-offset-4" href={"#"+id} key={id}>{label}</a>)}
+    </nav>
     <section className="mx-auto max-w-7xl scroll-mt-20 px-6 py-20 lg:px-8" id="why-crt" aria-labelledby="difference-title">
       <Heading id="difference-title" label="Why Train With CRT?" title="Learn from the team that builds real systems." description="At Coast Research Technology, we design, build and maintain applications for clients in Nigeria and the United Kingdom. From our base in Ibadan, we work with organisations anywhere in the world. Our instructors bring that experience into the classroom." />
       <p className="mb-6 max-w-3xl leading-7 text-slate-700">Think about a booking system. What happens if two people choose the same slot, or a payment goes through but the booking fails? You learn to ask questions like these, test your ideas and explain how your solution works.</p>
@@ -150,9 +153,9 @@ export default function TrainingPage() {
       <TrainingFilm scene="lesson"/>
       <div className="grid gap-x-12 gap-y-7 md:grid-cols-2">{learning.map(([name,description])=>
         <article key={name}><h3 className="text-xl font-semibold">{name}</h3><p className="mt-2 leading-7 text-slate-700">{description}</p></article>)}</div>
-      <aside className="mt-12 rounded-2xl border border-purple-100 bg-purple-50 p-6 md:p-9">
-        <h3 className="text-2xl font-semibold">What We Expect From You</h3>
-        <p className="mt-3 leading-7">At CRT, we take your development seriously, and we expect you to take an active role in it.</p>
+      <aside id="requirements" className="mt-12 scroll-mt-28 rounded-2xl border border-purple-100 bg-purple-50 p-6 md:p-9">
+        <h3 className="text-2xl font-semibold">Requirements and expectations</h3>
+        <p className="my-4 leading-7">Bring your own laptop and attend weekday classes in Ibadan. Beginners can join professional programmes. Accelerators require prior skills and an entry assessment.</p>
         <ul className="my-6 grid gap-4 md:grid-cols-2">{expectations.map(item=><li key={item} className="flex gap-3"><Check size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-purple-800"/>{item}</li>)}</ul>
         <p className="max-w-4xl border-t border-purple-200 pt-5 leading-7 text-slate-700">Your instructors will guide you, challenge you and support your development. Your commitment to learning and consistent practice will play an important role in your progress.</p>
       </aside>
@@ -201,6 +204,15 @@ export default function TrainingPage() {
       </ProgrammeTabs>
     </div></section>
 
+    <section id="fees" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-14 lg:px-8">
+      <p className="text-sm font-bold uppercase tracking-widest text-purple-800">Seven-month professional programmes</p>
+      <h2 className="mb-6 mt-3 text-3xl font-semibold">Tuition and instalments</h2>
+      <dl className="grid gap-4 sm:grid-cols-3">
+        {[["Full payment","₦500,000 once"],["Two instalments","₦250,000 each"],["Three instalments","₦200,000 first, then ₦150,000 twice"]].map(([label,value])=><div key={label} className="rounded-xl bg-purple-50 p-6"><dt>{label}</dt><dd className="mt-2 text-xl font-semibold text-purple-950">{value}</dd></div>)}
+      </dl>
+      <p className="my-5 leading-7">All three options total ₦500,000. Agree on payment dates with admissions. Accelerators and IT/SIWES have separate fees.</p>
+      <div className="flex flex-wrap gap-5 font-semibold text-purple-800 underline"><Link href="/training/payments">Payments and refunds</Link><Link href="/training/terms">Training terms</Link></div>
+    </section>
     <section id="opportunities" className="scroll-mt-24 bg-purple-50 px-6 py-20 lg:px-8" aria-labelledby="projects-heading"><div className="mx-auto max-w-7xl">
       <Heading id="projects-heading" label="Beyond the classroom" title="Turn Your Training Into Opportunities" description="Whether you want to work for a company, take on independent projects or build a business of your own, your work at CRT can help you show others what you can do."/>
       <div className="mb-8 grid gap-6 sm:grid-cols-2">
@@ -241,10 +253,10 @@ export default function TrainingPage() {
     </section>
 
     <section className="bg-slate-50 px-6 py-20 lg:px-8" aria-labelledby="admissions-heading"><div className="mx-auto max-w-7xl">
-      <Heading id="admissions-heading" label="Admissions & Enrolment" title="Let’s Find the Right Starting Point for You" description="You may still be exploring your options, already have a field in mind or be ready to begin. Choose the next step that best reflects where you are."/>
+      <Heading id="admissions-heading" label="Admissions & Enrolment" title="Let’s Find the Right Starting Point for You" description="Choose a programme, ask for guidance or plan your office visit."/>
       <div className="grid gap-5 md:grid-cols-2">{[
         ["I Want to Explore the Programmes","Compare subjects, practical projects and skills across each field.","Explore Training Programmes","#programmes"],
-        ["I Need Help Choosing a Programme","Answer a few questions about your interests, strengths and goals. A CRT adviser will email you programme recommendations and explain why each one may suit you.","Start CRT PathFinder","/training/pathfinder"],
+        ["I Need Help Choosing a Programme","Explore your strengths and interests with PathFinder. For a personal recommendation, contact the training team while submissions are paused.","Explore CRT PathFinder","/training/pathfinder"],
         ["I Have Questions About Training","Send our admissions team a question about fees, entry requirements, class schedules or start dates. We’ll reply by email.","Ask a Training Question","/contact?inquiry=training#start-conversation"],
         ["I’m Ready to Begin","Check that you can attend weekday classes in Ibadan and bring a laptop. Applications are completed in person.","How to Apply","#how-to-apply"]
       ].map(([title,body,label,href],i)=><article className="flex flex-col items-start rounded-2xl border border-slate-200 bg-white p-7" key={title}>

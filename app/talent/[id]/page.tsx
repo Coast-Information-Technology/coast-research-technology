@@ -3,7 +3,12 @@ import Link from "next/link";
 import {notFound} from "next/navigation";
 import {findPerson,people} from "@/lib/talent";
 import {Portrait,Availability} from "@/components/TalentPortrait";
-export const metadata={title:"Talent profile | CRT",robots:{index:false}};
+export function generateMetadata({params}:{params:{id:string}}){
+  const person=findPerson(params.id);
+  return {title:person ? person.name+" | CRT Talent" : "Talent profile | CRT",
+    description:person ? person.role+" · "+person.project : undefined,
+    alternates:{canonical:"/talent/"+params.id},robots:{index:false}};
+}
 export function generateStaticParams(){return people.map(({id})=>({id}));}
 
 export default function Profile({params}:{params:{id:string}}) {
@@ -30,7 +35,7 @@ export default function Profile({params}:{params:{id:string}}) {
       <dl className="my-5 divide-y divide-slate-200">{Object.entries(p.skillGroups).map(([name,items])=><div key={name} className="grid gap-2 py-4 sm:grid-cols-[12rem_1fr]"><dt className="font-semibold">{name}</dt><dd className="leading-7 text-slate-700">{items.join(" · ")}</dd></div>)}</dl>
       {p.githubUrl&&<a className="font-semibold text-purple-800 underline underline-offset-4" href={p.githubUrl} target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a>}
     </section>}
-    {p.status==="Unavailable"?<p>This profile is unavailable. <Link className="underline" href="/contact?inquiry=talent#start-conversation">Request someone with similar skills →</Link></p>:
+    {p.status==="Unavailable"?<p>Currently unavailable for new opportunities. <Link className="underline" href="/contact?inquiry=talent#start-conversation">Request someone with similar skills →</Link></p>:
       <Link className="inline-block rounded-lg bg-purple-800 px-5 py-3 font-semibold text-white" href={"/contact?inquiry=talent&person="+p.id+"#start-conversation"}>Request an introduction →</Link>}
     <p className="mt-4 text-sm text-slate-600">CRT handles introductions. Personal contact details stay private.</p>
   </main>;

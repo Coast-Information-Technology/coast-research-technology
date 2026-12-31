@@ -1,3 +1,5 @@
+import {address} from "@/lib/office";
+import {shareImage} from "@/lib/share-image";
 import MediaFilm from "@/components/MediaFilm";
 import {getServicePrices} from "@/lib/service-pricing";
 import {serviceFor,projectService} from "@/lib/engineering";
@@ -8,7 +10,9 @@ import { projectBySlug } from "@/lib/projects-data";
 import Enquiry from "./Enquiry";
 
 export const metadata = {
-  openGraph: { images: ["/media/social/contact.png"] },
+  alternates: {canonical:"/contact"},
+  description:"Contact CRT in Ibadan about training, technology projects, recruitment or verification. Request a weekday office visit.",
+  openGraph: { images: [shareImage("/media/social/contact.png")] },
   title: "Contact CRT | Training, projects and appointments"};
 
 const topics = [
@@ -74,11 +78,12 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
         </section>
         <section id="appointments" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-9">
           <h2 className="mb-4 text-3xl font-semibold">Request an appointment</h2>
-          <p className="mb-5">Suggest a weekday during office hours. Please wait for CRT to confirm your visit before travelling.</p>
+          <p className="mb-5">Tell us why you would like to visit. We’ll email you to confirm, decline or suggest another time. Please wait for confirmation before travelling.</p>
           <Enquiry key={programme} preset={programme?"Admissions discussion — "+programme:undefined} topic="appointment" title="Appointment request"/>
         </section>
         <section id="location" className="scroll-mt-24 py-12">
           <h2 className="text-3xl font-semibold">Find CRT in Ibadan</h2>
+          <address className="mt-4 select-text text-lg font-medium not-italic">{address}</address>
           <p className="my-4">Bring any relevant documents and your appointment confirmation.</p>
           <a className="font-semibold text-purple-800" href="https://www.google.com/maps/dir/?api=1&destination=Coast+Research+Technology+Ibadan+Nigeria">Get directions →</a>
           <div className="mt-4 grid items-center gap-5 lg:grid-cols-2"><div className="min-w-0"><MediaFilm film={{ratio:"832 / 464",src:"/media/contact/crt-reception.mp4", poster:"/media/contact/crt-reception-poster.webp", label:"CRT office reception"}} /></div>

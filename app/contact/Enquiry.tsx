@@ -1,5 +1,7 @@
 "use client";
 
+import VisitPicker from "./VisitPicker";
+import {validVisit} from "@/lib/visits";
 import { useState, type FormEvent } from "react";
 import PathFinderForm from "./PathFinderForm";
 import Link from "next/link";
@@ -17,7 +19,7 @@ const prompts: Record<string,string[]> = {
   verification:["What needs checking?","Who do you represent?","Why is confirmation needed?"],
   partnership:["Type of partnership","Proposed timeline"],
   general:["Subject"],
-  appointment:["Meeting purpose","Preferred weekday and time (WAT)","Expected attendees"]
+  appointment:["Meeting purpose","Expected attendees"]
 };
 
 const input="mt-2 block w-full rounded-lg border border-slate-300 bg-white p-3 font-normal text-slate-950 focus:border-purple-700";
@@ -29,6 +31,7 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
   const [changed,markChanged]=useState(false);
   const current=serviceFor(service);
   const [state,setState]=useState<"idle"|"sending"|"sent"|"failed">("idle");
+  const [visitError,setVisitError]=useState(false);
   const guidance=topic==="training" && title==="CRT PathFinder";
   const engineering=topic==="engineering";
   const minimum=prices[service]||0;
@@ -39,6 +42,11 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
     const form=event.currentTarget;
     const data=new FormData(form);
     const get=(key:string)=>String(data.get(key)||"").trim();
+    if(topic==="appointment"){
+      const valid=validVisit(get("Visit date"),get("Visit time (WAT)"))&&!!get("Meeting purpose");
+      setVisitError(!valid);
+      if(!valid)return;
+    }
     const lines:string[]=[];
     if(engineering){
       lines.push("Service: "+(current?.title||"Help me decide"),"Service code: "+(current?.slug||"undecided"),
@@ -63,7 +71,7 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
   }
   if(state==="sent")return <div className="rounded-xl bg-emerald-50 p-6" role="status">
     <h3 className="text-xl font-bold">Thank you. Your request has been submitted.</h3>
-    <p className="my-3">CRT will respond using the email address you provided.{topic==="appointment"?" Please wait for confirmation before visiting.":""}</p>
+    <p className="my-3">CRT will respond using the email address you provided.{topic==="appointment"?" Our team will confirm, decline or suggest a different time by email. Please wait for confirmation before visiting.":""}</p>
     <button className="underline" onClick={()=>setState("idle")}>Start another enquiry</button>
   </div>;
   if(guidance)return <PathFinderForm state={state}/>;
@@ -117,13 +125,15 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
         {(["Your name","Email address","Phone (optional)","Organisation (optional)",...prompts[topic]]).map(label=>(
           <label key={label} className="min-w-0 font-semibold">{label}
             <input className={input} name={label} maxLength={100} required={["Your name","Email address"].includes(label)|| (topic==="siwes" && prompts.siwes.includes(label)) || (topic==="introduction" && prompts.introduction.slice(0,4).includes(label)) || (topic==="verification" && prompts.verification.includes(label)) || (topic==="appointment" && prompts.appointment.includes(label))}
-              type={label==="Email address"?"email":label.startsWith("Phone")?"tel":"text"} defaultValue={label.startsWith("Reference")?example:label==="Meeting purpose"||label==="Programme of interest"||label==="What needs checking?"?preset:undefined}/>
+              min={label==="Expected attendees"?1:undefined} type={label==="Expected attendees"?"number":label==="Email address"?"email":label.startsWith("Phone")?"tel":"text"} defaultValue={label.startsWith("Reference")?example:label==="Meeting purpose"||label==="Programme of interest"||label==="What needs checking?"?preset:undefined}/>
           </label>
         ))}
       </div>
+      {topic==="appointment"&&<><VisitPicker/>{visitError&&<p role="alert">Enter your meeting purpose and choose a future weekday and time.</p>}</>}
       <label className="block font-semibold">{engineering?"What problem should the system solve?":"Your message"}
         <textarea name="Message" required rows={4} maxLength={800} className={input} placeholder={engineering?"Who will use it? What do they do today? What should change?":"Tell us how we can help."}/>
       </label>
+      <p className="text-sm leading-6">Read how CRT uses your details in our <Link className="font-semibold underline" href="/privacy" target="_blank" rel="noopener">privacy notice (opens in a new tab)</Link>.</p>
       <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" name="consent" required/>CRT may contact me about this enquiry.</label>
       <button disabled={state==="sending"} className="rounded-lg bg-purple-800 px-6 py-3 font-semibold text-white hover:bg-purple-950 disabled:opacity-60">{state==="sending"?"Sending…":topic==="introduction"?"Request an introduction":topic==="appointment"?"Request appointment":"Send enquiry"}</button>
       {state==="failed"&&<p role="alert">We couldn’t confirm your submission. Check the fields and your connection, or <a className="underline" href="#contact-options">contact CRT directly</a>.</p>}

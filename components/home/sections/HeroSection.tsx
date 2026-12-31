@@ -18,10 +18,10 @@ export default function HeroSection() {
               </div>
               <div className="min-w-0 lg:col-start-1">
               <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
-                At Coast Research Technology, we build and improve technology systems that solve real problems. We also train people to understand technology, think independently, and develop the skills to create, maintain, and improve those systems.
+                Coast Research Technology builds and improves the systems organisations rely on, from customer applications to payment and reporting tools.
               </p>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
-                Through engineering, practical training, and real-world projects, we help individuals and organizations turn knowledge and ideas into working solutions.
+                In Ibadan, our engineers also teach people to design, test and improve working systems through practical projects.
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link href="/training" className="inline-flex min-h-12 items-center rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Explore Training <span aria-hidden="true" className="ml-2">→</span></Link>

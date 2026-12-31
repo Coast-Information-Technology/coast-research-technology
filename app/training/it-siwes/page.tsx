@@ -1,6 +1,7 @@
+import {shareImage} from "@/lib/share-image";
 import Link from "next/link";
 export const metadata={
-  openGraph: { images: ["/media/social/it-siwes.png"] },
+  openGraph: { images: [shareImage("/media/social/it-siwes.png")] },
   title:"Industrial Training (IT / SIWES) in Ibadan | CRT",description:"University and polytechnic students can complete their placement through CRT’s paid, supervised technical training in Ibadan.",alternates:{canonical:"/training/it-siwes"}};
 export default function Page(){
   return <main id="main-content" className="bg-white pt-20 text-slate-950">

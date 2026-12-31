@@ -33,6 +33,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{__html:`(function(){
+          // Preserve Netlify's attribution. Its leading line break is an extra text
+          // node in the head and breaks React 18 document hydration.
+          for (const node of document.head.childNodes) {
+            const previous = node.previousSibling;
+            if (node.nodeType === 8 && node.data.includes("This site is hosted on Netlify") &&
+                previous && previous.nodeType === 3 && !previous.data.trim()) {
+              previous.remove();
+              break;
+            }
+          }
           var mode;
           try {mode=localStorage.getItem("crt-theme")} catch(e){}
           if(mode==="dark" || (!mode && window.matchMedia("(prefers-color-scheme: dark)").matches)){

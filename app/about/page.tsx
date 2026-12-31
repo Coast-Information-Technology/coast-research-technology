@@ -1,3 +1,4 @@
+import {shareImage} from "@/lib/share-image";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: "About Coast Research Technology | Systems Engineering & Capability",
   description: "Discover why Coast Research Technology develops people, systems, and technical capability through engineering, implementation, projects, and structured learning.",
   alternates: { canonical: "https://coastresearchtechnology.com/about" },
-  openGraph: { images: ["/media/social/about.png"],  title: "About Coast Research Technology", description: "A systems engineering company built to develop capability.", url: "https://coastresearchtechnology.com/about", type: "website" },
+  openGraph: { images: [shareImage("/media/social/about.png")],  title: "About Coast Research Technology", description: "A systems engineering company built to develop capability.", url: "https://coastresearchtechnology.com/about", type: "website" },
 };
 
 const model = [
@@ -65,7 +66,7 @@ function Heading({ eyebrow, children }: { eyebrow: string; children: React.React
   return <div className="mb-10"><p className="text-xs font-bold tracking-[.23em] uppercase text-purple-700">{eyebrow}</p><h2 className="mt-3 max-w-4xl text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">{children}</h2></div>;
 }
 export default function AboutPage() {
-  return <main className="bg-white text-slate-900">
+  return <main id="main-content" tabIndex={-1} className="bg-white text-slate-900">
     <section className="bg-slate-950 px-6 pb-24 pt-40 text-white lg:px-8">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.5fr_1fr]"><div>
         <p className="text-xs font-bold uppercase tracking-[.25em] text-purple-200">ABOUT COAST RESEARCH TECHNOLOGY</p>

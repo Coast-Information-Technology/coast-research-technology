@@ -1,10 +1,12 @@
+import {shareImage} from "@/lib/share-image";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProjectsExplorer from "@/components/projects/ProjectsExplorer";
 
 export const metadata: Metadata = {
-  openGraph: { images: ["/media/social/projects.png"] },
+  alternates: {canonical:"/projects"},
+  openGraph: { images: [shareImage("/media/social/projects.png")] },
   
   title: "Engineering Projects & Case Studies | Coast Research Technology",
   description: "Explore CRT engineering projects: intelligent platforms, automated lending, business websites, integrated systems, and applied technical work.",

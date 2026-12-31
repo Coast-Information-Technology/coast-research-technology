@@ -1,9 +1,10 @@
+import {shareImage} from "@/lib/share-image";
 import AcceleratorPage from "@/components/AcceleratorPage";
 import { acceleratorList } from "@/lib/training-links";
 
 const track = acceleratorList.find(a=>a.slug==="sql-database-design")!;
 export const metadata = {
-  openGraph: { images: ["/media/social/accelerator-sql-database-design.png"] },
+  openGraph: { images: [shareImage("/media/social/accelerator-sql-database-design.png")] },
   
   title: track.title+" Accelerator in Ibadan | CRT",
   description: track.summary+" Three months of in-person training in Ibadan. A practical entry assessment is required.",

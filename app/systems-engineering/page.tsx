@@ -1,3 +1,4 @@
+import {shareImage} from "@/lib/share-image";
 import WorkExample from "@/components/WorkExample";
 import ProjectMedia from "@/components/projects/ProjectMedia";
 import MediaFilm from "@/components/MediaFilm";
@@ -6,7 +7,7 @@ import { EngineeringCTA, ServiceCards } from "@/components/EngineeringUI";
 import { projects } from "@/lib/projects-data";
 
 export const metadata = {
-  openGraph: { images: ["/media/social/engineering.png"] },
+  openGraph: { images: [shareImage("/media/social/engineering.png")] },
   
   title: "Software Development & Systems Engineering in Ibadan | CRT",
   description:

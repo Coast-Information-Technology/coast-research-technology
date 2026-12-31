@@ -1,3 +1,4 @@
+import {shareImage} from "@/lib/share-image";
 import type { Metadata } from "next";
 import Homepage from "@/components/home/Homepage";
 
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Based in Ibadan, Nigeria, Coast Research Technology develops technical capability through systems engineering, implementation, practical training, and real-world projects.",
   alternates: { canonical: "https://coastresearchtechnology.com/" },
-  openGraph: { images: ["/media/social/home.png"], 
+  openGraph: { images: [shareImage("/media/social/home.png")], 
     title: "Systems Built. Capability Developed. | Coast Research Technology",
     description:
       "Engineering, implementation, and practice that develop capability and build meaningful systems.",
@@ -26,7 +27,7 @@ const structuredData = {
       url: "https://coastresearchtechnology.com/",
       logo: "https://coastresearchtechnology.com/logoCoast.png",
       description: "Systems engineering and practical technical capability development in Ibadan, Nigeria.",
-      location: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Ibadan", addressRegion: "Oyo", addressCountry: "NG" } }
+      location: { "@type": "Place", address: { "@type": "PostalAddress", streetAddress: "No. 36 Akintola Way, Ibadan Polytechnic Road, Arometa", postalCode: "200285", addressLocality: "Ibadan", addressRegion: "Oyo", addressCountry: "NG" } }
     },
     {
       "@type": "WebSite",

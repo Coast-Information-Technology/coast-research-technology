@@ -1,3 +1,4 @@
+import {shareImage} from "@/lib/share-image";
 // app/verification/page.tsx
 // Public credential guidance and CRT-assisted confirmation.
 import "./samples.css";
@@ -7,7 +8,9 @@ import {Action} from "@/components/home/HomeUI";
 import {ShieldCheck,ArrowRight} from "lucide-react";
 
 export const metadata = {
-  openGraph: { images: ["/media/social/verification.png"] },
+  alternates: {canonical:"/verification"},
+  description:"Learn how to check CRT certificates, student and staff identity cards and request confirmation from our team.",
+  openGraph: { images: [shareImage("/media/social/verification.png")] },
   title:"Check a CRT certificate or ID | Coast Research Technology"};
 
 const checks=[

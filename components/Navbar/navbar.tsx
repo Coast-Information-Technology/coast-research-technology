@@ -36,7 +36,7 @@ const menus:Record<string,(LinkGroup & {secondary?:LinkGroup})[]>={
  About:[{heading:"",links:[["/about","About CRT"],["/about#philosophy","Our philosophy"],["/systems-engineering#approach","How we work"],["/contact?inquiry=partnership#start-conversation","Partnerships"],["/contact","Contact CRT"],["/contact#appointments","Appointments"],["/contact#location","Visit CRT"]]}],
  Account:[{heading:"",links:[["/login","Log in"],["/register","Create an account"]]}]
 };
-const paths:Record<string,string>={Home:"/",Engineering:"/systems-engineering",Projects:"/projects",Training:"/training",Talent:"/talent",Verify:"/verify",About:"/about","Contact CRT":"/contact"};
+const paths:Record<string,string>={Home:"/",Engineering:"/systems-engineering",Projects:"/projects",Training:"/training",Talent:"/talent",Verify:"/verification",About:"/about","Contact CRT":"/contact"};
 export function Navbar(){
  const pathname=usePathname();
  const [panel,setPanel]=useState("");

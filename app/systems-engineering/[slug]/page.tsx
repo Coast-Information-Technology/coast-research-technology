@@ -1,3 +1,5 @@
+import ProjectMedia from "@/components/projects/ProjectMedia";
+import {shareImage} from "@/lib/share-image";
 import WorkExample from "@/components/WorkExample";
 import { decisions } from "@/lib/service-decisions";
 import Link from "next/link";
@@ -27,7 +29,7 @@ export function generateMetadata({ params }: Props) {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { images: [`/media/social/${socialCard}.png`],  title, description, url, type: "website" },
+    openGraph: { images: [shareImage(`/media/social/${socialCard}.png`)],  title, description, url, type: "website" },
   };
 }
 export default async function ServicePage({ params }: Props) {
@@ -40,7 +42,8 @@ export default async function ServicePage({ params }: Props) {
     href = discuss(s.slug);
   const [decision, cost, check] = decisions[s.slug];
   const related = serviceFor(guide.related);
-  const examples = projects.filter((p) => s.projects.includes(p.slug));
+  const featured:Record<string,string>={"website-development":"coast-infrastructure-systems","web-application-development":"techedu-solution","business-automation":"sharpcredit","ai-solutions":"asancha","enterprise-software-development":"coastlink24"};
+  const examples = projects.filter((p) => s.projects.includes(p.slug)).sort((a,b)=>Number(b.slug===featured[s.slug])-Number(a.slug===featured[s.slug]));
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -173,13 +176,15 @@ export default async function ServicePage({ params }: Props) {
                 : "What to bring to our first conversation"}
             </h2>
             {examples.length ? (
-              examples.map((p) => (
+              examples.map((p,index) => (
                 <Link
                   key={p.slug}
                   href={"/projects/" + p.slug}
-                  className="flex justify-between border-b py-3 font-semibold text-purple-800"
+                  className="block border-b py-3 font-semibold text-purple-800"
                 >
-                  {p.name} <span>↗</span>
+                  {index===0&&<ProjectMedia slug={p.slug} title={p.name}/>}
+                  <span className="flex justify-between gap-3">{p.name} <span aria-hidden="true">→</span></span>
+                  {index===0&&<span className="mt-2 block text-sm font-normal leading-6 text-slate-700">{p.summary}</span>}
                 </Link>
               ))
             ) : (
