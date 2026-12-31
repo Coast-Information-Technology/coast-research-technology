@@ -1,5 +1,6 @@
 // app/training/[slug]/page.tsx
 // Shared public diploma guide. Only public capability summaries are rendered.
+import WorkExample from "@/components/WorkExample";
 import {
   Compass,
   ArrowRight,
@@ -243,6 +244,7 @@ export default function ProgramPage({ params }: Props) {
               </div>
               <h2 className="mb-3 mt-6 text-2xl font-semibold">{g.question}</h2>
               <p className="leading-7 text-purple-100">{g.judgement}</p>
+              <WorkExample slug={slug} />
             </div>
           </div>
         </div>

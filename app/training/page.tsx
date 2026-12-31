@@ -1,3 +1,5 @@
+import WorkExample from "@/components/WorkExample";
+import ProjectMedia from "@/components/projects/ProjectMedia";
 import ProgrammeTabs from "./ProgrammeTabs";
 import TrainingFilm from "./TrainingFilm";
 import {Lightbulb,Wrench,Repeat,ClipboardCheck,Pencil,Rocket,Check} from "lucide-react";
@@ -102,13 +104,13 @@ export default function TrainingPage() {
   return <main id="main-content" className="bg-white text-slate-900">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd).replace(/</g,"\\u003c")}}/>
     <section className="bg-slate-950 px-6 pb-24 pt-36 text-white lg:px-8" aria-labelledby="training-title">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.1fr_1fr]"><div>
         <p className="text-sm font-bold uppercase tracking-[.25em] text-purple-200">Coast Research Technology Training</p>
         <h1 id="training-title" className="mt-6 max-w-5xl text-4xl font-semibold tracking-tight md:text-6xl">Learn to Work in Tech.<br/><span className="text-purple-300">Or Learn to Build Your Own.</span></h1>
         <p className="mt-7 max-w-3xl text-xl leading-relaxed text-slate-200">CRT provides structured, implementation-driven technology training designed to develop practical technical capability, systems thinking, and real-world problem-solving skills.</p>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">Our training goes beyond learning tools and writing code. We help students understand how systems work, how solutions are structured, and how technology can be applied to solve meaningful problems.</p>
         <div className="mt-9 flex flex-wrap gap-4"><Link href="#programmes" className="rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100">Explore Training Programmes →</Link><Link href="#learning-model" className="rounded-md border border-white/50 px-6 py-3 font-semibold text-white hover:bg-white/10">How We Train →</Link></div>
-        <TrainingFilm scene="hero"/>
+        </div><TrainingFilm scene="hero"/>
       </div>
     </section>
 
@@ -166,7 +168,7 @@ export default function TrainingPage() {
         <div>
           <p className="font-semibold text-purple-800">{trainingPolicy.professionalDuration} · Physical classes · Practical projects · Personal laptop required</p>
           <p className="mb-7 mt-3 max-w-3xl leading-7 text-slate-700">Build a strong foundation in your chosen field and progressively develop the knowledge, practical skills and professional discipline required to work on real technology systems.</p>
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{programs.map(program=><article key={program.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-7"><p className="text-xs font-bold uppercase tracking-[.16em] text-purple-800">Professional Programme</p><h3 className="mt-3 text-2xl font-semibold">{program.title === "Cyber Security" ? "Cybersecurity" : program.title}</h3><p className="mt-3 flex-1 leading-relaxed text-slate-700">{summaries[program.slug] || program.intro}</p><Link href={`/training/${program.slug}`} className="mt-6 font-semibold text-purple-800 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">Explore {program.title === "Cyber Security" ? "Cybersecurity" : program.title} →</Link></article>)}</div>
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{programs.map(program=><article key={program.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-7"><WorkExample slug={program.slug}/><p className="text-xs font-bold uppercase tracking-[.16em] text-purple-800">Professional Programme</p><h3 className="mt-3 text-2xl font-semibold">{program.title === "Cyber Security" ? "Cybersecurity" : program.title}</h3><p className="mt-3 flex-1 leading-relaxed text-slate-700">{summaries[program.slug] || program.intro}</p><Link href={`/training/${program.slug}`} className="mt-6 font-semibold text-purple-800 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">Explore {program.title === "Cyber Security" ? "Cybersecurity" : program.title} →</Link></article>)}</div>
 
         </div>
       <div className="rounded-2xl border border-purple-200 bg-white p-6 sm:p-8">
@@ -175,7 +177,7 @@ export default function TrainingPage() {
         <p className="mt-3 font-medium">Prior experience and a practical entry assessment are required for all three tracks.</p>
         <div className="my-6 grid gap-4 lg:grid-cols-3">
           {acceleratorList.map(track=><Link key={track.slug} href={"/training/accelerators/"+track.slug} className="flex flex-col rounded-xl border border-purple-200 bg-purple-50 p-5 hover:border-purple-500">
-            <h4 className="text-xl font-semibold">{track.title}</h4>
+            <h4 className="text-xl font-semibold">{track.title}</h4><WorkExample slug={track.slug}/>
             <p className="my-3 leading-7 text-slate-700">{track.summary}</p>
             <span className="mt-auto font-semibold text-purple-800">See entry skills and project →</span>
           </Link>)}
@@ -201,6 +203,11 @@ export default function TrainingPage() {
 
     <section id="opportunities" className="scroll-mt-24 bg-purple-50 px-6 py-20 lg:px-8" aria-labelledby="projects-heading"><div className="mx-auto max-w-7xl">
       <Heading id="projects-heading" label="Beyond the classroom" title="Turn Your Training Into Opportunities" description="Whether you want to work for a company, take on independent projects or build a business of your own, your work at CRT can help you show others what you can do."/>
+      <div className="mb-8 grid gap-6 sm:grid-cols-2">
+        {["DailyClose","PadeeSpace"].map(name=><Link key={name} href={"/projects/"+name.toLowerCase()} className="rounded-xl border border-purple-100 bg-white p-4 text-center font-semibold text-purple-900">
+          <ProjectMedia slug={name.toLowerCase()} title={name}/>Explore {name} →
+        </Link>)}
+      </div>
       <div className="grid gap-5 lg:grid-cols-3">{[
         ["Showcase Your Work","Build a portfolio of your projects. With your permission, CRT can feature approved work and highlight your contribution to team projects.","Explore Student Projects","/projects?category=student"],
         ["Get Discovered Through CRT Talent","Choose which skills, projects and availability to share with employers and recruiters looking for people to hire or work with.","Explore CRT Talent","/talent"],
@@ -213,7 +220,7 @@ export default function TrainingPage() {
 
     <section id="environment" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8" aria-labelledby="environment-heading">
       <Heading id="environment-heading" label="Our learning environment" title="A Comfortable Space to Learn, Practise and Grow" description="At our training centre in Ibadan, you work face-to-face with an instructor. When you get stuck, you can show them exactly where you need help."/>
-      <TrainingFilm scene="room"/>
+      <a className="mb-6 inline-block font-semibold text-purple-800 underline underline-offset-4" href="#training-title">Watch the classroom tour ↑</a>
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="rounded-2xl bg-purple-950 p-8 text-white">
           <p className="text-6xl font-semibold text-purple-200">6</p><h3 className="mt-3 text-2xl font-semibold">Students maximum per class</h3>

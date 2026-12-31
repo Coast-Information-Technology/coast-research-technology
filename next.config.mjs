@@ -3,6 +3,7 @@
 const nextConfig = {
   async redirects() {
     return [
+      { source: '/projects/crt-web-application', destination: '/projects/coast-infrastructure-systems', permanent: true },
       { source: '/about-us/our-mission', destination: '/about', permanent: true },
       { source: '/about-us/our-vision', destination: '/about', permanent: true },
     ];

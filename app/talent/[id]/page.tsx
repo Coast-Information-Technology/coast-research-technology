@@ -1,3 +1,4 @@
+import ProjectMedia from "@/components/projects/ProjectMedia";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {findPerson,people} from "@/lib/talent";
@@ -18,6 +19,7 @@ export default function Profile({params}:{params:{id:string}}) {
     {p.specialisations?<section><h2 className="text-xl font-semibold">Specialisations</h2><p className="mt-2 leading-7">{p.specialisations.join(" · ")}</p></section>:<p className="font-semibold text-purple-800">{p.skills}</p>}
     {p.projectUrl&&<p className="mt-9 text-xs font-bold uppercase tracking-widest text-purple-800">Featured project</p>}
     <h2 className="my-5 text-3xl font-bold">{p.project}</h2>
+        <Link className="mt-4 block max-w-xl" href={"/projects/"+p.projectSlug} aria-label={"Explore "+p.project}><ProjectMedia slug={p.projectSlug} title={p.project} /></Link>
     <p className="leading-7">{p.problem}</p>
     <h3 className="mb-2 mt-6 text-xl font-semibold">{p.testing?"My contribution and testing":"My contribution"}</h3>
     <p className="mb-7 leading-7">{p.work}{p.testing&&" "+p.testing}</p>

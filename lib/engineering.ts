@@ -9,7 +9,8 @@ export const services = [
       "hysync-global",
       "sparkling-wave",
       "conceptual-integrated-consulting",
-      "noornest-cleaning"
+      "noornest-cleaning",
+      "coast-infrastructure-systems"
     ]
   },
   {
@@ -21,8 +22,7 @@ export const services = [
     "projects": [
       "techedu-solution",
       "asancha",
-      "sharpcredit",
-      "crt-web-application"
+      "sharpcredit"
     ]
   },
   {
@@ -51,8 +51,7 @@ export const services = [
     "question": "Which departments and activities should the system support?",
     "projects": [
       "sharpcredit",
-      "techedu-solution",
-      "crt-web-application"
+      "techedu-solution"
     ]
   },
   {
@@ -62,8 +61,7 @@ export const services = [
     "description": "We design connected software for organisations that need teams across locations to work from consistent records while retaining control over access and approvals.",
     "question": "How many branches, teams and existing systems need to work together?",
     "projects": [
-      "coastlink24",
-      "crt-web-application"
+      "coastlink24"
     ]
   },
   {
@@ -137,5 +135,5 @@ export function discuss(service:string,project?:string){
   return "/contact?"+params.toString()+"#start-conversation";
 }
 export const projectServices=(slug:string)=>services.filter(s=>s.projects.includes(slug));
-const primary:Record<string,string>={asancha:"ai-solutions","techedu-solution":"web-application-development",sharpcredit:"business-automation",coastlink24:"enterprise-software-development","crt-web-application":"business-systems"};
+const primary:Record<string,string>={asancha:"ai-solutions","techedu-solution":"web-application-development",sharpcredit:"business-automation",coastlink24:"enterprise-software-development","coast-infrastructure-systems":"website-development"};
 export const projectService=(slug:string)=>primary[slug]||projectServices(slug)[0]?.slug;

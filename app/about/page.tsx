@@ -67,11 +67,21 @@ function Heading({ eyebrow, children }: { eyebrow: string; children: React.React
 export default function AboutPage() {
   return <main className="bg-white text-slate-900">
     <section className="bg-slate-950 px-6 pb-24 pt-40 text-white lg:px-8">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.5fr_1fr]"><div>
         <p className="text-xs font-bold uppercase tracking-[.25em] text-purple-200">ABOUT COAST RESEARCH TECHNOLOGY</p>
         <h1 className="mt-6 max-w-5xl text-4xl font-semibold tracking-tight md:text-6xl">A Systems Engineering Company Built To Develop Capability.</h1>
         <p className="mt-7 max-w-3xl text-lg leading-relaxed text-slate-200">Coast Research Technology develops people, systems, and technical capability through structured learning, engineering practice, implementation, project work, and real-world problem solving.</p>
         <div className="mt-9 flex flex-wrap gap-4"><Link href="/training" className="rounded-md bg-white px-6 py-3 font-semibold text-purple-950 hover:bg-purple-100">Explore Training →</Link><Link href="/systems-engineering" className="rounded-md border border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10">Explore Systems Engineering →</Link></div>
+        </div>
+        <svg viewBox="0 0 400 300" aria-hidden="true" className="mx-auto w-full max-w-[390px] text-purple-300" fill="none" stroke="currentColor" strokeWidth="2">
+          {[0,1,2].map(i=><g key={i} transform={"translate(0 "+(i*59)+")"}>
+            <g className="motion-safe:animate-pulse" style={{animationDelay:i*0.5+"s",animationIterationCount:2}}>
+              <path d="M34 92 200 15 366 92 200 169Z" fill="#301453" fillOpacity=".85"/>
+              <path d="M34 92v12l166 77 166-77V92M200 169v12M113 55l166 78M122 133l166-77" opacity=".7"/>
+              <circle cx="200" cy="92" r="7" fill="#fff"/>
+            </g>
+          </g>)}
+        </svg>
       </div>
     </section>
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
@@ -87,7 +97,7 @@ export default function AboutPage() {
     </section>
     <section className="bg-slate-50 px-6 py-20 lg:px-8"><div className="mx-auto max-w-7xl">
       <Heading eyebrow="Develop → Demonstrate → Extend">How CRT Creates Value</Heading>
-      <div className="grid gap-5 md:grid-cols-3">{model.map((item,i)=><article key={item.heading} className="flex flex-col rounded-lg border border-slate-200 bg-white p-7"><p className="text-sm font-bold text-purple-700">0{i+1}</p><h3 className="mt-5 text-2xl font-semibold">{item.heading}</h3><p className="mt-4 flex-1 leading-relaxed text-slate-700">{item.body}</p><Link href={item.href} className="mt-7 font-semibold text-purple-800 hover:underline">{item.cta} →</Link></article>)}</div>
+      <div className="grid gap-5 md:grid-cols-3">{model.map((item,i)=><article key={item.heading} className="relative flex flex-col rounded-lg border border-slate-200 bg-white p-7">{i<2&&<span aria-hidden="true" className="absolute -bottom-7 left-1/2 z-10 flex h-8 w-8 -translate-x-1/2 rotate-90 items-center justify-center rounded-full bg-purple-800 text-white md:-right-7 md:bottom-auto md:left-auto md:top-1/2 md:translate-x-0 md:rotate-0">→</span>}<p className="text-sm font-bold text-purple-700">0{i+1}</p><h3 className="mt-5 text-2xl font-semibold">{item.heading}</h3><p className="mt-4 flex-1 leading-relaxed text-slate-700">{item.body}</p><Link href={item.href} className="mt-7 font-semibold text-purple-800 hover:underline">{item.cta} →</Link></article>)}</div>
       <p className="mt-9 max-w-4xl text-xl font-medium">Capability is not the result of exposure. Capability is the result of practice, implementation, review, correction, and delivery.</p>
     </div></section>
     <section id="philosophy" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-20 lg:px-8"><Heading eyebrow="Our principles">What We Believe About Capability Development</Heading><div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{principles.map(([name,body],i)=><article key={name} className="rounded-lg border border-slate-200 p-6"><p className="text-sm text-purple-800">0{i+1}</p><h3 className="mt-4 text-xl font-semibold">{name}</h3><p className="mt-3 leading-relaxed text-slate-700">{body}</p></article>)}</div></section>
@@ -103,6 +113,21 @@ export default function AboutPage() {
           <p>What matters most is that they have the knowledge, skills, and confidence to make meaningful contributions wherever they choose to work.</p>
         </div>
       </div><p className="mt-8 text-lg font-semibold">CRT is not building for attention. CRT is building for capability, impact, and long-term value.</p></section>
+    <section id="founder" aria-labelledby="founder-heading" className="scroll-mt-24 bg-slate-950 px-6 py-16 text-white lg:px-8">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[2fr_3fr] lg:gap-16">
+        <Image src="/media/about/founder.webp" alt="Toluwalope Rodney Coast, founder of Coast Research Technology" width={940} height={1674} sizes="(min-width: 1024px) 420px, (min-width: 768px) 40vw, 85vw" className="mx-auto aspect-[4/5] w-full max-w-[420px] rounded-2xl object-cover object-[center_24%]" />
+        <div>
+          <h2 id="founder-heading" className="text-sm font-bold uppercase tracking-[.2em] text-purple-200">A message from the founder</h2>
+          <p className="mt-6 text-3xl font-semibold leading-tight tracking-tight lg:text-4xl">When a system fails, where do you start looking?</p>
+          <div className="mt-6 space-y-4 text-lg leading-8 text-slate-200">
+            <p>That question has shaped the way I work. When a payment goes missing, for example, I want to know what the customer saw, what the application recorded and what the payment provider confirmed. Each tells part of the story.</p>
+            <p>I founded CRT to give people the chance to develop that kind of judgement through practice. I want our students to be able to trace a problem, explain their decisions and show that their solution works. That is the same standard I expect of our engineering team.</p>
+          </div>
+          <p className="mt-7 font-semibold">Toluwalope Rodney Coast</p>
+          <p className="mt-1 text-sm text-purple-200">Founder, Managing Director &amp; CEO</p>
+        </div>
+      </div>
+    </section>
     <section id="team" className="scroll-mt-20 bg-slate-50 px-6 py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <Heading eyebrow="Our people">Built By People Who Practice What They Teach</Heading>

@@ -1,3 +1,4 @@
+import WorkExample from "@/components/WorkExample";
 import Link from "next/link";
 import { trainingLink } from "@/lib/training-links";
 
@@ -13,6 +14,7 @@ export default function AcceleratorPage({track}:{track:Track}) {
             <p className="text-sm font-bold uppercase tracking-widest text-purple-200">Accelerator programme · 3 months</p>
             <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">{track.title}</h1>
             <p className="my-6 max-w-2xl text-xl leading-8 text-slate-200">{track.summary}</p>
+              <WorkExample slug={track.slug} />
             <Link className="inline-block rounded-lg bg-purple-700 px-5 py-3 font-semibold text-white hover:bg-purple-800" href="#entry">Check entry requirements ↓</Link>
           </div>
           <aside className="rounded-2xl border border-white/20 bg-white/10 p-7">

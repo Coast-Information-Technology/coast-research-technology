@@ -157,20 +157,20 @@ export const projects: Project[] = [
     evidence:"Project architecture and operational integration records inform this case study. Detailed feature availability and performance outcomes should be distinguished from the complete designed scope."
   },
   {
-    slug:"crt-web-application",country: "Nigeria", name:"CRT Web Application",relationship:"coast",industry:"Education & careers",solutionType:"Institutional platform",
-    eyebrow:"CRT engineering · institutional operations",
-    headline:"Technology for Training, Administration and Capability Evidence.",
-    summary:"CRT's full production-application initiative connecting admissions, training operations, institutional administration, communication and evidence of student capability.",
-    challenge:"A practical technology institution needs joined-up operations that support learners, staff, admissions, training delivery and verified records.",
-    solution:"CRT's own application architecture organizes training, administration and communication into connected processes that support its engineering-first approach to education.",
+    slug:"coast-infrastructure-systems", country:"Nigeria", name:"Coast Infrastructure Systems Limited", relationship:"coast", industry:"Infrastructure", solutionType:"Corporate website",
+    eyebrow:"Power, security and connectivity",
+    headline:"Finding the right infrastructure service for a home or business",
+    summary:"The Coast Infrastructure Systems Limited website helps visitors explore solar power, CCTV, networking and equipment procurement in Nigeria.",
+    challenge:"Someone planning a new installation needs to know which services fit the site and how to request a quotation.",
+    solution:"The website brings services, examples of previous work and quotation requests together so visitors can move from research to a specific enquiry.",
     features:[
-      {title:"Admissions and operations",description:"Structured inquiry, application and student administration workflows."},
-      {title:"Training management",description:"Learning and training operations linked to programme participation."},
-      {title:"Communication",description:"Integrated operational email and notification workflows."},
-      {title:"Capability evidence",description:"Project and certificate records designed for meaningful verification."}
+      {title:"Service information",description:"Explore options for power, surveillance, connectivity and procurement."},
+      {title:"Project examples",description:"Review the company’s work before getting in touch."},
+      {title:"Request a quote",description:"Start an enquiry directly from the homepage."}
     ],
-    engineering:"This is the full institutional application, not the obsolete earlier MVP concept. Public portfolio descriptions should not expose internal security design or unpublished business specifications.",
-    evidence:"Approved system architecture, API business rules, and frontend standards define the scope. Features not yet independently confirmed in production are described as architecture rather than measured outcomes."
+    engineering:"The homepage gives visitors two ways to start. They can explore the services first or go straight to a quote request.",
+    evidence:"Visit the live website to review the service pages, projects and enquiry options.",
+    publicUrl:"https://coastinfrastructure.netlify.app/"
   },
   {
     slug:"padeespace", name:"PadeeSpace", relationship:"student", industry:"Education & careers",

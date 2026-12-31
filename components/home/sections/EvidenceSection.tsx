@@ -1,8 +1,9 @@
+import ProjectMedia from "@/components/projects/ProjectMedia";
 import Link from "next/link";
 import { SectionHeading } from "../HomeUI";
 
 const categories = [
-  {title:"CRT & Coast Systems",description:"Explore CRT engineering initiatives and approved Coast ecosystem systems, including CoastLink24's lending infrastructure and CRT's institutional platform.",href:"/projects?category=coast#crt-coast-systems"},
+  {title:"CRT & Coast Systems",description:"Explore CRT engineering initiatives and approved Coast ecosystem systems, including CoastLink24 and Coast Infrastructure Systems Limited.",href:"/projects?category=coast#crt-coast-systems"},
   {title:"Client Projects",description:"Discover solutions created for organizations—from professional websites to complete applications, automation, and long-term technical support.",href:"/projects?category=client"},
   {title:"Student Projects",description:"Explore DailyClose for small business sales reconciliation and PadeeSpace for collaborative learning. See what each contributor built.",href:"/projects?category=student#crt-coast-systems"},
 ];
@@ -14,6 +15,7 @@ export default function EvidenceSection() {
       <div className="grid gap-5 md:grid-cols-3">
         {categories.map((item) => (
           <Link key={item.title} href={item.href} className="flex flex-col rounded-xl border border-slate-200 p-6 transition-colors hover:border-purple-500 hover:bg-purple-50/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">
+            <ProjectMedia slug={item.title==="Student Projects"?"dailyclose":item.title==="Client Projects"?"hysync-global":"coast-infrastructure-systems"} title={item.title} />
             <h3 className="text-lg font-semibold text-slate-950">{item.title}</h3>
             <p className="mt-3 flex-1 text-sm leading-7 text-slate-700">{item.description}</p>
             <span className="mt-6 font-semibold text-purple-800">Explore <span aria-hidden="true">→</span></span>

@@ -1,11 +1,11 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 
-export type Film={src:string;poster:string;label:string};
+export type Film={src:string;poster:string;label:string;ratio?:string};
 
 export default function MediaFilm({film}:{film:Film}){
   const ref=useRef<HTMLVideoElement>(null);
-  const [playing,setPlaying]=useState(false);
+  
   const [failed,setFailed]=useState(false);
   const userPaused=useRef(false);
   useEffect(()=>{
@@ -14,9 +14,13 @@ export default function MediaFilm({film}:{film:Film}){
     const motion=matchMedia("(prefers-reduced-motion: reduce)");
     const saveData=(navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData;
     let visible=false;
+    function paused(){ if(visible && !document.hidden && !motion.matches && !video!.ended) userPaused.current=true; }
+    function resumed(){userPaused.current=false;}
+    video.addEventListener("pause",paused);
+    video.addEventListener("play",resumed);
     function update(){
       if(!visible||document.hidden||motion.matches||saveData||userPaused.current)video!.pause();
-      else void video!.play().catch(()=>setPlaying(false));
+      else void video!.play().catch(()=>{});
     }
     const observer=new IntersectionObserver(([entry])=>{
       visible=entry.intersectionRatio>=0.35;
@@ -27,21 +31,16 @@ export default function MediaFilm({film}:{film:Film}){
     motion.addEventListener("change",update);
     return ()=>{
       observer.disconnect();
+      video.removeEventListener("pause",paused);
+      video.removeEventListener("play",resumed);
       document.removeEventListener("visibilitychange",update);
       motion.removeEventListener("change",update);
     };
   },[]);
-  return <div className="relative my-8 overflow-hidden rounded-2xl bg-slate-950">
-    <video ref={ref} className="aspect-video w-full object-contain" muted loop playsInline preload="none"
-      src={film.src} poster={film.poster} aria-label={film.label} onError={()=>setFailed(true)}
-      onPlaying={()=>setPlaying(true)} onPause={()=>setPlaying(false)}/>
-    {!failed&&<button type="button" className="absolute bottom-4 left-4 rounded-full bg-black/80 px-4 py-2 text-sm text-white"
-      onClick={()=>{
-        const video=ref.current;
-        if(!video)return;
-        userPaused.current=!video.paused;
-        if(video.paused)void video.play().catch(()=>setPlaying(false));
-        else video.pause();
-      }}>{playing?"Pause":"Play"} video</button>}
+  return <div className="relative my-5 overflow-hidden rounded-2xl bg-slate-950">
+    <video ref={ref} className="block h-auto w-full object-contain" controls muted loop playsInline preload="none"
+      style={{aspectRatio:"auto "+(film.ratio || "16 / 9")}}
+      src={film.src} poster={film.poster} aria-label={film.label} onError={()=>setFailed(true)}/>
+    {failed && <p className="px-4 py-3 text-sm text-white">Video unavailable. <a className="underline" href={film.poster}>View the still image</a></p>}
   </div>
 }

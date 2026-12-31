@@ -68,6 +68,7 @@ const LoginPage: React.FC = () => {
           className="space-y-5"
         >
           <div className="space-y-2">
+            <svg viewBox="0 0 92 22" aria-hidden="true" className="mb-4 w-24 text-purple-700 dark:text-purple-300" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 11h23l10-9h26l10 9h21M24 11l10 9h26l10-9"/><circle cx="47" cy="11" r="5" fill="currentColor"/></svg>
             <h1 className="text-3xl font-bold dark:text-foreground">
               Welcome back!
             </h1>

@@ -15,7 +15,7 @@ export default function PathFinder(){
     <section className="bg-slate-950 px-6 pb-16 pt-32 text-white">
       <div className="mx-auto max-w-6xl">
         <Link className="text-purple-200 hover:underline" href="/training">← Back to training</Link>
-        <div className="mt-10 flex items-center gap-3 text-xl font-semibold text-purple-200"><Compass size={34} aria-hidden="true"/>CRT PathFinder</div>
+        <div className="mt-10 flex items-center gap-3 text-xl font-semibold text-purple-200"><Compass size={46} className="rounded-full border border-purple-300/50 bg-purple-900 p-2 motion-safe:transition-transform motion-safe:hover:rotate-45" aria-hidden="true"/>CRT PathFinder</div>
         <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">Find your path in technology</h1>
         <p className="my-7 max-w-2xl text-lg leading-8 text-slate-200">Enjoy finding patterns, making things or working out why something went wrong? Explore how those interests connect to work in technology.</p>
         <Link href="#guidance" className="inline-block rounded-xl bg-purple-700 px-6 py-3 font-semibold hover:bg-purple-600">Explore my interests ↓</Link>

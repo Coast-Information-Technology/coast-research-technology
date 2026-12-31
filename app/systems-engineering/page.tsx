@@ -1,3 +1,4 @@
+import WorkExample from "@/components/WorkExample";
 import ProjectMedia from "@/components/projects/ProjectMedia";
 import MediaFilm from "@/components/MediaFilm";
 import Link from "next/link";
@@ -31,6 +32,11 @@ export default function Engineering() {
               then help you decide what to improve, connect or build.
             </p>
             <EngineeringCTA />
+            <div className="mt-7 max-w-xl">
+              <MediaFilm film={{src:"/media/engineering/team-preview.mp4", poster:"/media/engineering/crt-development-team-original-poster.webp", label:"Inside the CRT development workspace"}} />
+              <details><summary className="cursor-pointer text-sm font-semibold text-purple-100">Watch the full workspace tour · 45 seconds</summary>
+              <video className="mt-3 w-full rounded-xl" controls playsInline preload="none" aria-label="Full tour of the CRT development workspace" src="/media/engineering/crt-development-team-original.mp4" /></details>
+            </div>
             <a
               href="#services"
               className="mt-6 inline-block text-purple-200 underline underline-offset-4"
@@ -84,7 +90,7 @@ export default function Engineering() {
           pricing. A single project can combine several services.
         </p>
         <ServiceCards />
-        <div className="mx-auto max-w-3xl"><MediaFilm film={{src:"/media/engineering/crt-development-team-original.mp4", poster:"/media/engineering/crt-development-team-original-poster.webp", label:"CRT development team at work"}} /></div>
+
       </section>
       <section id="approach" className="scroll-mt-20 bg-purple-50">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
@@ -99,6 +105,7 @@ export default function Engineering() {
             you, explain technical trade-offs and recommend a way forward. You
             decide which approach fits your priorities.
           </p>
+          <div className="max-w-2xl"><WorkExample slug="architecture"/></div>
           <ol className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {[
               [

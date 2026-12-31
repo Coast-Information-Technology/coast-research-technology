@@ -1,7 +1,7 @@
 .visual {
   min-width: 0;
   width: 100%;
-  height: min(76vw, 360px);
+  height: min(60vw, 240px);
   position: relative;
   isolation: isolate;
 }

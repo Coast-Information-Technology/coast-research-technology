@@ -1,3 +1,4 @@
+import TrainingFilm from "@/app/training/TrainingFilm";
 import Link from "next/link";
 import { SectionHeading } from "../HomeUI";
 
@@ -14,6 +15,7 @@ export default function CapabilityAreasSection() {
   return (
     <section aria-labelledby="capability-heading" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
       <div id="capability-heading"><SectionHeading eyebrow="Develop capability" title="Learn to Understand Technology. Build the Capability to Solve Real Problems." description="Technology goes beyond learning tools or writing code. At CRT, learners develop practical problem-solving ability through structured training, hands-on projects, feedback, and continuous improvement." /></div>
+      <div className="mb-10"><TrainingFilm scene="hero" /></div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {capabilities.map((item) => (
           <article key={item.name} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-purple-400 hover:bg-purple-50/40">

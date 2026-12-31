@@ -1,3 +1,4 @@
+import WorkExample from "@/components/WorkExample";
 import { decisions } from "@/lib/service-decisions";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -79,6 +80,7 @@ export default async function ServicePage({ params }: Props) {
                 {s.description}
               </p>
               <EngineeringCTA href={href} />
+              <WorkExample slug={s.slug} />
             </div>
             <aside className="rounded-2xl bg-purple-100 p-7 text-purple-950">
               <ServiceIcon slug={s.slug} />
