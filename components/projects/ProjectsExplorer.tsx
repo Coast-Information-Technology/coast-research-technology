@@ -17,14 +17,22 @@ const categoryOptions: { value: Category; label: string }[] = [
   {value:"research",label:"Research & exploration"}
 ];
 
-export default function ProjectsExplorer({ initialCategory = "all" }: { initialCategory?: string }) {
+const PAGE_SIZE=12;
+
+export default function ProjectsExplorer({filters={}}:{filters?:Record<string,string|string[]|undefined>}) {
+  const read=(key:string,fallback="all")=>{
+    const value=filters[key];
+    return typeof value==="string" ? value : fallback;
+  };
+  const initialCategory=read("category");
+  const [requested,setRequested]=useState(Number(read("page","1")));
   const safeCategory: Category = categoryOptions.some(c=>c.value===initialCategory) ? initialCategory as Category : "all";
   const [category, setCategory] = useState<Category>(safeCategory);
-  const [country, setCountry] = useState("all");
-  const [industry, setIndustry] = useState("all");
-  const [service,setService] = useState("all");
-  const [kind, setKind] = useState("all");
-  const [query, setQuery] = useState("");
+  const [country, setCountry] = useState(read("country"));
+  const [industry, setIndustry] = useState(read("industry"));
+  const [service,setService] = useState(read("service"));
+  const [kind, setKind] = useState(read("kind"));
+  const [query, setQuery] = useState(read("q",""));
   const countries = Array.from(new Set(projects.flatMap(p=>p.country?[p.country]:[]))).sort();
   const industries = Array.from(new Set(projects.map(p=>p.industry))).sort();
   const kinds = Array.from(new Set(projects.map(p=>p.solutionType))).sort();
@@ -37,6 +45,20 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
     (contributorIds(p).map(id=>findPerson(id)?.name).join(" ")+" "+(p.technologies||[]).join(" ")+" "+p.name + " " + p.summary + " " + p.headline + " " + p.industry + " " + (p.country||"") + " " + p.solutionType + " " + p.features.map(f=>f.title).join(" ")).toLowerCase().includes(query.trim().toLowerCase())
   ), [category, country, industry, kind, service, query]);
 
+  const pages=Math.ceil(visible.length/PAGE_SIZE);
+  const page=Number.isSafeInteger(requested)&&requested>0&&requested<=pages?requested:1;
+  const start=(page-1)*PAGE_SIZE;
+  const cards=visible.slice(start,start+PAGE_SIZE);
+  const pageHref=(target:number)=>{
+    const params=new URLSearchParams();
+    for(const [key,value] of Object.entries({category,country,industry,service,kind})){
+      if(value!=="all") params.set(key,value);
+    }
+    if(query) params.set("q",query);
+    if(target>1) params.set("page",String(target));
+    return "/projects"+(params.toString()?"?"+params.toString():"")+"#project-results";
+  };
+  const pagingStyle="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-200 px-3 text-sm font-semibold text-purple-800 hover:bg-purple-50";
   return (
     <section id="crt-coast-systems" aria-labelledby="projects-explorer-title" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-12 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -44,9 +66,9 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
         <span aria-live="polite" className="text-sm font-semibold text-slate-700">{visible.length} {visible.length === 1 ? "project" : "projects"}</span>
       </div>
       <div className="mt-7 flex flex-wrap gap-2" role="group" aria-label="Project categories">
-        {categoryOptions.map(option => <button type="button" key={option.value} onClick={()=>setCategory(option.value)} aria-pressed={category===option.value} className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 ${category===option.value?"border-purple-800 bg-purple-800 text-white":"border-slate-300 bg-white text-slate-800 hover:border-purple-600 hover:bg-purple-50"}`}>{option.label}</button>)}
+        {categoryOptions.map(option => <button type="button" key={option.value} onClick={()=>{setRequested(1);setCategory(option.value)}} aria-pressed={category===option.value} className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 ${category===option.value?"border-purple-800 bg-purple-800 text-white":"border-slate-300 bg-white text-slate-800 hover:border-purple-600 hover:bg-purple-50"}`}>{option.label}</button>)}
       </div>
-      <div className="mt-6 grid gap-4 rounded-xl bg-slate-50 p-5 md:grid-cols-2 xl:grid-cols-5">
+      <div onChangeCapture={()=>setRequested(1)} className="mt-6 grid gap-4 rounded-xl bg-slate-50 p-5 md:grid-cols-2 xl:grid-cols-5">
         <label className="block text-sm font-semibold text-slate-800">Search projects
           <input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Project, contributor or technology" className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700" />
         </label>
@@ -81,10 +103,12 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
           <p className="mt-3 max-w-3xl leading-7 text-slate-700">An investigation concept exploring how software detects uncertain transaction outcomes and recovers safely after network timeouts—using simulated transactions and synthetic data. Results will be shared only after experiments have been performed and documented.</p>
         </div>
       ) : visible.length === 0 ? (
-        <div className="mt-7 rounded-xl border border-slate-200 p-8"><h3 className="font-semibold">No projects match these filters</h3><p className="mt-2 text-slate-700">Try a broader search or another industry.</p><button onClick={()=>{setCategory("all");setCountry("all");setIndustry("all");setService("all");setKind("all");setQuery("");}} className="mt-4 font-semibold text-purple-800 hover:underline">Clear filters</button></div>
+        <div className="mt-7 rounded-xl border border-slate-200 p-8"><h3 className="font-semibold">No projects match these filters</h3><p className="mt-2 text-slate-700">Try a broader search or another industry.</p><button onClick={()=>{setRequested(1);setCategory("all");setCountry("all");setIndustry("all");setService("all");setKind("all");setQuery("");}} className="mt-4 font-semibold text-purple-800 hover:underline">Clear filters</button></div>
       ) : (
-        <div className={"mt-7 grid gap-5 "+(visible.length>1?"md:grid-cols-2 lg:grid-cols-3":"max-w-3xl")}>
-          {visible.map(project=>project.relationship==="student" ? <StudentProjectCard key={project.slug} project={project}/> : (
+        <div id="project-results" tabIndex={-1} className="mt-7 scroll-mt-28 focus:outline-none">
+        {pages>1 && <p className="mb-5 text-sm font-medium text-slate-700" role="status">Showing {start+1}–{start+cards.length} of {visible.length} projects</p>}
+        <div className={"grid gap-5 "+(cards.length>1?"md:grid-cols-2 lg:grid-cols-3":"max-w-3xl")}>
+          {cards.map(project=>project.relationship==="student" ? <StudentProjectCard key={project.slug} project={project}/> : (
             <article key={project.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-purple-400">
                 <ProjectMedia slug={project.slug} title={project.name} />
               <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} {project.country&&<span className="inline-block normal-case tracking-normal font-medium">({project.country})</span>}</p>
@@ -95,6 +119,17 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
               <Link className="mt-5 inline-block font-semibold text-purple-800 hover:underline" href={`/projects/${project.slug}`}>Explore project <span aria-hidden="true">→</span></Link>
             </article>
           ))}
+        </div>
+        {pages>1 && <nav aria-label="Project pages" className="mt-10 flex flex-wrap items-center justify-center gap-2">
+          {page>1 && <Link className={pagingStyle} rel="prev" onClick={()=>setRequested(page-1)} href={pageHref(page-1)}>← Previous</Link>}
+          {Array.from({length:pages},(_,i)=>i+1).map(n=>{
+            if(n!==1&&n!==pages&&Math.abs(page-n)>1) return Math.abs(page-n)===2?<span key={n} aria-hidden="true">…</span>:null;
+            return n===page
+              ? <span key={n} aria-current="page" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-purple-800 text-sm font-bold text-white">{n}</span>
+              : <Link key={n} className={pagingStyle} aria-label={"Page "+n} onClick={()=>setRequested(n)} href={pageHref(n)}>{n}</Link>
+          })}
+          {page<pages && <Link className={pagingStyle} rel="next" onClick={()=>setRequested(page+1)} href={pageHref(page+1)}>Next →</Link>}
+        </nav>}
         </div>
       )}
     </section>

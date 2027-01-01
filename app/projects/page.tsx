@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function ProjectsPage({searchParams}:{searchParams?:{category?:string}}) {
+export default function ProjectsPage({searchParams}:{searchParams?:Record<string,string|string[]|undefined>}) {
   return (
     <main id="main-content" className="min-h-screen bg-white text-slate-950">
       <section className="bg-slate-950 px-6 py-20 text-white lg:px-8">
@@ -24,7 +24,7 @@ export default function ProjectsPage({searchParams}:{searchParams?:{category?:st
           </div><Image src="/media/projects/crt-projects-hero-engineering.webp" width={1200} height={800} sizes="(min-width: 1024px) 544px, 90vw" alt="Engineers collaborate on connected software and cloud systems." className="mx-auto mt-6 h-auto w-full max-w-lg rounded-xl" />
         </div>
       </section>
-      <ProjectsExplorer initialCategory={searchParams?.category} />
+      <ProjectsExplorer key={JSON.stringify(searchParams)} filters={searchParams} />
       <section className="bg-slate-50 px-6 py-16 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-9 md:grid-cols-2">
           <div><p className="text-xs font-bold uppercase tracking-widest text-purple-800">Engineering in practice</p><h2 className="mt-3 text-2xl font-bold">The Right Solution Depends on the Problem.</h2><p className="mt-4 leading-8 text-slate-700">A logistics company may need clear quotations. An education platform may need bookings, classrooms, AI-assisted career tools, and subscriptions. A lending system may require automated collection, reconciliation, and continuous technical supervision. We first understand the work the system needs to do.</p></div>

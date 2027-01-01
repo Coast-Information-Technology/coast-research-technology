@@ -28,7 +28,13 @@ export default function ProjectDetailPage({params}:PageProps){
   if(!project)notFound();
   const student=project.relationship==="student";
   const authors=student?contributorIds(project).flatMap(id=>findPerson(id) || []):[];
-  const related=projects.filter(item=>item.slug!==project.slug && (item.industry===project.industry || item.relationship===project.relationship)).slice(0,3);
+  const others=projects.filter(item=>item.slug!==project.slug);
+  const sharesAuthor=(item:(typeof projects)[number])=>contributorIds(item).some(id=>authors.some(author=>author.id===id));
+  const moreByAuthor=student?others.filter(item=>item.relationship==="student" && sharesAuthor(item)).slice(0,3):[];
+  const related=student
+    ? others.filter(item=>item.relationship==="student" && !sharesAuthor(item))
+        .sort((a,b)=>Number(b.industry===project.industry)-Number(a.industry===project.industry)).slice(0,3)
+    : others.filter(item=>item.industry===project.industry || item.relationship===project.relationship).slice(0,3);
   return (
     <main id="main-content" className="bg-white text-slate-950">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({
@@ -73,7 +79,14 @@ export default function ProjectDetailPage({params}:PageProps){
           <p className="mt-4 leading-8 text-slate-700">{project.evidence}</p>
           {project.disclosure && <p className="mt-4 text-sm leading-7 text-slate-600">{project.disclosure}</p>}
         </section>
-        {related.length>0 && <section className="mt-16" aria-labelledby="related-title"><h2 id="related-title" className="text-2xl font-bold">Explore related projects</h2><div className="mt-6 grid gap-4 md:grid-cols-3">{related.map(p=>p.relationship==="student"?<StudentProjectCard key={p.slug} project={p}/>:<Link className="rounded-xl border border-slate-200 p-5 hover:border-purple-500 hover:bg-purple-50" key={p.slug} href={`/projects/${p.slug}`}><h3 className="font-semibold">{p.name}</h3><p className="mt-2 text-sm leading-6 text-slate-700">{p.headline}</p><span className="mt-4 block font-semibold text-purple-800">View project →</span></Link>)}</div></section>}
+        {moreByAuthor.length>0 && <section className="mt-16" aria-labelledby="author-projects-title">
+          <h2 id="author-projects-title" className="text-2xl font-bold">More projects by {authors.length===1?authors[0].name:"these contributors"}</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {moreByAuthor.map(item=><StudentProjectCard key={item.slug} project={item}/>)}
+          </div>
+          {authors.length===1 && <Link className="mt-6 inline-block font-semibold text-purple-800 hover:underline" href={"/talent/"+authors[0].id+"#project-portfolio"}>View {authors[0].firstName}’s full portfolio →</Link>}
+        </section>}
+        {related.length>0 && <section className="mt-16" aria-labelledby="related-title"><h2 id="related-title" className="text-2xl font-bold">{student?"Projects by other students":"Explore related projects"}</h2><div className="mt-6 grid gap-4 md:grid-cols-3">{related.map(p=>p.relationship==="student"?<StudentProjectCard key={p.slug} project={p}/>:<Link className="rounded-xl border border-slate-200 p-5 hover:border-purple-500 hover:bg-purple-50" key={p.slug} href={`/projects/${p.slug}`}><h3 className="font-semibold">{p.name}</h3><p className="mt-2 text-sm leading-6 text-slate-700">{p.headline}</p><span className="mt-4 block font-semibold text-purple-800">View project →</span></Link>)}</div></section>}
         {!student&&<section className="mt-12"><h2 className="text-2xl font-semibold">Related engineering services</h2><div className="mt-4 flex flex-wrap gap-3">{projectServices(project.slug).map(s=><Link className="rounded-full bg-purple-50 px-4 py-2 font-semibold text-purple-900" key={s.slug} href={servicePath(s.slug)}>{s.title} →</Link>)}</div></section>}
         {student?<Link href="/projects?category=student#crt-coast-systems" className="mt-10 inline-block font-semibold text-purple-800">← Student projects</Link>:<div className="mt-16 rounded-2xl bg-slate-950 p-8 text-white md:flex md:items-center md:justify-between md:gap-6"><div><h2 className="text-2xl font-bold">Need a system built for your organization?</h2><p className="mt-3 leading-7 text-slate-200">Talk to CRT about architecture, custom applications, automation, integrations, and ongoing technical support.</p></div><Link href={discuss(projectService(project.slug)||"",project.slug)} className="mt-6 inline-flex shrink-0 rounded-lg bg-white px-6 py-3 font-semibold text-slate-950 hover:bg-purple-100 md:mt-0">Discuss a similar project →</Link></div>}
       </div>
