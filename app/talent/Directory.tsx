@@ -1,28 +1,41 @@
-// app/talent/Directory.tsx
-// Render portfolio summaries from the published talent list.
-import ProjectMedia from "@/components/projects/ProjectMedia";
 import Link from "next/link";
 import {people} from "@/lib/talent";
+import {portfolioFor} from "@/lib/projects-data";
 import {Portrait,Availability} from "@/components/TalentPortrait";
+import ProjectMedia from "@/components/projects/ProjectMedia";
 
 export default function Directory(){
-  return <div className="grid gap-6">
-    {people.map(p=><article key={p.id} id={p.id} className="grid scroll-mt-28 gap-7 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-2 md:p-9">
-      <div>
-        <Portrait person={p} size={128}/>
-        <h2 className="mt-5 text-2xl font-bold">{p.name}</h2>
-        <p className="my-2 text-lg text-slate-700">{p.role}</p>
-        {(p.status||p.modes.length>0)&&<div className="mt-4 flex flex-wrap items-center gap-3"><Availability status={p.status}/><span className="text-sm text-slate-700">{p.modes.join(" · ")}</span></div>}
-        <p className="mt-4 font-semibold text-purple-800">{p.specialisations?.length===1?p.skills:p.specialisations?.join(" · ")||p.skills}</p>
-      </div>
-      <div className="border-t border-slate-200 pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-        <p className="text-xs font-bold uppercase tracking-widest text-purple-800">Featured project</p>
-        <h3 className="mt-2 text-2xl font-semibold">{p.project}</h3>
-        <Link className="mt-4 block max-w-xl" href={"/projects/"+p.projectSlug} aria-label={"Explore "+p.project}><ProjectMedia slug={p.projectSlug} title={p.project} /></Link>
-        <p className="my-4 leading-7">{p.problem}</p>
-        <p className="mb-6 leading-7 text-slate-700">{p.work}</p>
-        <Link className="inline-block rounded-lg bg-purple-800 px-5 py-3 font-semibold text-white" href={"/talent/"+p.id}>View full profile →</Link>
-      </div>
-    </article>)}
-  </div>;
+  return <div className="grid gap-8">
+    {people.map(p=>{
+      const works=portfolioFor(p.id);
+      const featured=works.find(x=>x.slug===(p.featured||p.projectSlug))||works[0];
+      const skills=Array.from(new Set([...p.skills.split(" · "),...Object.values(p.skillGroups||{}).flat()]));
+      const tags=(items:string[])=><ul className="mt-2 flex flex-wrap gap-2">{items.map(s=><li className="rounded-lg bg-purple-50 px-2.5 py-1 text-sm text-purple-900" key={s}>{s}</li>)}</ul>;
+      return <article key={p.id} id={p.id} className="grid scroll-mt-28 gap-7 rounded-2xl border border-slate-200 bg-white p-5 text-slate-950 sm:p-8 md:grid-cols-2">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-4"><Portrait person={p} size={98}/>
+            <div className="min-w-0 flex-1 basis-48"><h2 className="text-2xl font-bold tracking-tight">{p.name}</h2><p className="mt-1 text-slate-700">{p.role}</p></div>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm"><Availability status={p.status}/>{p.modes.join(" · ")}</div>
+          <h3 className="mt-6 font-semibold">Specialisations</h3>
+          <p className="mt-1 leading-7 text-slate-700">{p.specialisations?.join(" · ")||p.field}</p>
+          <h3 className="mt-5 font-semibold">{p.skillsTitle||"Creative and technical skills"}</h3>
+          {tags(skills.slice(0,8))}
+          {skills.length>8&&<details className="mt-3"><summary className="cursor-pointer text-sm font-semibold text-purple-800">All other skills ({skills.length-8})</summary>{tags(skills.slice(8))}</details>}
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <Link className="rounded-lg bg-purple-800 px-4 py-3 font-semibold text-white" href={"/talent/"+p.id}>View full profile<span className="sr-only"> of {p.name}</span> →</Link>
+            {!!works.length&&<Link className="font-semibold text-purple-800 hover:underline" href={"/talent/"+p.id+"#project-portfolio"}>{works.length===1?"View 1 project":"View all "+works.length+" projects"}<span className="sr-only"> by {p.name}</span> ↓</Link>}
+          </div>
+        </div>
+        {featured&&<div className="min-w-0 border-t border-slate-200 pt-6 md:border-l md:border-t-0 md:pl-7 md:pt-0">
+          <p className="text-xs font-bold uppercase tracking-widest text-purple-800">Featured project</p>
+          <h3 className="mt-2 text-2xl font-bold">{featured.name}</h3>
+          <Link href={"/projects/"+featured.slug} className="mt-4 block" aria-label={"Explore "+featured.name}><ProjectMedia slug={featured.slug} title={featured.name}/></Link>
+          <p className="font-semibold">{featured.headline}</p>
+          <p className="my-3 leading-7 text-slate-700">{featured.summary}</p>
+          <Link href={"/projects/"+featured.slug} className="font-semibold text-purple-800 hover:underline">Explore {featured.name} →</Link>
+        </div>}
+      </article>
+    })}
+  </div>
 }

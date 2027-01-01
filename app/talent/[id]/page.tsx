@@ -1,4 +1,8 @@
-import ProjectMedia from "@/components/projects/ProjectMedia";
+import StudentProjectCard from "@/components/projects/StudentProjectCard";
+import {portfolioFor} from "@/lib/projects-data";
+import {Layers, PenTool, Palette, Layout, ShoppingCart, MessageCircle, CreditCard, Code2, Store, ArrowUpRight} from "lucide-react";
+import {SiReact,SiNextdotjs,SiTypescript,SiJavascript,SiPostgresql,SiNodedotjs,SiMongodb,SiFigma,SiGit,SiPhp,SiPrisma,SiSocketdotio,SiTailwindcss} from "react-icons/si";
+import styles from "./profile.module.css";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {findPerson,people} from "@/lib/talent";
@@ -15,36 +19,87 @@ export function generateStaticParams(){return people.map(({id})=>({id}));}
 export default function Profile({params}:{params:{id:string}}) {
   const p=findPerson(params.id);
   if(!p) notFound();
-  return <main id="main-content" className="mx-auto max-w-4xl px-6 pb-20 pt-32 text-slate-950">
-    <Link href="/talent" className="font-semibold text-purple-800">← CRT Talent</Link>
-    <header className="my-7 flex flex-wrap items-center gap-6 rounded-2xl bg-purple-950 p-5 sm:p-8 text-white">
-      <Portrait person={p} size={224} large/><div className="min-w-0 flex-1 basis-60"><p className="text-xs uppercase tracking-widest text-purple-200">CRT Talent</p>
-      <h1 className="mt-3 text-3xl sm:text-4xl font-semibold">{p.name}</h1><p className="my-3 text-lg">{p.role}</p>{p.location && <p className="mb-3">{p.location}</p>}<Availability status={p.status}/></div>
+  const works=portfolioFor(p.id);
+  const specs=p.specialisations||[p.field];
+  const busy=p.status==="Unavailable";
+  const contact="/contact?inquiry=talent"+(busy?"":"&person="+p.id)+"#start-conversation";
+  const action=busy?"Request similar talent":"Request an introduction";
+  const count=works.length+" project"+(works.length===1?"":"s");
+  const sections=[["overview","Overview"],["skills","Skills"],...(works.length?[["capabilities","Capabilities"],["project-portfolio","Projects"]]:[]),["contact-talent","Contact"]];
+  const evidence=works.flatMap(project=>project.features.slice(0,works.length===1?3:1).map(feature=>({project,feature})));
+  return <main id="main-content" className="mx-auto max-w-7xl px-5 pb-20 pt-28 text-slate-950 sm:px-8 lg:pt-32">
+    <Link href="/talent#profiles" className="font-semibold text-purple-800">← CRT Talent</Link>
+    <header className={styles.hero}>
+      <div className="relative z-10">
+        <p className="mb-4 text-xs font-bold uppercase tracking-[.24em] text-amber-200">CRT Talent</p>
+        <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{p.name}</h1>
+        <p className="my-4 text-xl font-semibold text-purple-200">{p.role}</p>
+        <p className="max-w-xl text-lg leading-8">{p.intro}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-3 text-sm"><Availability status={p.status}/>{p.location}</div>
+        <div className="mt-7 flex flex-wrap items-center gap-5 font-semibold">
+          <Link className={styles.action} href={contact}>{action} →</Link>
+          {works.length>0&&<a href="#project-portfolio">Explore projects ↓</a>}
+        </div>
+      </div>
+      <div className={styles.frame}><Portrait person={p} size={310} large/></div>
     </header>
-    {p.modes.length>0&&<p className="mb-3"><strong>Preferred work arrangement</strong> · {p.modes.join(" or ")}</p>}
-    {p.experience && <p className="mb-3">{p.experience}</p>}
-    {p.engagements && <p className="mb-3"><strong>Engagements</strong> · {p.engagements}</p>}
-    {p.education && <p className="mb-5">{p.education}</p>}
-    {p.specialisations?<section><h2 className="text-xl font-semibold">Specialisations</h2><p className="mt-2 leading-7">{p.specialisations.join(" · ")}</p></section>:<p className="font-semibold text-purple-800">{p.skills}</p>}
-    {(p.projectUrl||p.caseStudy)&&<p className="mt-9 text-xs font-bold uppercase tracking-widest text-purple-800">Featured project</p>}
-    <h2 className="my-5 text-3xl font-bold">{p.project}</h2>
-        <Link className="mt-4 block max-w-xl" href={"/projects/"+p.projectSlug} aria-label={"Explore "+p.project}><ProjectMedia slug={p.projectSlug} title={p.project} /></Link>
-    <p className="leading-7">{p.problem}</p>
-    <h3 className="mb-2 mt-6 text-xl font-semibold">{p.testing?"My contribution and testing":"My contribution"}</h3>
-    <p className="mb-7 leading-7">{p.work}{p.testing&&" "+p.testing}</p>
-    <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4 font-semibold text-purple-800 underline-offset-4">
-      {p.projectUrl&&<a className="underline" href={p.projectUrl} target="_blank" rel="noopener noreferrer">{p.caseStudy ? "Open live app" : "Visit "+p.project} ↗</a>}
-      {p.projectSlug&&<Link href={"/projects/"+p.projectSlug} className="underline">Explore the student project →</Link>}
-      {p.caseStudy&&<a className="underline" href={p.caseStudy} target="_blank" rel="noopener noreferrer">Read the case study ↗</a>}
-    </div>
-    {p.skillGroups&&<section className="my-9 rounded-2xl border border-slate-200 bg-white p-6">
-      <h2 className="text-2xl font-semibold">{p.skillsTitle||"Creative and technical skills"}</h2>
-      <dl className="my-5 divide-y divide-slate-200">{Object.entries(p.skillGroups).map(([name,items])=><div key={name} className="grid gap-2 py-4 sm:grid-cols-[12rem_1fr]"><dt className="font-semibold">{name}</dt><dd className="leading-7 text-slate-700">{items.join(" · ")}</dd></div>)}</dl>
-      {p.portfolioUrl&&<a href={p.portfolioUrl} className="mr-6 inline-block font-semibold text-purple-800 underline underline-offset-4">View portfolio ↗</a>}
-      {p.githubUrl&&<a className="font-semibold text-purple-800 underline underline-offset-4" href={p.githubUrl} target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a>}
-    </section>}
-    {p.status==="Unavailable"?<p>Currently unavailable for new opportunities. <Link className="underline" href="/contact?inquiry=talent#start-conversation">Request someone with similar skills →</Link></p>:
-      <Link className="inline-block rounded-lg bg-purple-800 px-5 py-3 font-semibold text-white" href={"/contact?inquiry=talent&person="+p.id+"#start-conversation"}>Request an introduction →</Link>}
-    <p className="mt-4 text-sm text-slate-600">CRT handles introductions. Personal contact details stay private.</p>
-  </main>;
+    <nav aria-label="Profile sections" className={styles.nav+" border-b border-slate-200 bg-white"}>
+      {sections.map(([id,label])=><a key={id} href={"#"+id} className="text-purple-800 hover:underline">{label}</a>)}
+    </nav>
+    <section id="overview" className="my-12 grid scroll-mt-48 gap-7 md:grid-cols-2">
+      <div><h2 className={styles.title}>About {p.firstName}</h2><p className="mt-4 max-w-xl text-lg leading-8 text-slate-700">{p.bio}</p>
+        <div className="mt-6 flex flex-wrap gap-5 font-semibold text-purple-800">
+          {p.portfolioUrl&&<a href={p.portfolioUrl} target="_blank" rel="noopener noreferrer">Personal website ↗</a>}
+          {p.githubUrl&&<a href={p.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
+        </div>
+      </div>
+      <div className="rounded-2xl border border-purple-100 bg-purple-50 p-6">
+        <h3 className="text-lg font-semibold">Professional details</h3>
+        <dl className="mt-3 divide-y divide-purple-200">
+          {[[ "Portfolio",count],["Work preference",p.modes.join(" · ")],["Engagements",p.engagements],["Experience",p.experience],["Education",p.education]].map(([label,value])=>value&&<div key={label} className="flex flex-wrap justify-between gap-2 py-3"><dt className="font-semibold">{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+    <section id="skills" className="scroll-mt-48">
+      <h2 className={styles.title}>Areas of specialisation</h2>
+      <div className={styles.specialties}>{specs.map(s=>{
+        const Icon=icons[s]||Code2;
+        return <div key={s} className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5"><Icon size={28} aria-hidden="true" className="shrink-0 text-purple-800"/><h3 className="font-semibold">{s}</h3></div>
+      })}</div>
+      {p.skillGroups&&<div className="mt-8 rounded-3xl bg-purple-50 p-5 sm:p-9">
+        <h2 className={styles.title}>{p.skillsTitle||"Creative and technical skills"}</h2>
+        <dl className="mt-5 divide-y divide-purple-200">{Object.entries(p.skillGroups).map(([group,skills])=><div key={group} className="grid items-center gap-3 py-4 md:grid-cols-[14rem_1fr]">
+          <dt className="font-semibold">{group}</dt><dd className="flex flex-wrap gap-2">{skills.map(s=>{
+            const Logo=logos[s];
+            return <span key={s} className="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-medium">{Logo&&<Logo aria-hidden="true" className="text-purple-800"/>}{s}</span>
+          })}</dd></div>)}</dl>
+      </div>}
+    </section>
+    {works.length>0&&<>
+      <section id="capabilities" className="my-12 scroll-mt-48 rounded-3xl bg-slate-950 p-6 text-white sm:p-10">
+        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-purple-200">Demonstrated capabilities</p>
+        <h2 className={styles.title}>What {p.firstName} can build</h2>
+        <div className="mt-6 divide-y divide-white/20">{evidence.map(({project,feature})=>
+          <Link key={project.slug+feature.title} className={styles.proof} href={"/projects/"+project.slug}>
+            <span><strong>{feature.title}</strong><span className="mt-1 block text-sm leading-6 text-purple-100">{feature.description}</span></span>
+            <span aria-hidden="true" className={styles.line}/>
+            <span className="inline-flex items-center gap-2 font-semibold text-amber-200">{project.name}<ArrowUpRight size={18} aria-hidden="true"/></span>
+          </Link>)}</div>
+      </section>
+      <section id="project-portfolio" tabIndex={-1} className="scroll-mt-48">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><h2 className={styles.title}>Project portfolio</h2><a className="font-semibold text-purple-800" href="/projects?category=student#crt-coast-systems">Browse all student projects →</a></div>
+        <div className={"grid gap-6 "+(works.length===1?"max-w-xl mx-auto":works.length===2?"md:grid-cols-2":"md:grid-cols-2 lg:grid-cols-3")}>
+          {works.map(project=><StudentProjectCard key={project.slug} project={project}/>)}
+        </div>
+      </section>
+    </>}
+    <section id="contact-talent" className="mt-12 scroll-mt-48 rounded-3xl bg-purple-950 p-7 text-white sm:p-12">
+      <h2 className={styles.title}>{busy?"Looking for similar skills?":"Interested in working with "+p.firstName+"?"}</h2>
+      <p className="mt-3 max-w-2xl leading-7">{busy?p.firstName+" is currently unavailable. Tell CRT about your team and the work you need help with.":"Tell CRT about the role, your team and what you would like "+p.firstName+" to work on."}</p>
+      <div className="mt-6 flex flex-wrap items-center gap-5 font-semibold"><Link href={contact} className={styles.action}>{action} →</Link><Link href="/talent#profiles">Explore other talent →</Link></div>
+    </section>
+  </main>
 }
+
+const icons:Record<string,typeof Code2>={"Brand Strategy":Layers,"Product Design":PenTool,"Visual Identity":Palette,"Digital Product Development":Layout,"Service marketplaces":Store,"E-commerce":ShoppingCart,"Real-time messaging":MessageCircle,"Payment integration":CreditCard};
+const logos:Record<string,typeof SiReact>={React:SiReact,"Next.js":SiNextdotjs,TypeScript:SiTypescript,JavaScript:SiJavascript,PostgreSQL:SiPostgresql,"Node.js":SiNodedotjs,MongoDB:SiMongodb,Figma:SiFigma,Git:SiGit,PHP:SiPhp,Prisma:SiPrisma,"Socket.IO":SiSocketdotio,"Tailwind CSS":SiTailwindcss};

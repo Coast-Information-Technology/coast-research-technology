@@ -1,6 +1,7 @@
 // lib/talent.ts
 // Published portfolio details shared by the directory, profiles and homepage.
 export type Person = {
+  firstName:string; intro:string; bio:string; featured?:string;
   id:string; name:string; field:string; role:string;
   skills:string; project:string; problem:string; work:string; modes:string[];
   status:string; specialisations?:string[]; skillGroups?:Record<string,string[]>;
@@ -9,6 +10,8 @@ export type Person = {
 
 export const people:Person[] = [
   {
+    firstName:"Al-amin", intro:"Brand identity and interface design for digital products.",
+    bio:"Al-amin works across brand research, visual identity and interface design. On PadeeSpace, he helped shape the product from its first brand decisions through to the frontend.",
     id:"ibrahim-al-amin-akanji",
     name:"Ibrahim Al-amin Akanji",
     photo:"/team/ibrahim-al-amin-akanji.webp",
@@ -31,6 +34,8 @@ export const people:Person[] = [
     githubUrl:"https://github.com/ibrahimAlamin347"
   },
   {
+    firstName:"Martins", intro:"Business software for checking daily sales and tracing missing collections.",
+    bio:"Martins builds web applications for everyday business tasks. In DailyClose, he brought sales records, collection checks and follow-up work into one place and tested the results on desktop and mobile.",
     id:"martins-olumide-adeyeni",
     name:"Martins Olumide Adeyeni",
     photo:"/talent-photos/martins-olumide-adeyeni.webp",
@@ -53,6 +58,8 @@ export const people:Person[] = [
     testing:"I tested report calculations, checked that saved data persisted and tested access on desktop and mobile devices."
   },
   {
+  firstName:"Afeez", featured:"esport-engine", intro:"Web applications that connect customers, service providers and payments.",
+  bio:"Afeez works on both sides of a web application, from the screens people use to the APIs that handle bookings, messages and orders. His projects span local services, online retail, sports and market data.",
   "id": "agboola-afeez",
   "name": "Agboola Afeez",
   "role": "Full-Stack Web Developer",
@@ -77,13 +84,13 @@ export const people:Person[] = [
       "JavaScript",
       "TypeScript",
       "React",
-      "Next.js"
+      "Next.js", "Tailwind CSS"
     ],
     "Backend and data": [
       "Node.js",
       "Express.js",
       "REST APIs",
-      "MongoDB"
+      "MongoDB", "PostgreSQL", "Prisma"
     ],
     "Real-time features": [
       "WebSockets",

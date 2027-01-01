@@ -1,0 +1,35 @@
+.hero {
+  position:relative;isolation:isolate;overflow:hidden;margin-top:1.25rem;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,32%);align-items:center;
+  gap:3rem;padding:clamp(2rem,5vw,5rem);border-radius:1.6rem;color:white;
+  background:radial-gradient(ellipse at 84% 24%,#7927a4,transparent 54%),linear-gradient(125deg,#160827,#380958 68%,#471067);
+}
+.hero::before,.hero::after {
+  content:"";position:absolute;z-index:-1;right:-6%;top:50%;width:48%;aspect-ratio:1;
+  border-radius:21%;border:1px solid #f7d7ff59;transform:translateY(-50%) rotate(35deg);
+  box-shadow:0 0 0 22px #fff1,0 0 0 45px #ffffff09,0 0 0 72px #ffffff08;
+}
+.hero::after {transform:translateY(-50%) rotate(62deg);border-color:#ebc57d77;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+ .hero::before{animation:arrive 4s ease-out}
+ @keyframes arrive{from{transform:translateY(-50%) rotate(4deg);opacity:.1}}
+}
+.frame{position:relative;justify-self:center;padding:9px;border:1px solid #f4d4ff99;border-radius:1.55rem;background:#fff1;box-shadow:0 25px 60px #0c011a66}
+.frame img{display:block}
+.action{display:inline-block;padding:.88rem 1.2rem;background:#ffe4a2;color:#31064a;border-radius:.72rem}
+.action:hover{background:#fff0c8}
+.title{font-weight:700;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.035em;line-height:1.16}
+.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 2rem;font-weight:600;padding:1.15rem .5rem;position:sticky;top:5.5rem;z-index:9}
+.specialties{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.9rem;margin-top:1.25rem}
+.proof{display:grid;grid-template-columns:minmax(0,3fr) 1fr minmax(170px,1fr);gap:2rem;align-items:center;padding:1.25rem 0}
+.line{display:block;background:linear-gradient(90deg,#952acf,#ffdc85);height:1px;opacity:.6}
+.proof:hover .line,.proof:focus-visible .line{height:3px;opacity:1}
+.proof:hover strong,.proof:focus-visible strong{text-decoration:underline}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;gap:1.6rem;padding:1.6rem}
+ .frame{grid-row:1;justify-self:start;width:clamp(135px,42vw,195px);padding:6px}
+ .hero::before,.hero::after{top:10%;width:60%}
+ .proof{grid-template-columns:1fr;gap:.6rem}
+ .line{display:none}
+ .nav{position:static;gap:.7rem 1rem;font-size:.9rem}
+}

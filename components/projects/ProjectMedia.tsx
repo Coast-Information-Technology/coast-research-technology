@@ -4,6 +4,9 @@ import MediaFilm from "@/components/MediaFilm";
 
 const covers: Record<string, { image: string }> = {
   "coast-infrastructure-systems": { image: "coast-infrastructure-hero" },
+  "esport-engine": {image:"esport-engine"},
+  hairxquisites: {image:"hairxquisites"},
+  ticp: {image:"ticp"},
   servicexpress: { image: "servicexpress" },
   dailyclose: { image: "dailyclose" },
   sharpcredit: { image: "sharpcredit-ussd-cover" },
@@ -14,6 +17,9 @@ const covers: Record<string, { image: string }> = {
 };
 
 const previews: Record<string,string> = {
+  "esport-engine":"ESPORT ENGINE football homepage with match centre and fantasy team links",
+  hairxquisites:"HairXquisites hair care storefront and services",
+  ticp:"TICP dashboard with token rankings and market figures",
   asancha: "The Asancha homepage introduces property search and matching for buyers and investors.",
   "techedu-solution":"TechEdu Solution introduces its education and career services.",
   "noornest-cleaning":"Noornest presents its cleaning services and how to request a quote.",

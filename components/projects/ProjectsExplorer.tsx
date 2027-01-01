@@ -1,4 +1,7 @@
 "use client";
+import StudentProjectCard from "./StudentProjectCard";
+import {findPerson} from "@/lib/talent";
+import {contributorIds} from "@/lib/projects-data";
 import ProjectMedia from "@/components/projects/ProjectMedia";
 
 
@@ -31,7 +34,7 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
     (industry === "all" || p.industry === industry) &&
     (service === "all" || (p.relationship==="student"&&service==="web-application-development") || projectServices(p.slug).some(s=>s.slug===service)) &&
     (kind === "all" || p.solutionType === kind) &&
-    (p.name + " " + p.summary + " " + p.headline + " " + p.industry + " " + (p.country||"") + " " + p.solutionType + " " + p.features.map(f=>f.title).join(" ")).toLowerCase().includes(query.trim().toLowerCase())
+    (contributorIds(p).map(id=>findPerson(id)?.name).join(" ")+" "+(p.technologies||[]).join(" ")+" "+p.name + " " + p.summary + " " + p.headline + " " + p.industry + " " + (p.country||"") + " " + p.solutionType + " " + p.features.map(f=>f.title).join(" ")).toLowerCase().includes(query.trim().toLowerCase())
   ), [category, country, industry, kind, service, query]);
 
   return (
@@ -45,7 +48,7 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
       </div>
       <div className="mt-6 grid gap-4 rounded-xl bg-slate-50 p-5 md:grid-cols-2 xl:grid-cols-5">
         <label className="block text-sm font-semibold text-slate-800">Search projects
-          <input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="e.g. lending, learning, AI" className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700" />
+          <input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Project, contributor or technology" className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700" />
         </label>
         <label className="block text-sm font-semibold text-slate-800">Industry
           <select value={industry} onChange={e=>setIndustry(e.target.value)} className="mt-2 block w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700">
@@ -81,10 +84,10 @@ export default function ProjectsExplorer({ initialCategory = "all" }: { initialC
         <div className="mt-7 rounded-xl border border-slate-200 p-8"><h3 className="font-semibold">No projects match these filters</h3><p className="mt-2 text-slate-700">Try a broader search or another industry.</p><button onClick={()=>{setCategory("all");setCountry("all");setIndustry("all");setService("all");setKind("all");setQuery("");}} className="mt-4 font-semibold text-purple-800 hover:underline">Clear filters</button></div>
       ) : (
         <div className={"mt-7 grid gap-5 "+(visible.length>1?"md:grid-cols-2 lg:grid-cols-3":"max-w-3xl")}>
-          {visible.map(project=>(
+          {visible.map(project=>project.relationship==="student" ? <StudentProjectCard key={project.slug} project={project}/> : (
             <article key={project.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-purple-400">
                 <ProjectMedia slug={project.slug} title={project.name} />
-              <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="student"?"Student project":project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} {project.country&&<span className="inline-block normal-case tracking-normal font-medium">({project.country})</span>}</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} {project.country&&<span className="inline-block normal-case tracking-normal font-medium">({project.country})</span>}</p>
               <h3 className="mt-4 text-xl font-bold text-slate-950">{project.name}</h3>
               <p className="mt-2 font-semibold text-slate-800">{project.headline}</p>
               <p className="mt-3 flex-1 text-sm leading-7 text-slate-700">{project.summary}</p>

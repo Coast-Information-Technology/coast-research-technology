@@ -4,6 +4,10 @@ export type Project = {
   name: string;
   country?: "Nigeria" | "United Kingdom";
   contributorId?: string;
+  collaborators?: string[];
+  technologies?: string[];
+  caseStudy?: string;
+  inProgress?: boolean;
   relationship: ProjectCategory;
   industry: string;
   solutionType: string;
@@ -173,7 +177,7 @@ export const projects: Project[] = [
     publicUrl:"https://coastinfrastructure.netlify.app/"
   },
   {
-    slug:"padeespace", name:"PadeeSpace", relationship:"student", industry:"Education & careers",
+    slug:"padeespace", technologies:["React","JavaScript","CSS"], name:"PadeeSpace", relationship:"student", industry:"Education & careers",
     solutionType:"Web application", contributorId:"ibrahim-al-amin-akanji",
     eyebrow:"Collaborative learning", headline:"A place for students to find support and learn together.",
     summary:"Ibrahim Al-amin Akanji shaped the PadeeSpace brand and contributed to product planning, design and frontend development as part of the team.",
@@ -189,7 +193,7 @@ export const projects: Project[] = [
     publicUrl:"https://padeespace.com/"
   },
   {
-    slug:"dailyclose", name:"DailyClose", relationship:"student", industry:"Business services",
+    slug:"dailyclose", technologies:["React","Next.js","TypeScript","JavaScript","PostgreSQL","Git"], name:"DailyClose", relationship:"student", industry:"Business services",
     solutionType:"Web application", contributorId:"martins-olumide-adeyeni",
     eyebrow:"Daily sales reconciliation", headline:"Did today’s collections match today’s sales?",
     summary:"Martins Olumide Adeyeni developed DailyClose to help small businesses reconcile sales, investigate collection discrepancies and track their resolution.",
@@ -205,7 +209,7 @@ export const projects: Project[] = [
     publicUrl:"https://dailyclose-ng.netlify.app/"
   },
   {
-  "slug": "servicexpress",
+  "slug": "servicexpress", technologies:["Next.js","TypeScript","Node.js","MongoDB","Socket.IO","Paystack"], caseStudy:"https://my-portfolio-afeez.vercel.app/projects/servicexpress",
   "name": "ServiceXpress",
   "relationship": "student",
   "industry": "Local services",
@@ -233,9 +237,120 @@ export const projects: Project[] = [
   "engineering": "Afeez worked across React and Next.js interfaces, Node.js APIs and MongoDB. His work connected the details customers see with the requests and payments providers manage.",
   "evidence": "The provider dashboard shows active requests, completed jobs and orders alongside earnings and wallet balances. Afeez’s case study explains how the customer and provider workflows fit together.",
   "publicUrl": "https://servicexpressng.com/"
-}
+},
+
+  {
+    "slug": "esport-engine",
+    "name": "ESPORT ENGINE",
+    "relationship": "student",
+    "contributorId": "agboola-afeez",
+    "industry": "Sports technology",
+    "solutionType": "Web application",
+    "eyebrow": "Sports technology",
+    "headline": "Follow a match from kick-off to the league table",
+    "summary": "Afeez built views for fixtures, scores and standings so fans can follow teams across competitions.",
+    "challenge": "Different leagues return match data in different formats. A missing score can look like a goalless draw.",
+    "solution": "Afeez mapped incoming records to a common format and used fallback states when match information was missing.",
+    "features": [
+      {
+        "title": "Match centre",
+        "description": "Organised fixtures and score states into responsive cards."
+      },
+      {
+        "title": "Team browsing",
+        "description": "Connected team views to the relevant fixtures and standings."
+      }
+    ],
+    "engineering": "React and TypeScript separate API data mapping from presentation. Tailwind CSS supports layouts for different screen sizes.",
+    "evidence": "Open the match centre and compare the team and standings views. Live scores depend on the data provider.",
+    "publicUrl": "https://engine4-0frontend.vercel.app/",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "REST APIs",
+      "Tailwind CSS"
+    ],
+    "caseStudy": "https://my-portfolio-afeez.vercel.app/projects/football-app"
+  },
+  {
+    "slug": "hairxquisites",
+    "name": "HairXquisites",
+    "relationship": "student",
+    "contributorId": "agboola-afeez",
+    "industry": "E-commerce",
+    "solutionType": "Web application",
+    "eyebrow": "E-commerce",
+    "headline": "From product search to a confirmed order",
+    "summary": "Afeez worked on the storefront, checkout and order processing for a hair care business.",
+    "challenge": "A payment provider can send the same confirmation twice. A repeat message should never create a second order.",
+    "solution": "Afeez added server-side checks and designed repeated payment confirmations to resolve to the same order.",
+    "features": [
+      {
+        "title": "Shopping and checkout",
+        "description": "Built product browsing, category filters and account-based checkout."
+      },
+      {
+        "title": "Order tracking",
+        "description": "Connected payment confirmation with order history and inventory management."
+      }
+    ],
+    "engineering": "Next.js and TypeScript support the storefront and APIs. Prisma connects order data to PostgreSQL, with Paystack handling payments.",
+    "evidence": "The public site introduces the business. Afeez describes the order and stock workflows in his case study.",
+    "publicUrl": "https://hairxquisitefrontend.vercel.app/",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Paystack",
+      "Tailwind CSS"
+    ],
+    "caseStudy": "https://my-portfolio-afeez.vercel.app/projects/ecommerce-app"
+  },
+  {
+    "slug": "ticp",
+    "name": "TICP",
+    "relationship": "student",
+    "contributorId": "agboola-afeez",
+    "industry": "Market data",
+    "solutionType": "Web application",
+    "eyebrow": "Market data",
+    "headline": "Compare token prices and market movements",
+    "summary": "Afeez is developing a dashboard for exploring digital asset prices, trading volume and price charts.",
+    "challenge": "Market data changes frequently and arrives in different formats. Readers need to compare assets on a consistent basis.",
+    "solution": "The public dashboard groups market figures by asset and provides category filters and candlestick views.",
+    "features": [
+      {
+        "title": "Market overview",
+        "description": "Organised prices, trading volume and market capitalisation in a single view."
+      },
+      {
+        "title": "Portfolio tracking in development",
+        "description": "Afeez is working on watch-only portfolio views and transaction monitoring."
+      }
+    ],
+    "engineering": "Afeez describes a Next.js and TypeScript interface with a separate data layer for charting and wallet information.",
+    "evidence": "The public preview shows the market interface. Wallet tracking and live data connections are still in development.",
+    "publicUrl": "https://ti-cp.vercel.app/",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Charting API"
+    ],
+    "caseStudy": "https://my-portfolio-afeez.vercel.app/projects/crypto-wallet-tracker",
+    "inProgress": true
+  }
+
 ];
 
 export function projectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
+}
+
+export function contributorIds(project: Project) {
+  return Array.from(new Set([...(project.contributorId ? [project.contributorId] : []), ...(project.collaborators || [])]));
+}
+
+export function portfolioFor(id: string) {
+  return projects.filter(project => project.relationship === "student" && contributorIds(project).includes(id));
 }
