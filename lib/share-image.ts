@@ -65,7 +65,23 @@ const labels: Record<string,string> = {
   "/talent/ibrahim-al-amin-akanji": "Ibrahim Al-amin Akanji | CRT Talent",
   "/register": "Choose your account type | Coast Research Technology",
   "/login": "Welcome back! | Coast Research Technology",
-  "/forgot-password": "Password recovery | Coast Research Technology"
+  "/forgot-password": "Password recovery | Coast Research Technology",
+  "/training/courses": "Technology courses | Coast Research Technology",
+  "/training/admission": "Training admissions | Coast Research Technology",
+  "/jobs": "Jobs | Coast Research Technology",
+  "/profile": "My profile | Coast Research Technology",
+  "/bookmarks": "Bookmarks | Coast Research Technology",
+  "/dashboard": "Dashboard | Coast Research Technology",
+  "/dashboard/users": "Users | Coast Research Technology",
+  "/dashboard/newsletters": "Newsletters | Coast Research Technology",
+  "/dashboard/posts": "Posts | Coast Research Technology",
+  "/dashboard/comments": "Comments | Coast Research Technology",
+  "/dashboard/settings": "Settings | Coast Research Technology",
+  "/dashboard/talent-profile": "My talent profile | Coast Research Technology",
+  "/public/certificates": "Certificates | Coast Research Technology",
+  "/public/staffs": "Staff | Coast Research Technology",
+  "/public/students": "Students | Coast Research Technology",
+  "/public/alumni": "Alumni | Coast Research Technology"
 };
 
 export function socialPreview(path:string) {
@@ -76,5 +92,15 @@ export function socialPreview(path:string) {
   return {
     url:shareImage("/media/social/v2/"+name+".jpg"),
     width:1200, height:630, type:"image/jpeg", alt:labels[route]
+  };
+}
+
+// Section cards never embed account data, profile IDs or private document contents.
+export function sectionPreview(path:string) {
+  const images=[socialPreview(path)];
+  const title=labels[path];
+  return {
+    openGraph:{title,images},
+    twitter:{card:"summary_large_image" as const,title,images}
   };
 }
