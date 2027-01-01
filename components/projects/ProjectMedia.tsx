@@ -4,6 +4,7 @@ import MediaFilm from "@/components/MediaFilm";
 
 const covers: Record<string, { image: string }> = {
   "coast-infrastructure-systems": { image: "coast-infrastructure-hero" },
+  servicexpress: { image: "servicexpress" },
   dailyclose: { image: "dailyclose" },
   sharpcredit: { image: "sharpcredit-ussd-cover" },
   "sparkling-wave": { image: "sparkling-wave-hero" },
@@ -17,6 +18,7 @@ const previews: Record<string,string> = {
   "techedu-solution":"TechEdu Solution introduces its education and career services.",
   "noornest-cleaning":"Noornest presents its cleaning services and how to request a quote.",
   padeespace:"PadeeSpace introduces a community where students can connect and learn together.",
+  servicexpress:"ServiceXpress provider dashboard showing earnings, active requests and wallet balance",
   dailyclose:"DailyClose sales reconciliation homepage for small businesses",
   "coast-infrastructure-systems":"Coast Infrastructure Systems homepage featuring power and security services",
   sharpcredit:"SharpCredit mobile lending service using USSD",

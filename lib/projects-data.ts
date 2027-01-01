@@ -204,6 +204,36 @@ export const projects: Project[] = [
     evidence:"Martins tested the report calculations, checked that saved data persisted and tested access on desktop and mobile devices.",
     publicUrl:"https://dailyclose-ng.netlify.app/"
   },
+  {
+  "slug": "servicexpress",
+  "name": "ServiceXpress",
+  "relationship": "student",
+  "industry": "Local services",
+  "solutionType": "Web application",
+  "contributorId": "agboola-afeez",
+  "eyebrow": "Service marketplace",
+  "headline": "From finding a nearby provider to paying for the job",
+  "summary": "Agboola Afeez helped customers find local providers, agree on a job and manage payments in one web application.",
+  "challenge": "Customers often find a provider in one place, agree on the work in another and pay separately. ServiceXpress brings those steps into one marketplace.",
+  "solution": "Customers search by location, start a conversation and make a booking. Providers can respond to requests, check earnings and review their wallet balance.",
+  "features": [
+    {
+      "title": "Local search and booking",
+      "description": "Afeez built location-based matching and separate booking views for customers and providers."
+    },
+    {
+      "title": "Real-time communication",
+      "description": "He used Socket.IO for chat and added notifications to keep both sides informed as a booking changes."
+    },
+    {
+      "title": "Payments and wallet balances",
+      "description": "He integrated Paystack into an escrow-style payment flow and built wallet balance tracking."
+    }
+  ],
+  "engineering": "Afeez worked across React and Next.js interfaces, Node.js APIs and MongoDB. His work connected the details customers see with the requests and payments providers manage.",
+  "evidence": "The provider dashboard shows active requests, completed jobs and orders alongside earnings and wallet balances. Afeez’s case study explains how the customer and provider workflows fit together.",
+  "publicUrl": "https://my-portfolio-afeez.vercel.app/projects/servicexpress"
+}
 ];
 
 export function projectBySlug(slug: string): Project | undefined {
