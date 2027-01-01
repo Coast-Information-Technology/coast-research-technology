@@ -14,7 +14,7 @@ export function generateMetadata({params}:{params:{id:string}}){
     description:person ? person.role+" · "+person.project : undefined,
     twitter: {card:"summary_large_image" as const,images:[socialPreview("/talent/"+params.id)]},
     openGraph:{url:"/talent/"+params.id,images:[socialPreview("/talent/"+params.id)]},
-    alternates:{canonical:"/talent/"+params.id},robots:{index:false}};
+    alternates:{canonical:"/talent/"+params.id},robots:{index:person?.indexable===true}};
 }
 export function generateStaticParams(){return people.map(({id})=>({id}));}
 
@@ -103,5 +103,5 @@ export default function Profile({params}:{params:{id:string}}) {
   </main>
 }
 
-const icons:Record<string,typeof Code2>={"Brand Strategy":Layers,"Product Design":PenTool,"Visual Identity":Palette,"Digital Product Development":Layout,"Service marketplaces":Store,"E-commerce":ShoppingCart,"Real-time messaging":MessageCircle,"Payment integration":CreditCard};
+const icons:Record<string,typeof Code2>={"Frontend Engineering":Layout,"Full-Stack Development":Code2,"Software Architecture":Layers,"Brand Strategy":Layers,"Product Design":PenTool,"Visual Identity":Palette,"Digital Product Development":Layout,"Service marketplaces":Store,"E-commerce":ShoppingCart,"Real-time messaging":MessageCircle,"Payment integration":CreditCard};
 const logos:Record<string,typeof SiReact>={React:SiReact,"Next.js":SiNextdotjs,TypeScript:SiTypescript,JavaScript:SiJavascript,PostgreSQL:SiPostgresql,"Node.js":SiNodedotjs,MongoDB:SiMongodb,Figma:SiFigma,Git:SiGit,PHP:SiPhp,Prisma:SiPrisma,"Socket.IO":SiSocketdotio,"Tailwind CSS":SiTailwindcss};

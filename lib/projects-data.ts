@@ -6,6 +6,8 @@ export type Project = {
   contributorId?: string;
   collaborators?: string[];
   technologies?: string[];
+  repoUrl?: string;
+  repoLabel?: string;
   caseStudy?: string;
   inProgress?: boolean;
   relationship: ProjectCategory;
@@ -339,10 +341,133 @@ export const projects: Project[] = [
     ],
     "caseStudy": "https://my-portfolio-afeez.vercel.app/projects/crypto-wallet-tracker",
     "inProgress": true
-  }
-
+  },
+{
+  "slug": "circleup",
+  "name": "CircleUp",
+  "industry": "Productivity",
+  "solutionType": "Coordination platform",
+  "inProgress": true,
+  "headline": "Bring plans, people and responsibilities together",
+  "summary": "Michael leads development of CircleUp, a platform for coordinating tasks and responsibilities across personal, group and business workspaces.",
+  "challenge": "Plans and decisions get scattered across conversations, making it hard to see who is responsible for each task.",
+  "solution": "CircleUp separates personal, group and business workspaces. Each plan connects tasks, owners and conversations so teams can follow progress without mixing private work with shared decisions.",
+  "features": [
+    {
+      "title": "Workspace architecture",
+      "description": "Michael designs how plans, membership and permissions fit together across separate workspaces."
+    },
+    {
+      "title": "Product and API design",
+      "description": "He leads product planning, builds responsive interfaces and designs the APIs and data models behind them."
+    },
+    {
+      "title": "Consent and access",
+      "description": "He is developing role-based controls and consent-based messaging so people can decide how they collaborate."
+    }
+  ],
+  "engineering": "Michael uses Next.js for the interface and NestJS for the backend, with Prisma and PostgreSQL for data modelling. He resolved a deployment failure by aligning the Node.js version and installing development dependencies for both the root project and its workspaces.",
+  "evidence": "The public website explains the product and its planned workflows. Account access and collaboration features are still in development.",
+  "technologies": [
+    "React",
+    "Next.js",
+    "TypeScript",
+    "NestJS",
+    "Prisma",
+    "PostgreSQL",
+    "REST APIs",
+    "Vercel"
+  ],
+  "publicUrl": "https://circleup-user-frontend.vercel.app/",
+  "repoUrl": "https://github.com/SmartNOVA-Technology/circleup-user-frontend",
+  "repoLabel": "View frontend on GitHub",
+  "relationship": "student",
+  "contributorId": "adeleke-segun-michael",
+  "eyebrow": "Productivity"
+},
+{
+  "slug": "frontend-resilience-lab",
+  "name": "Frontend Resilience Lab",
+  "industry": "Developer tools",
+  "solutionType": "Interactive testing environment",
+  "headline": "What happens when a request fails?",
+  "summary": "Michael built an interactive lab for testing how interfaces respond to slow networks, errors, empty results and lost connections.",
+  "challenge": "A dashboard can look complete when data is available but leave people unsure what to do when the network fails.",
+  "solution": "Developers can configure a dashboard, choose a failure scenario and compare loading, success, error, empty and offline states without waiting for a real outage.",
+  "features": [
+    {
+      "title": "Network simulation",
+      "description": "Michael built configurable scenarios that let developers test how interfaces respond to delays and interruptions."
+    },
+    {
+      "title": "Reusable components",
+      "description": "He developed state-specific dashboard components, responsive navigation and a playground for comparing interface behaviour."
+    },
+    {
+      "title": "Repeatable tests",
+      "description": "He added presets, reports and locally saved preferences so developers can revisit a scenario."
+    }
+  ],
+  "engineering": "The interface uses React and TypeScript with Vite. Shared scenario data persists in browser storage so the simulator and playground can use the same settings. The lab uses simulated data.",
+  "evidence": "Open the demo to explore the scenario builder and network simulator. The repository includes the component API, TypeScript build checks and linting configuration.",
+  "technologies": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS",
+    "Framer Motion",
+    "React Router",
+    "Lucide"
+  ],
+  "publicUrl": "https://frontendresilience-lab.vercel.app/",
+  "repoUrl": "https://github.com/generalsmart01/frontendresilience-lab",
+  "relationship": "student",
+  "contributorId": "adeleke-segun-michael",
+  "eyebrow": "Developer tools"
+},
+{
+  "slug": "computer-care-system",
+  "name": "Computer Care System",
+  "industry": "IT services",
+  "solutionType": "Booking and service management application",
+  "headline": "Follow a repair from booking to service",
+  "summary": "Michael built a full-stack application that connects customer bookings, device records and technician assignments.",
+  "challenge": "A repair shop needs to know which device came in, who booked the service and which technician is responsible.",
+  "solution": "Customers choose a service and book a repair. Technicians and administrators manage the work through separate role-based views linked to the same device and booking records.",
+  "features": [
+    {
+      "title": "Role-based booking",
+      "description": "Michael built customer, technician and administrator workflows with separate access permissions."
+    },
+    {
+      "title": "Device records",
+      "description": "He connected bookings and customer devices to persistent MongoDB records."
+    },
+    {
+      "title": "Automated testing",
+      "description": "He added unit, integration and end-to-end test scripts for the application."
+    }
+  ],
+  "engineering": "Michael connected Next.js to MongoDB through Mongoose. He designed a repeatable setup process that can populate demo records without duplicating them each time it runs.",
+  "evidence": "The website presents the service catalogue and booking entry point. The public repository includes Vitest, Playwright and production smoke-test scripts.",
+  "technologies": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "MongoDB",
+    "Mongoose",
+    "Tailwind CSS",
+    "Docker",
+    "Vitest",
+    "Playwright"
+  ],
+  "publicUrl": "https://computer-care-system.vercel.app/",
+  "repoUrl": "https://github.com/generalsmart01/computer-care-system",
+  "relationship": "student",
+  "contributorId": "adeleke-segun-michael",
+  "eyebrow": "IT services"
+}
 ];
-
 export function projectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }

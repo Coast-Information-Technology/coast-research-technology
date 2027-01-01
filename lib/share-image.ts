@@ -81,6 +81,10 @@ const labels: Record<string,string> = {
   "/public/certificates": "Certificates | Coast Research Technology",
   "/public/staffs": "Staff | Coast Research Technology",
   "/public/students": "Students | Coast Research Technology",
+  "/talent/adeleke-segun-michael": "Adeleke Segun Michael | CRT Talent",
+  "/projects/circleup": "CircleUp | CRT Student Projects",
+  "/projects/frontend-resilience-lab": "Frontend Resilience Lab | CRT Student Projects",
+  "/projects/computer-care-system": "Computer Care System | CRT Student Projects",
   "/public/alumni": "Alumni | Coast Research Technology"
 };
 

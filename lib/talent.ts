@@ -4,6 +4,7 @@ export type Person = {
   firstName:string; intro:string; bio:string; featured?:string;
   id:string; name:string; field:string; role:string;
   skills:string; project:string; problem:string; work:string; modes:string[];
+  indexable?: boolean;
   crtStatus?: "In training" | "Programme completed" | "Graduated";
   status:string; specialisations?:string[]; skillGroups?:Record<string,string[]>;
   projectSlug:string; testing?:string; skillsTitle?:string; photo?:string; projectUrl?:string; githubUrl?:string; portfolioUrl?:string; caseStudy?:string; location?:string; experience?:string; education?:string; engagements?:string;
@@ -11,7 +12,7 @@ export type Person = {
 
 export const people:Person[] = [
   {
-    firstName:"Al-amin", intro:"Brand identity and interface design for digital products.",
+    crtStatus:"Graduated", firstName:"Al-amin", intro:"Brand identity and interface design for digital products.",
     bio:"Al-amin works across brand research, visual identity and interface design. On PadeeSpace, he helped shape the product from its first brand decisions through to the frontend.",
     id:"ibrahim-al-amin-akanji",
     name:"Ibrahim Al-amin Akanji",
@@ -35,7 +36,7 @@ export const people:Person[] = [
     githubUrl:"https://github.com/ibrahimAlamin347"
   },
   {
-    firstName:"Martins", intro:"Business software for checking daily sales and tracing missing collections.",
+    crtStatus:"Graduated", firstName:"Martins", intro:"Business software for checking daily sales and tracing missing collections.",
     bio:"Martins builds web applications for everyday business tasks. In DailyClose, he brought sales records, collection checks and follow-up work into one place and tested the results on desktop and mobile.",
     id:"martins-olumide-adeyeni",
     name:"Martins Olumide Adeyeni",
@@ -59,7 +60,7 @@ export const people:Person[] = [
     testing:"I tested report calculations, checked that saved data persisted and tested access on desktop and mobile devices."
   },
   {
-  firstName:"Afeez", featured:"esport-engine", intro:"Web applications that connect customers, service providers and payments.",
+  crtStatus:"Graduated", firstName:"Afeez", featured:"esport-engine", intro:"Web applications that connect customers, service providers and payments.",
   bio:"Afeez works on both sides of a web application, from the screens people use to the APIs that handle bookings, messages and orders. His projects span local services, online retail, sports and market data.",
   "id": "agboola-afeez",
   "name": "Agboola Afeez",
@@ -115,6 +116,105 @@ export const people:Person[] = [
   "experience": "Project and internship experience since 2022",
   "education": "B.Sc. Mechanical Engineering, University of Ilorin, 2023",
   "engagements": "Full-time, part-time, contract, freelance or internship"
+},
+{
+  "id": "adeleke-segun-michael",
+  "name": "Adeleke Segun Michael",
+  "firstName": "Michael",
+  "photo": "/team/segun-michael-adeleke.jpeg",
+  "crtStatus": "Graduated",
+  "indexable": true,
+  "role": "Software Engineer | Frontend Engineer | Product Builder",
+  "location": "Ibadan, Oyo State, Nigeria",
+  "field": "Software engineering and frontend application development",
+  "intro": "I build web applications that help people coordinate work and keep track of responsibilities.",
+  "bio": "Michael works across product planning, interface design, backend engineering and testing. He leads development of CircleUp and built a testing lab where developers can see how their interfaces behave when a request fails or a connection drops.",
+  "status": "Unavailable",
+  "modes": [
+    "Hybrid"
+  ],
+  "specialisations": [
+    "Frontend Engineering",
+    "Full-Stack Development",
+    "Software Architecture",
+    "Digital Product Development"
+  ],
+  "project": "CircleUp",
+  "projectSlug": "circleup",
+  "projectUrl": "https://circleup-user-frontend.vercel.app/",
+  "skills": "React · Next.js · TypeScript · NestJS · PostgreSQL",
+  "problem": "Plans and decisions get scattered across conversations, making it hard to see who is responsible for each task.",
+  "work": "I lead development of CircleUp, from product planning and system architecture to frontend and backend engineering. I design how people share plans, assign responsibilities and control access across personal, group and business workspaces.",
+  "education": "Computer Science, Miva Open University",
+  "githubUrl": "https://github.com/generalsmart01",
+  "skillGroups": {
+    "Frontend engineering": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Vite",
+      "Framer Motion",
+      "Responsive Web Development"
+    ],
+    "Frontend architecture and resilience": [
+      "Component Architecture",
+      "Reusable UI Components",
+      "State Management",
+      "Error Handling",
+      "Network State Simulation",
+      "Responsive Interface Design"
+    ],
+    "Backend development": [
+      "Node.js",
+      "NestJS",
+      "RESTful APIs",
+      "Prisma ORM",
+      "Mongoose",
+      "API Integration",
+      "Authentication and Authorisation"
+    ],
+    "Database management": [
+      "PostgreSQL",
+      "MongoDB",
+      "SQL",
+      "Database Design",
+      "Data Modelling"
+    ],
+    "Software engineering": [
+      "System Architecture",
+      "Product Planning",
+      "Software Testing",
+      "Application Security",
+      "Technical Documentation"
+    ],
+    "Software testing and quality assurance": [
+      "Unit Testing",
+      "Integration Testing",
+      "End-to-End Testing",
+      "Vitest",
+      "Playwright",
+      "ESLint"
+    ],
+    "Financial technology": [
+      "Payment Systems",
+      "Transaction Reconciliation",
+      "Transaction Monitoring",
+      "SQL-based Data Analysis"
+    ],
+    "Development and deployment tools": [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Postman",
+      "pgAdmin",
+      "Vercel",
+      "CI/CD"
+    ]
+  }
 }
 ];
 export const findPerson = (id?:string) => people.find(person=>person.id===id);

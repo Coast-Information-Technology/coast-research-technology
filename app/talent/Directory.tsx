@@ -29,7 +29,7 @@ export default function Directory(){
           </div>
         </div>
         {featured&&<div className="min-w-0 border-t border-slate-200 pt-6 md:border-l md:border-t-0 md:pl-7 md:pt-0">
-          <p className="text-xs font-bold uppercase tracking-widest text-purple-800">Featured project</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-purple-800">Featured project{featured.inProgress&&" · In development"}</p>
           <h3 className="mt-2 text-2xl font-bold">{featured.name}</h3>
           <Link href={"/projects/"+featured.slug} className="mt-4 block" aria-label={"Explore "+featured.name}><ProjectMedia slug={featured.slug} title={featured.name}/></Link>
           <p className="font-semibold">{featured.headline}</p>

@@ -53,6 +53,7 @@ export default function ProjectDetailPage({params}:PageProps){
           <p className="mt-5 max-w-4xl text-lg leading-8 text-slate-200">{project.summary}</p>
           <ProjectMedia slug={project.slug} title={project.name} detail />
           {project.publicUrl && <a href={project.publicUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-lg border border-purple-200 px-5 py-3 font-semibold text-white hover:bg-white hover:text-slate-950">{project.inProgress ? "Open preview" : student ? "Open live app" : "Visit public website"} <span className="ml-2" aria-hidden="true">↗</span></a>}
+          {project.repoUrl && <a className="mt-7 mx-5 inline-flex font-semibold text-white underline underline-offset-4" href={project.repoUrl} target="_blank" rel="noopener noreferrer">{project.repoLabel || "View code on GitHub"} ↗</a>}
           {project.caseStudy && <a className="mt-7 mx-5 inline-flex font-semibold text-white underline underline-offset-4" href={project.caseStudy} target="_blank" rel="noopener noreferrer">Read project case study ↗</a>}
         </div>
       </section>
