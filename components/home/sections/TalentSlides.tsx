@@ -78,6 +78,7 @@ export default function TalentSlides(){
         <div><h3 className="text-xl font-semibold">{p.name}</h3><p className="mt-1 text-purple-100">{p.role}</p></div>
       </div>
       {(p.status||p.modes.length>0)&&<div className="mt-4 flex flex-wrap items-center gap-3"><Availability status={p.status}/><span className="text-sm text-purple-100">{p.modes.join(" · ")}</span></div>}
+      {p.crtStatus&&<p className="mt-3 text-sm text-purple-100">CRT training status · {p.crtStatus}</p>}
       <p className="mt-5 font-semibold">{p.project}</p>
       <p className="my-2 text-sm text-purple-200">{p.skills}</p>
       <p className="flex-1 leading-6 text-purple-50">{p.work}</p>

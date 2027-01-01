@@ -4,6 +4,7 @@ export type Person = {
   firstName:string; intro:string; bio:string; featured?:string;
   id:string; name:string; field:string; role:string;
   skills:string; project:string; problem:string; work:string; modes:string[];
+  crtStatus?: "In training" | "Programme completed" | "Graduated";
   status:string; specialisations?:string[]; skillGroups?:Record<string,string[]>;
   projectSlug:string; testing?:string; skillsTitle?:string; photo?:string; projectUrl?:string; githubUrl?:string; portfolioUrl?:string; caseStudy?:string; location?:string; experience?:string; education?:string; engagements?:string;
 };

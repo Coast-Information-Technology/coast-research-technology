@@ -17,6 +17,7 @@ export default function Directory(){
             <div className="min-w-0 flex-1 basis-48"><h2 className="text-2xl font-bold tracking-tight">{p.name}</h2><p className="mt-1 text-slate-700">{p.role}</p></div>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3 text-sm"><Availability status={p.status}/>{p.modes.join(" · ")}</div>
+          {p.crtStatus&&<p className="mt-3 text-sm font-medium text-purple-800">CRT training status · {p.crtStatus}</p>}
           <h3 className="mt-6 font-semibold">Specialisations</h3>
           <p className="mt-1 leading-7 text-slate-700">{p.specialisations?.join(" · ")||p.field}</p>
           <h3 className="mt-5 font-semibold">{p.skillsTitle||"Creative and technical skills"}</h3>

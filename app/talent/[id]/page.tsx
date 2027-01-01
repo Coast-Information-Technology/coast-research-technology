@@ -37,7 +37,7 @@ export default function Profile({params}:{params:{id:string}}) {
         <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{p.name}</h1>
         <p className="my-4 text-xl font-semibold text-purple-200">{p.role}</p>
         <p className="max-w-xl text-lg leading-8">{p.intro}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-3 text-sm"><Availability status={p.status}/>{p.location}</div>
+        <div className="mt-6 flex flex-wrap items-center gap-3 text-sm"><Availability status={p.status}/>{p.location}{p.crtStatus&&<span className="rounded-md border border-purple-300 px-3 py-1 text-sm text-purple-100">CRT · {p.crtStatus}</span>}</div>
         <div className="mt-7 flex flex-wrap items-center gap-5 font-semibold">
           <Link className={styles.action} href={contact}>{action} →</Link>
           {works.length>0&&<a href="#project-portfolio">Explore projects ↓</a>}
@@ -58,7 +58,7 @@ export default function Profile({params}:{params:{id:string}}) {
       <div className="rounded-2xl border border-purple-100 bg-purple-50 p-6">
         <h3 className="text-lg font-semibold">Professional details</h3>
         <dl className="mt-3 divide-y divide-purple-200">
-          {[[ "Portfolio",count],["Work preference",p.modes.join(" · ")],["Engagements",p.engagements],["Experience",p.experience],["Education",p.education]].map(([label,value])=>value&&<div key={label} className="flex flex-wrap justify-between gap-2 py-3"><dt className="font-semibold">{label}</dt><dd>{value}</dd></div>)}
+          {[[ "Portfolio",count],["CRT training status",p.crtStatus],["Work preference",p.modes.join(" · ")],["Engagements",p.engagements],["Experience",p.experience],["Education",p.education]].map(([label,value])=>value&&<div key={label} className="flex flex-wrap justify-between gap-2 py-3"><dt className="font-semibold">{label}</dt><dd>{value}</dd></div>)}
         </dl>
       </div>
     </section>
