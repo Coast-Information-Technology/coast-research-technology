@@ -232,7 +232,7 @@ export const projects: Project[] = [
   ],
   "engineering": "Afeez worked across React and Next.js interfaces, Node.js APIs and MongoDB. His work connected the details customers see with the requests and payments providers manage.",
   "evidence": "The provider dashboard shows active requests, completed jobs and orders alongside earnings and wallet balances. Afeez’s case study explains how the customer and provider workflows fit together.",
-  "publicUrl": "https://my-portfolio-afeez.vercel.app/projects/servicexpress"
+  "publicUrl": "https://servicexpressng.com/"
 }
 ];
 

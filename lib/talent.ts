@@ -101,6 +101,7 @@ export const people:Person[] = [
   "work": "I built features for both customers and service providers. Customers can find nearby providers and discuss a job in real time. I connected the booking process to payment handling, wallet balances and email updates.",
   "githubUrl": "https://github.com/Drealtimmex",
   "portfolioUrl": "https://my-portfolio-afeez.vercel.app/",
+  "projectUrl": "https://servicexpressng.com/",
   "caseStudy": "https://my-portfolio-afeez.vercel.app/projects/servicexpress",
   "location": "Oyo State, Nigeria",
   "experience": "Project and internship experience since 2022",

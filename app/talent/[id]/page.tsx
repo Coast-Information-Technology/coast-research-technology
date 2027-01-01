@@ -32,9 +32,11 @@ export default function Profile({params}:{params:{id:string}}) {
     <p className="leading-7">{p.problem}</p>
     <h3 className="mb-2 mt-6 text-xl font-semibold">{p.testing?"My contribution and testing":"My contribution"}</h3>
     <p className="mb-7 leading-7">{p.work}{p.testing&&" "+p.testing}</p>
-    {p.projectSlug&&<Link href={"/projects/"+p.projectSlug} className="mr-6 inline-block font-semibold text-purple-800 underline underline-offset-4">Explore the student project →</Link>}
-    {p.caseStudy&&<a className="inline-block font-semibold text-purple-800 underline underline-offset-4" href={p.caseStudy}>Read the case study ↗</a>}
-    {p.projectUrl&&<a className="font-semibold text-purple-800 underline underline-offset-4" href={p.projectUrl} target="_blank" rel="noopener noreferrer">Visit {p.project} ↗</a>}
+    <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4 font-semibold text-purple-800 underline-offset-4">
+      {p.projectUrl&&<a className="underline" href={p.projectUrl} target="_blank" rel="noopener noreferrer">{p.caseStudy ? "Open live app" : "Visit "+p.project} ↗</a>}
+      {p.projectSlug&&<Link href={"/projects/"+p.projectSlug} className="underline">Explore the student project →</Link>}
+      {p.caseStudy&&<a className="underline" href={p.caseStudy} target="_blank" rel="noopener noreferrer">Read the case study ↗</a>}
+    </div>
     {p.skillGroups&&<section className="my-9 rounded-2xl border border-slate-200 bg-white p-6">
       <h2 className="text-2xl font-semibold">{p.skillsTitle||"Creative and technical skills"}</h2>
       <dl className="my-5 divide-y divide-slate-200">{Object.entries(p.skillGroups).map(([name,items])=><div key={name} className="grid gap-2 py-4 sm:grid-cols-[12rem_1fr]"><dt className="font-semibold">{name}</dt><dd className="leading-7 text-slate-700">{items.join(" · ")}</dd></div>)}</dl>
