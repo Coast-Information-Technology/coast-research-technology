@@ -7,7 +7,7 @@ import ProjectMedia from "@/components/projects/ProjectMedia";
 
 import {services,projectServices} from "@/lib/engineering";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { projects, type ProjectCategory } from "@/lib/projects-data";
 
 type Category = "all" | ProjectCategory | "student" | "research";
@@ -49,15 +49,30 @@ export default function ProjectsExplorer({filters={}}:{filters?:Record<string,st
   const page=Number.isSafeInteger(requested)&&requested>0&&requested<=pages?requested:1;
   const start=(page-1)*PAGE_SIZE;
   const cards=visible.slice(start,start+PAGE_SIZE);
-  const pageHref=(target:number)=>{
+  const filterParams=useMemo(()=>{
     const params=new URLSearchParams();
     for(const [key,value] of Object.entries({category,country,industry,service,kind})){
       if(value!=="all") params.set(key,value);
     }
     if(query) params.set("q",query);
+    return params.toString();
+  },[category,country,industry,service,kind,query]);
+  const pageHref=(target:number)=>{
+    const params=new URLSearchParams(filterParams);
     if(target>1) params.set("page",String(target));
     return "/projects"+(params.toString()?"?"+params.toString():"")+"#project-results";
   };
+  useEffect(()=>{
+    const url=new URL(window.location.href);
+    const next=new URLSearchParams(filterParams);
+    if(page>1) next.set("page",String(page));
+    for(const key of ["category","country","industry","service","kind","q","page"]){
+      const value=next.get(key);
+      if(value===null) url.searchParams.delete(key);
+      else url.searchParams.set(key,value);
+    }
+    if(url.href!==window.location.href) window.history.replaceState(null,"",url.href);
+  },[filterParams,page]);
   const pagingStyle="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-200 px-3 text-sm font-semibold text-purple-800 hover:bg-purple-50";
   return (
     <section id="crt-coast-systems" aria-labelledby="projects-explorer-title" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-12 lg:px-8">
@@ -121,14 +136,14 @@ export default function ProjectsExplorer({filters={}}:{filters?:Record<string,st
           ))}
         </div>
         {pages>1 && <nav aria-label="Project pages" className="mt-10 flex flex-wrap items-center justify-center gap-2">
-          {page>1 && <Link className={pagingStyle} rel="prev" onClick={()=>setRequested(page-1)} href={pageHref(page-1)}>← Previous</Link>}
+          {page>1 && <a className={pagingStyle} rel="prev" href={pageHref(page-1)}>← Previous</a>}
           {Array.from({length:pages},(_,i)=>i+1).map(n=>{
             if(n!==1&&n!==pages&&Math.abs(page-n)>1) return Math.abs(page-n)===2?<span key={n} aria-hidden="true">…</span>:null;
             return n===page
               ? <span key={n} aria-current="page" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-purple-800 text-sm font-bold text-white">{n}</span>
-              : <Link key={n} className={pagingStyle} aria-label={"Page "+n} onClick={()=>setRequested(n)} href={pageHref(n)}>{n}</Link>
+              : <a key={n} className={pagingStyle} aria-label={"Page "+n} href={pageHref(n)}>{n}</a>
           })}
-          {page<pages && <Link className={pagingStyle} rel="next" onClick={()=>setRequested(page+1)} href={pageHref(page+1)}>Next →</Link>}
+          {page<pages && <a className={pagingStyle} rel="next" href={pageHref(page+1)}>Next →</a>}
         </nav>}
         </div>
       )}
