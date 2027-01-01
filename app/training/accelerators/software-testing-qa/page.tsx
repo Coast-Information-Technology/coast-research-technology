@@ -1,11 +1,12 @@
 import CourseSchema from "@/components/CourseSchema";
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 import AcceleratorPage from "@/components/AcceleratorPage";
 import { acceleratorList } from "@/lib/training-links";
 
 const track = acceleratorList.find(a=>a.slug==="software-testing-qa")!;
 export const metadata = {
-  openGraph: { url:"/training/accelerators/software-testing-qa",  images: [shareImage("/media/social/accelerator-software-testing-qa.png")] },
+  twitter: {card:"summary_large_image" as const,images:[socialPreview("/training/accelerators/software-testing-qa")]},
+    openGraph: { url:"/training/accelerators/software-testing-qa",  images: [socialPreview("/training/accelerators/software-testing-qa")] },
   
   title: track.title+" Accelerator in Ibadan | CRT",
   description: track.summary+" Three months of in-person training in Ibadan. A practical entry assessment is required.",

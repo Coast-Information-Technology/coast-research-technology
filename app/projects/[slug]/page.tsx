@@ -1,5 +1,5 @@
 import StudentProjectCard from "@/components/projects/StudentProjectCard";
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 import ProjectMedia from "@/components/projects/ProjectMedia";
 import {findPerson} from "@/lib/talent";
 import {projectServices,projectService,servicePath,discuss} from "@/lib/engineering";
@@ -20,8 +20,8 @@ export function generateMetadata({params}:PageProps): Metadata {
     coastlink24:"See how CoastLink24 connects lenders with payroll data, repayment mandates, reconciliation and reporting."
   };
   const description=summaries[project.slug] || project.summary;
-  const socialCard = ["asancha", "coast-infrastructure-systems", "coastlink24", "conceptual-integrated-consulting", "hysync-global", "noornest-cleaning", "sharpcredit", "sparkling-wave", "techedu-solution"].includes(project.slug) ? "project-" + project.slug : "projects";
-  return {alternates:{canonical:"/projects/"+project.slug},title:`${project.name} — ${project.relationship==="student"?"Student Project":"Engineering Case Study"} | Coast Research Technology`,description,openGraph: { url:"/projects/"+project.slug, images: [shareImage(project.relationship === "student" ? `/media/projects/${project.slug}.webp` : `/media/social/${socialCard}.png`)], title:`${project.name} | Coast Research Technology`,description,type:"article"}};
+  return {alternates:{canonical:"/projects/"+project.slug},title:`${project.name} — ${project.relationship==="student"?"Student Project":"Engineering Case Study"} | Coast Research Technology`,description,twitter: {card:"summary_large_image" as const,images:[socialPreview("/projects/"+project.slug)]},
+    openGraph: { url:"/projects/"+project.slug, images: [socialPreview("/projects/"+project.slug)], title:`${project.name} | Coast Research Technology`,description,type:"article"}};
 }
 export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);

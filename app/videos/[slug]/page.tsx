@@ -1,3 +1,4 @@
+import {socialPreview} from "@/lib/share-image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { origin, videoObject, videos, watchPath } from "@/lib/videos";
@@ -13,13 +14,13 @@ export function generateMetadata({params}: Props): Metadata {
   const v = videos.find(item => item.slug === params.slug);
   if (!v) notFound();
   const url = origin + watchPath(v);
-  const image = origin + v.poster;
+  const image = socialPreview(watchPath(v));
   return {
     title:v.name+" | CRT", description:v.description, alternates:{canonical:url},
     robots:{index:true,follow:true,googleBot:{"max-video-preview":-1,"max-image-preview":"large"}},
     openGraph:{
       type:"video.other", url, title:v.name, description:v.description,
-      images:[{url:image,alt:v.name}],
+      images:[image],
       videos:[{url:origin+v.src,type:"video/mp4",width:v.width,height:v.height}]
     },
     twitter:{card:"summary_large_image",title:v.name,description:v.description,images:[image]}

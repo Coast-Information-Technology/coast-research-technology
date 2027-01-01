@@ -1,4 +1,4 @@
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 import WorkExample from "@/components/WorkExample";
 import ProjectMedia from "@/components/projects/ProjectMedia";
 import MediaFilm from "@/components/MediaFilm";
@@ -7,7 +7,8 @@ import { EngineeringCTA, ServiceCards } from "@/components/EngineeringUI";
 import { projects } from "@/lib/projects-data";
 
 export const metadata = {
-  openGraph: { url:"/systems-engineering",  images: [shareImage("/media/social/engineering.png")] },
+  twitter: {card:"summary_large_image" as const,images:[socialPreview("/systems-engineering")]},
+    openGraph: { url:"/systems-engineering",  images: [socialPreview("/systems-engineering")] },
   
   title: "Software Development & Systems Engineering in Ibadan | CRT",
   description:

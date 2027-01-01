@@ -1,8 +1,9 @@
 import PolicyPage from "@/components/PolicyPage";
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 const title="Website terms";
 const lead="Use this website to explore CRT’s work, compare programmes and request help from our team.";
-export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/terms"},openGraph: { url:"/terms", images:[shareImage("/media/social/home.png")]}};
+export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/terms"},twitter: {card:"summary_large_image" as const,images:[socialPreview("/terms")]},
+    openGraph: { url:"/terms", images:[socialPreview("/terms")]}};
 const sections=[
   [
     "Enquiries and appointments",

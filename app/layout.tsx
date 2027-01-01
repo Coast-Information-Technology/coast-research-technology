@@ -1,3 +1,4 @@
+import {socialPreview} from "@/lib/share-image";
 import OfflineSupport from "./OfflineSupport";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   },
   description: "Systems engineering, implementation, and practical technical capability development at Coast Research Technology.",
   openGraph: {
+    images: [socialPreview("/")],
     siteName: "Coast Research Technology",
     locale: "en_NG",
     type: "website",

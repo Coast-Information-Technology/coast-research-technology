@@ -1,10 +1,12 @@
+import {socialPreview} from "@/lib/share-image";
 // app/(auth)/register/page.tsx
 // Public selection and inactive account screens. No credentials are collected.
 import AccountLayout from "@/components/AccountLayout";
 import Link from "next/link";
 import { ArrowLeft, Briefcase, ChevronRight, GraduationCap, Users } from "lucide-react";
 
-export const metadata = {title:"Register | Coast Research Technology",robots:{index:false}};
+export const metadata = {title:"Register | Coast Research Technology",twitter: {card:"summary_large_image" as const,images:[socialPreview("/register")]},
+    openGraph:{url:"/register",images:[socialPreview("/register")]},robots:{index:false}};
 
 const options = [
   {id:"student",name:"Student",icon:GraduationCap,action:"Activate student account",

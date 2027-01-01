@@ -1,8 +1,9 @@
 import PolicyPage from "@/components/PolicyPage";
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 const title="Training terms";
 const lead="What to expect when applying for and attending a CRT programme in Ibadan.";
-export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/training/terms"},openGraph: { url:"/training/terms", images:[shareImage("/media/social/home.png")]}};
+export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/training/terms"},twitter: {card:"summary_large_image" as const,images:[socialPreview("/training/terms")]},
+    openGraph: { url:"/training/terms", images:[socialPreview("/training/terms")]}};
 const sections=[
   [
     "Before you enrol",

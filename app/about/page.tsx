@@ -1,4 +1,4 @@
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   title: "About Coast Research Technology | Systems Engineering & Capability",
   description: "Discover why Coast Research Technology develops people, systems, and technical capability through engineering, implementation, projects, and structured learning.",
   alternates: { canonical: "https://coastresearchtechnology.com/about" },
-  openGraph: { images: [shareImage("/media/social/about.png")],  title: "About Coast Research Technology", description: "A systems engineering company built to develop capability.", url: "https://coastresearchtechnology.com/about", type: "website" },
+  twitter: {card:"summary_large_image" as const,images:[socialPreview("/about")]},
+    openGraph: { images: [socialPreview("/about")],  title: "About Coast Research Technology", description: "A systems engineering company built to develop capability.", url: "https://coastresearchtechnology.com/about", type: "website" },
 };
 
 const model = [

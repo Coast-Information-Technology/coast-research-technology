@@ -1,4 +1,4 @@
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 import WorkExample from "@/components/WorkExample";
 import ProjectMedia from "@/components/projects/ProjectMedia";
 import ProgrammeTabs from "./ProgrammeTabs";
@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   title: "Software Engineering & Tech Training in Ibadan | CRT",
   description: "Develop practical systems capability at Coast Research Technology, Ibadan. Explore software development, cybersecurity, data analytics, AI, database and mobile training.",
   alternates: { canonical: "https://coastresearchtechnology.com/training" },
-  openGraph: { images: [shareImage("/media/social/training.png")], 
+  twitter: {card:"summary_large_image" as const,images:[socialPreview("/training")]},
+    openGraph: { images: [socialPreview("/training")], 
     title: "Technology Training in Ibadan | Coast Research Technology",
     description: "Learn to work in tech—or build your own systems. Practice-led training, projects and technical reviews at CRT in Ibadan.",
     url: "https://coastresearchtechnology.com/training",

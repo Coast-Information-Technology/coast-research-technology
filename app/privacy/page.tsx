@@ -1,8 +1,9 @@
 import PolicyPage from "@/components/PolicyPage";
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 const title="Privacy notice";
 const lead="How Coast Research Technology (CRT) handles information when you use this website or ask us to contact you.";
-export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/privacy"},openGraph: { url:"/privacy", images:[shareImage("/media/social/home.png")]}};
+export const metadata={title:title+" | CRT",description:lead,alternates:{canonical:"/privacy"},twitter: {card:"summary_large_image" as const,images:[socialPreview("/privacy")]},
+    openGraph: { url:"/privacy", images:[socialPreview("/privacy")]}};
 const sections=[
   [
     "What we collect",

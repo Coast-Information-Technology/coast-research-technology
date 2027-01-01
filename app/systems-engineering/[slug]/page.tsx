@@ -1,5 +1,5 @@
 import ProjectMedia from "@/components/projects/ProjectMedia";
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 import WorkExample from "@/components/WorkExample";
 import { decisions } from "@/lib/service-decisions";
 import Link from "next/link";
@@ -23,12 +23,12 @@ export function generateMetadata({ params }: Props) {
   const url = servicePath(s.slug);
   const description =
     s.short + " CRT serves organisations in Nigeria and the UK.";
-  const socialCard = ["ai-solutions", "api-development-integration", "business-automation", "business-systems", "cloud-infrastructure-deployment", "database-design", "enterprise-software-development", "mobile-app-development", "software-maintenance", "ussd-application-development", "web-application-development", "website-development"].includes(s.slug) ? "service-" + s.slug : "engineering";
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { images: [shareImage(`/media/social/${socialCard}.png`)],  title, description, url, type: "website" },
+    twitter: {card:"summary_large_image" as const,images:[socialPreview(url)]},
+    openGraph: { images: [socialPreview(url)],  title, description, url, type: "website" },
   };
 }
 export default async function ServicePage({ params }: Props) {

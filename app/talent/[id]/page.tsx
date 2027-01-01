@@ -1,3 +1,4 @@
+import {socialPreview} from "@/lib/share-image";
 import StudentProjectCard from "@/components/projects/StudentProjectCard";
 import {portfolioFor} from "@/lib/projects-data";
 import {Layers, PenTool, Palette, Layout, ShoppingCart, MessageCircle, CreditCard, Code2, Store, ArrowUpRight} from "lucide-react";
@@ -11,7 +12,8 @@ export function generateMetadata({params}:{params:{id:string}}){
   const person=findPerson(params.id);
   return {title:person ? person.name+" | CRT Talent" : "Talent profile | CRT",
     description:person ? person.role+" · "+person.project : undefined,
-    openGraph:{url:"/talent/"+params.id,images:["/media/social/talent.png"]},
+    twitter: {card:"summary_large_image" as const,images:[socialPreview("/talent/"+params.id)]},
+    openGraph:{url:"/talent/"+params.id,images:[socialPreview("/talent/"+params.id)]},
     alternates:{canonical:"/talent/"+params.id},robots:{index:false}};
 }
 export function generateStaticParams(){return people.map(({id})=>({id}));}

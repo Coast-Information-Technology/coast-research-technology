@@ -1,10 +1,11 @@
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 import Link from "next/link";
 import {Compass} from "lucide-react";
 import Enquiry from "@/app/contact/Enquiry";
 
 export const metadata={
-  openGraph: { url:"/training/pathfinder",  images: [shareImage("/media/social/pathfinder.png")] },
+  twitter: {card:"summary_large_image" as const,images:[socialPreview("/training/pathfinder")]},
+    openGraph: { url:"/training/pathfinder",  images: [socialPreview("/training/pathfinder")] },
   
   title:"CRT PathFinder | Technology Programme Guidance in Ibadan",
   description:"Explore your interests and get personal guidance from CRT admissions on choosing a technology programme.",

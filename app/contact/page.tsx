@@ -1,5 +1,5 @@
 import {address} from "@/lib/office";
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 import MediaFilm from "@/components/MediaFilm";
 import {getServicePrices} from "@/lib/service-pricing";
 import {serviceFor,projectService} from "@/lib/engineering";
@@ -12,7 +12,8 @@ import Enquiry from "./Enquiry";
 export const metadata = {
   alternates: {canonical:"/contact"},
   description:"Contact CRT in Ibadan about training, technology projects, recruitment or verification. Request a weekday office visit.",
-  openGraph: { url:"/contact",  images: [shareImage("/media/social/contact.png")] },
+  twitter: {card:"summary_large_image" as const,images:[socialPreview("/contact")]},
+    openGraph: { url:"/contact",  images: [socialPreview("/contact")] },
   title: "Contact CRT | Training, projects and appointments"};
 
 const topics = [

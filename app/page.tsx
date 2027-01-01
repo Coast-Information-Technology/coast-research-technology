@@ -1,4 +1,4 @@
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 import type { Metadata } from "next";
 import Homepage from "@/components/home/Homepage";
 
@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   description:
     "CRT builds and supports technology systems for organisations across Nigeria and the United Kingdom and trains technology professionals in Ibadan.",
   alternates: { canonical: "https://coastresearchtechnology.com/" },
-  openGraph: { images: [shareImage("/media/social/home.png")], 
+  twitter: {card:"summary_large_image" as const,images:[socialPreview("/")]},
+    openGraph: { images: [socialPreview("/")], 
     title: "Systems Built. Capability Developed. | Coast Research Technology",
     description:
       "CRT builds and supports technology systems for organisations across Nigeria and the United Kingdom and trains technology professionals in Ibadan.",

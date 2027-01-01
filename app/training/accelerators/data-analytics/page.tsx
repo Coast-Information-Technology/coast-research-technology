@@ -1,11 +1,12 @@
 import CourseSchema from "@/components/CourseSchema";
-import {shareImage} from "@/lib/share-image";
+import {socialPreview} from "@/lib/share-image";
 import AcceleratorPage from "@/components/AcceleratorPage";
 import { acceleratorList } from "@/lib/training-links";
 
 const track = acceleratorList.find(a=>a.slug==="data-analytics")!;
 export const metadata = {
-  openGraph: { url:"/training/accelerators/data-analytics",  images: [shareImage("/media/social/accelerator-data-analytics.png")] },
+  twitter: {card:"summary_large_image" as const,images:[socialPreview("/training/accelerators/data-analytics")]},
+    openGraph: { url:"/training/accelerators/data-analytics",  images: [socialPreview("/training/accelerators/data-analytics")] },
   
   title: track.title+" Accelerator in Ibadan | CRT",
   description: track.summary+" Three months of in-person training in Ibadan. A practical entry assessment is required.",

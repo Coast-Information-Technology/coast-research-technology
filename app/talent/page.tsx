@@ -1,4 +1,4 @@
-import { shareImage } from "@/lib/share-image";
+import { socialPreview } from "@/lib/share-image";
 import Directory from "./Directory";
 import Panels from "./Panels";
 import styles from "./panels.module.css";
@@ -10,12 +10,13 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: "/talent" },
-  openGraph: {
+  twitter: {card:"summary_large_image" as const,images:[socialPreview("/talent")]},
+    openGraph: {
     title,
     description,
     url: "/talent",
     type: "website",
-    images: [shareImage("/media/social/talent.png")],
+    images: [socialPreview("/talent")],
   },
 };
 
