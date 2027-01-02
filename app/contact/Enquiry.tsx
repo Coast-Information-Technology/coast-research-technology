@@ -2,7 +2,7 @@
 
 import VisitPicker from "./VisitPicker";
 import {validVisit} from "@/lib/visits";
-import { diplomas, accelerators } from "@/lib/training-links";
+import { groups, levels, programmeOptions } from "@/lib/academy-options";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import PathFinderForm from "./PathFinderForm";
 import Link from "next/link";
@@ -24,23 +24,6 @@ const prompts: Record<string,string[]> = {
 };
 
 const input="mt-2 block w-full rounded-lg border border-slate-300 bg-white p-3 font-normal text-slate-950 focus:border-purple-700";
-const programmeGroup=(label:string,courses:string[][])=>({
-  label,options:courses.map(([slug,name])=>{
-    const title=name.replace(" (3-month accelerator)","");
-    return {slug,name,title,value:label+" — "+title};
-  })
-});
-const groups=[
-  programmeGroup("Professional programmes (7 months)",diplomas),
-  programmeGroup("Accelerator programmes (3 months)",accelerators),
-];
-const levels = [
-  ["Beginner","I’m just starting"],
-  ["Intermediate","I can complete basic tasks independently"],
-  ["Advanced","I can work on complex projects"],
-  ["Not sure","I’d like help assessing my level"],
-];
-const programmeOptions=groups.flatMap(group=>group.options);
 function AcademyField({label,preset}:{label:string;preset?:string}) {
   if(label==="Do you have a personal laptop?")return (
     <select required className={input} name={label} defaultValue="">
@@ -115,8 +98,10 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
     if(get("website")||!get("Your name")||!get("Message")){setState("failed");return;}
     setState("sending");
     try{
-      const response=await fetch("/enquiries.html",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
-      if(!response.ok)throw Error();
+      const response=topic==="siwes"
+        ? await fetch("/.netlify/functions/siwes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(data.entries()))})
+        : await fetch("/enquiries.html",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
+      if(!response.ok || (topic==="siwes" && (await response.json()).accepted!==true))throw Error();
       form.reset();setService(initial||"");expand(!initial);markChanged(false);setState("sent");
     }catch{setState("failed");}
   }
@@ -190,7 +175,7 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
       <p className="text-sm leading-6">Read how CRT uses your details in our <Link className="font-semibold underline" href="/privacy" target="_blank" rel="noopener">privacy notice</Link>.</p>
       <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" name="consent" required/>CRT may contact me about this enquiry.</label>
       <button disabled={state==="sending"} className="rounded-lg bg-purple-800 px-6 py-3 font-semibold text-white hover:bg-purple-950 disabled:opacity-60">{state==="sending"?"Sending…":topic==="introduction"?"Request an introduction":topic==="appointment"?"Request appointment":"Send enquiry"}</button>
-      {state==="failed"&&<p role="alert">We couldn’t confirm your submission. Check the fields and your connection, or <a className="underline" href="#contact-options">contact CRT directly</a>.</p>}
+      {state==="failed"&&<p role="alert">We couldn’t confirm your submission. Your answers are still here. Check the fields and try again, or {topic==="siwes"?<a className="underline" href={"mailto:"+contactEmail(topic)}>email CRT Academy</a>:<a className="underline" href="#contact-options">contact CRT directly</a>}.</p>}
     </form>
   );
 }
