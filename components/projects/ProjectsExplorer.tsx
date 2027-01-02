@@ -40,7 +40,7 @@ export default function ProjectsExplorer({filters={}}:{filters?:Record<string,st
     (category === "all" || p.relationship === category || (category==="student" && p.portfolio)) &&
     (country === "all" || p.country === country) &&
     (industry === "all" || p.industry === industry) &&
-    (service === "all" || (p.relationship==="student"&&p.slug!=="stocktrace"&&service==="web-application-development") || projectServices(p.slug).some(s=>s.slug===service)) &&
+    (service === "all" || (p.relationship==="student"&&!["stocktrace","boardflow"].includes(p.slug)&&service==="web-application-development") || projectServices(p.slug).some(s=>s.slug===service)) &&
     (kind === "all" || p.solutionType === kind) &&
     (contributorIds(p).map(id=>findPerson(id)?.name).join(" ")+" "+(p.technologies||[]).join(" ")+" "+p.name + " " + p.summary + " " + p.headline + " " + p.industry + " " + (p.country||"") + " " + p.solutionType + " " + p.features.map(f=>f.title).join(" ")).toLowerCase().includes(query.trim().toLowerCase())
   ), [category, country, industry, kind, service, query]);

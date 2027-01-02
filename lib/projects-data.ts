@@ -547,6 +547,26 @@ export const projects: Project[] = [
   technologies:["Python","SQL","SQLite","HTML","CSS","JavaScript"],
   evidence:"In a fictional dataset, Bodija has 14 bags of cement against a target of 45. Moving 31 from Jericho would leave Jericho with 55 bags, ten above its own target. The build accepted 790 of 795 records, flagged seven low balances and passed all 12 supplied tests.",
   disclosure:"This case study uses fictional inventory records. Each suggested transfer needs a separate availability check."
+},
+{
+  slug:"boardflow", name:"BoardFlow", country:"Nigeria", relationship:"student",
+  industry:"Outdoor advertising", solutionType:"Booking and collections dashboard",
+  contributorId:"omojuwa-emmanuel-oluwagbenga", credit:"Individual project",
+  repoUrl:"https://github.com/emmanculate/boardflow", repoLabel:"View BoardFlow on GitHub",
+  eyebrow:"Billboard bookings and collections",
+  headline:"Which bookings make the best use of the same 14 days?",
+  summary:"Gbenga’s BoardFlow case study helps an advertising team compare competing offers, check billboard availability and follow up on overdue payments across four sites in Ibadan.",
+  challenge:"Two advertisers may want the same side of a billboard on overlapping dates. The sales team needs to account for existing bookings, maintenance and unpaid invoices before accepting an offer.",
+  solution:"BoardFlow tracks each side of a billboard separately. A calendar shows confirmed campaigns and proposed bookings, while a collections report matches receipts to contracts and highlights overdue balances.",
+  features:[
+    {title:"Modelling billboard availability",description:"Gbenga’s case study treats each side of a billboard as a separate space. A booking on one side leaves the other available."},
+    {title:"Comparing offers",description:"The team can compare a single long campaign with several shorter bookings for the same dates."},
+    {title:"Checking payments",description:"A receipt history explains each outstanding balance. Duplicate receipts are flagged before they inflate collections."}
+  ],
+  engineering:"Python prepares the records for a SQLite database. SQL queries connect bookings, maintenance periods and receipts. The offline dashboard lets reviewers compare schedules, inspect individual contracts and export filtered results.",
+  technologies:["Python","SQLite","SQL","HTML","CSS","JavaScript"],
+  evidence:"In the sample schedule for Akala Link, two weekly offers total ₦510,000 against ₦420,000 for one fortnight. The shorter campaigns could earn ₦90,000 more in gross fees if the team can change the artwork overnight.",
+  disclosure:"The case study uses fictional records. The projected difference excludes installation costs and assumes the advertisers pay in full."
 }
 ];
 export function projectBySlug(slug: string): Project | undefined {

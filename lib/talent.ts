@@ -314,7 +314,7 @@ export const people:Person[] = [
   photo:"/team/omojuwa-emmanuel-oluwagbenga.webp", indexable:true,
   role:"Data Analyst | Data Architecture | Relational Data Modelling",
   intro:"I use data to help teams trace a payment or find the cause of a stock shortage.",
-  bio:"Gbenga combines a background in economics with experience managing a building materials store. He collaborated on the database redesign for SharpCredit’s banking API upgrade. His StockTrace case study explores how branch managers can use inventory records to decide when to transfer stock or place an order.",
+  bio:"Gbenga combines a background in economics with experience managing a building materials store. He collaborated on the database redesign for SharpCredit’s banking API upgrade. His StockTrace case study examines when to transfer stock between branches. In BoardFlow, he explores how an advertising team can compare billboard bookings and track unpaid invoices.",
   field:"Data analysis and relational data modelling", location:"Ibadan, Oyo State, Nigeria",
   experience:"3 years (2024–2026)", education:"B.Sc. Economics, Olabisi Onabanjo University, 2022 · CRT Data Analytics, 2025",
   crtStatus:"Graduated", status:"Open to selected opportunities", modes:["Hybrid"], engagements:"Full-time",

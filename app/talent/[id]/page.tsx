@@ -92,7 +92,7 @@ export default function Profile({params}:{params:{id:string}}) {
       <section id="project-portfolio" tabIndex={-1} className="scroll-mt-48 rounded-2xl focus:outline-none">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><h2 className={styles.title}>Project portfolio</h2><a className="font-semibold text-purple-800" href="/projects?category=student#crt-coast-systems">Browse all student projects →</a></div>
         <div className={"grid gap-6 "+(works.length===1?"max-w-xl mx-auto":works.length===2?"md:grid-cols-2":"md:grid-cols-2 lg:grid-cols-3")}>
-          {works.map(project=><StudentProjectCard key={project.slug} project={project}/>)}
+          {works.map(project=><StudentProjectCard key={project.slug} project={project} showRepository={p.id==="omojuwa-emmanuel-oluwagbenga"}/>)}
         </div>
       </section>
     </>}
