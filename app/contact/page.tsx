@@ -45,7 +45,7 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
           <p className="mt-5 max-w-2xl text-lg leading-8 text-purple-100">Choose a topic to start a conversation, or arrange a visit to our office in Ibadan.</p>
           <div className="mt-7 flex flex-wrap items-center gap-6 font-semibold">
             <a className="rounded-lg bg-white px-5 py-3 text-purple-950" href="#enquiries">Start a conversation ↓</a>
-            <a href="#appointments">Request an appointment →</a>
+            <a href={topic==="siwes"?"/contact#appointments":"#appointments"}>Request an appointment →</a>
             <a href="#contact-options">Contact options →</a>
           </div>
         </div>
@@ -77,11 +77,11 @@ export default async function Contact({searchParams}: {searchParams:{inquiry?:st
             <a href="mailto:hello@coastresearchtechnology.com">hello@coastresearchtechnology.com</a>
           </div>
         </section>
-        <section id="appointments" className="min-w-0 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-3 sm:p-5 md:p-9">
+        {topic!=="siwes"&&<section id="appointments" className="min-w-0 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-3 sm:p-5 md:p-9">
           <h2 className="mb-4 text-3xl font-semibold">Request an appointment</h2>
           <p className="mb-5">Tell us why you would like to visit. We’ll email you to confirm, decline or suggest another time. Please wait for confirmation before travelling.</p>
           <Enquiry key={programme} preset={programme?"Admissions discussion — "+programme:undefined} topic="appointment" title="Appointment request"/>
-        </section>
+        </section>}
         <section id="location" className="scroll-mt-24 py-12">
           <h2 className="text-3xl font-semibold">Find CRT in Ibadan</h2>
           <address className="mt-4 select-text text-lg font-medium not-italic">{address}</address>

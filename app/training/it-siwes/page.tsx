@@ -15,7 +15,7 @@ export default function Page(){
     <section className="mx-auto max-w-5xl px-6 py-14">
       <h2 className="text-3xl font-semibold">What you’ll do</h2>
       <ol className="my-7 grid gap-4 sm:grid-cols-2">{["Agree on your technical focus and school requirements","Complete practical assignments with a supervisor","Apply feedback and document your contributions","Present the project and explain what you learned"].map((item,i)=><li key={item} className="rounded-xl bg-purple-50 p-5"><strong className="mr-3 text-purple-800">0{i+1}</strong>{item}</li>)}</ol>
-      <h2 className="text-xl font-semibold">Before applying</h2><p className="my-4 leading-7">Tell us your institution, course, level, placement dates and area of interest. Places are subject to admission and availability. Ask about other durations or continuing after a break.</p>
+      <h2 className="text-xl font-semibold">Before applying</h2><p className="my-4 leading-7">Tell us your institution, course of study, experience level, placement dates and preferred CRT programme. Places are subject to admission and availability. Ask about other durations or continuing after a break.</p>
       <p className="mb-7 leading-7">Weekday classes take place in person in Ibadan. Bring your own laptop. The student pays ₦200,000 for three months.</p>
       <Link className="inline-block rounded-lg bg-purple-800 px-5 py-3 font-semibold text-white" href="/contact?inquiry=siwes#start-conversation">Ask about IT / SIWES →</Link>
     </section>

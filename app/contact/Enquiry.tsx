@@ -2,7 +2,8 @@
 
 import VisitPicker from "./VisitPicker";
 import {validVisit} from "@/lib/visits";
-import { useState, type FormEvent } from "react";
+import { diplomas, accelerators } from "@/lib/training-links";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import PathFinderForm from "./PathFinderForm";
 import Link from "next/link";
 import {inbox,contactEmail} from "@/lib/enquiry-routing";
@@ -14,7 +15,7 @@ const prompts: Record<string,string[]> = {
   training:["Programme of interest","Current experience","Preferred start period"],
   engineering:["When would you like to begin?","Target completion date","Reference website or project (optional)"],
   introduction:["Role or project","Engagement type","Expected start date","Work location or remote","Compensation range (optional)"],
-  siwes:["Institution and course","Current level","Placement duration","Proposed start date","Area of interest","Do you have a personal laptop?"],
+  siwes:["Institution and course","Experience level","Placement duration","Proposed start date","Preferred programme","Do you have a personal laptop?"],
   talent:["Role and skills needed","Number of people","Work arrangement and hiring timeline"],
   verification:["What needs checking?","Who do you represent?","Why is confirmation needed?"],
   partnership:["Type of partnership","Proposed timeline"],
@@ -23,6 +24,42 @@ const prompts: Record<string,string[]> = {
 };
 
 const input="mt-2 block w-full rounded-lg border border-slate-300 bg-white p-3 font-normal text-slate-950 focus:border-purple-700";
+const programmeGroup=(label:string,courses:string[][])=>({
+  label,options:courses.map(([slug,name])=>{
+    const title=name.replace(" (3-month accelerator)","");
+    return {slug,name,title,value:label+" — "+title};
+  })
+});
+const groups=[
+  programmeGroup("Professional programmes (7 months)",diplomas),
+  programmeGroup("Accelerator programmes (3 months)",accelerators),
+];
+const levels = [
+  ["Beginner","I’m just starting"],
+  ["Intermediate","I can complete basic tasks independently"],
+  ["Advanced","I can work on complex projects"],
+  ["Not sure","I’d like help assessing my level"],
+];
+const programmeOptions=groups.flatMap(group=>group.options);
+function AcademyField({label,preset}:{label:string;preset?:string}) {
+  if(label==="Do you have a personal laptop?")return (
+    <select required className={input} name={label} defaultValue="">
+      <option value="" disabled>Choose an answer</option><option>Yes</option><option>No</option>
+    </select>
+  );
+  if(label==="Experience level"||label==="Current experience")return (
+    <select required className={input} name={label} defaultValue="">
+      <option value="" disabled>Select your level</option>
+      {levels.map(([level,description])=><option key={level} value={level}>{level} — {description}</option>)}
+    </select>
+  );
+  return <select required className={input} name={label} defaultValue={programmeOptions.find(item=>item.name===preset)?.value||""}>
+    <option value="" disabled>Select a programme</option>
+    {groups.map(group=><optgroup label={group.label} key={group.label}>
+      {group.options.map(({slug,title,value})=><option key={slug} value={value}>{title}</option>)}
+    </optgroup>)}
+  </select>;
+}
 const money=(value:number)=>"₦"+value.toLocaleString("en-US");
 
 export default function Enquiry({topic,title,example,person,prices={},initial,preset}:{prices?:Prices;initial?:string;preset?:string;person?:string;topic:string;title:string;example?:string}) {
@@ -31,6 +68,13 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
   const [changed,markChanged]=useState(false);
   const current=serviceFor(service);
   const [state,setState]=useState<"idle"|"sending"|"sent"|"failed">("idle");
+  const confirmation=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    if(state==="sent"){
+      confirmation.current?.focus({preventScroll:true});
+      confirmation.current?.scrollIntoView({block:"start"});
+    }
+  },[state]);
   const [visitError,setVisitError]=useState(false);
   const guidance=topic==="training" && title==="CRT PathFinder";
   const engineering=topic==="engineering";
@@ -42,6 +86,13 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
     const form=event.currentTarget;
     const data=new FormData(form);
     const get=(key:string)=>String(data.get(key)||"").trim();
+    if(topic==="siwes" || topic==="training"){
+      const programme=get(topic==="siwes"?"Preferred programme":"Programme of interest");
+      const level=get(topic==="siwes"?"Experience level":"Current experience");
+      if(!programmeOptions.some(option=>option.value===programme)||!levels.some(([name])=>name===level)){
+        setState("failed");return;
+      }
+    }
     if(topic==="appointment"){
       const valid=validVisit(get("Visit date"),get("Visit time (WAT)"))&&!!get("Meeting purpose");
       setVisitError(!valid);
@@ -69,8 +120,9 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
       form.reset();setService(initial||"");expand(!initial);markChanged(false);setState("sent");
     }catch{setState("failed");}
   }
-  if(state==="sent")return <div className="rounded-xl bg-emerald-50 p-6" role="status">
-    <h3 className="text-xl font-bold">Thank you. Your request has been submitted.</h3>
+  if(state==="sent")return <div ref={confirmation} tabIndex={-1} className="scroll-mt-28 rounded-xl bg-emerald-50 p-6" role="status">
+    <h3 className="text-xl font-bold">{topic==="siwes"?"Thank you. Your IT/SIWES enquiry has been submitted to CRT Academy.":"Thank you. Your request has been submitted."}</h3>
+    {topic==="siwes"&&<p className="mt-3">You’re done. No appointment is required for this enquiry.</p>}
     <p className="my-3">CRT will respond using the email address you provided.{topic==="appointment"?" Our team will confirm, decline or suggest a different time by email. Please wait for confirmation before visiting.":""}</p>
     <button className="underline" onClick={()=>setState("idle")}>Start another enquiry</button>
   </div>;
@@ -124,8 +176,10 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
       <div className="grid gap-5 sm:grid-cols-2">
         {(["Your name","Email address","Phone (optional)","Organisation (optional)",...prompts[topic]]).map(label=>(
           <label key={label} className="min-w-0 font-semibold">{label}
-            <input className={input} name={label} maxLength={100} required={["Your name","Email address"].includes(label)|| (topic==="siwes" && prompts.siwes.includes(label)) || (topic==="introduction" && prompts.introduction.slice(0,4).includes(label)) || (topic==="verification" && prompts.verification.includes(label)) || (topic==="appointment" && prompts.appointment.includes(label))}
-              min={label==="Expected attendees"?1:undefined} type={label==="Expected attendees"?"number":label==="Email address"?"email":label.startsWith("Phone")?"tel":"text"} defaultValue={label.startsWith("Reference")?example:label==="Meeting purpose"||label==="Programme of interest"||label==="What needs checking?"?preset:undefined}/>
+            {["Preferred programme","Programme of interest","Experience level","Current experience","Do you have a personal laptop?"].includes(label)
+              ? <AcademyField label={label} preset={preset}/>
+              : <input className={input} name={label} maxLength={100} required={["Your name","Email address"].includes(label)|| (topic==="siwes" && prompts.siwes.includes(label)) || (topic==="introduction" && prompts.introduction.slice(0,4).includes(label)) || (topic==="verification" && prompts.verification.includes(label)) || (topic==="appointment" && prompts.appointment.includes(label))}
+              min={label==="Expected attendees"?1:undefined} type={label==="Expected attendees"?"number":label==="Email address"?"email":label.startsWith("Phone")?"tel":"text"} defaultValue={label.startsWith("Reference")?example:label==="Meeting purpose"||label==="What needs checking?"?preset:undefined}/>}
           </label>
         ))}
       </div>
