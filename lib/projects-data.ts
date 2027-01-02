@@ -528,7 +528,10 @@ export const projects: Project[] = [
   ]
 },
 {
-  slug:"stocktrace",name:"StockTrace",relationship:"student",industry:"Retail & inventory management",
+  slug:"stocktrace",name:"StockTrace",
+  repoUrl:"https://github.com/emmanculate/stocktrace-inventory",
+  repoLabel:"View StockTrace on GitHub",
+  relationship:"student",industry:"Retail & inventory management",
   contributorId:"omojuwa-emmanuel-oluwagbenga",credit:"Individual project",
   solutionType:"Inventory analytics dashboard",eyebrow:"Branch inventory data architecture",
   headline:"Could another branch fill the shortage before you place an order?",
