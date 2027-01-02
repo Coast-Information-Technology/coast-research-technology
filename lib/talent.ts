@@ -328,7 +328,7 @@ export const people:Person[] = [
     project:"StockTrace",
     work:"I drew on my experience managing a building materials store for StockTrace. The dashboard helps managers trace a shortage and see whether another branch can supply the stock before they place an order."
   },
-  project:"SharpCredit", projectSlug:"sharpcredit",
+  project:"SharpCredit", projectSlug:"sharpcredit", featured:"stocktrace",
   problem:"How can a team trace a payment when a bank confirms its outcome later?",
   work:"I contributed to the database redesign for a banking API upgrade, helping the team link payment records with verification, status checks and later responses.",
   githubUrl:"https://github.com/emmanculate", linkedInUrl:"https://www.linkedin.com/in/omojuwa-emmanuel-a82a591b5"
