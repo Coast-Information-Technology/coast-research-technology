@@ -7,6 +7,11 @@ export const config = {
   rateLimit: { windowSize: 60, windowLimit: 5, aggregateBy: ["ip"] }
 };
 
+const emailLabels:Record<string,string>={
+  Institution:"Institution and course",
+  "Current level":"Current academic level",
+  "Preferred programme":"Preferred CRT programme"
+};
 const required = ["Your name","Email address","Institution","Current level",
   "Placement duration","Proposed start date","Preferred programme","Do you have a personal laptop?"];
 const fields = [...required,"Phone (optional)","Organisation (optional)"];
@@ -44,7 +49,7 @@ export default async function handler(request: Request) {
     const result=await transport.sendMail({
       from:{name:"CRT Website",address:user},to,replyTo:email,
       subject:"CRT website enquiry — IT/SIWES",
-      text:["IT / SIWES placement enquiry",...fields.filter(k=>get(k)).map(k=>k+": "+get(k)),
+      text:["IT / SIWES placement enquiry",...fields.filter(k=>get(k)).map(k=>(emailLabels[k]||k)+": "+get(k)),
         "Consent to contact: Yes","",message].join("\n")
     });
     if(!result.accepted.includes(to)) return reject(502);

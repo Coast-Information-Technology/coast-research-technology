@@ -19,6 +19,6 @@ export const levels = [
 export const programmeOptions=groups.flatMap(group=>group.options);
 
 export const academicLevels=[
-  "100 Level","200 Level","300 Level","400 Level","500 Level","600 Level",
-  "ND I","ND II","HND I","HND II"
+  "100L","200L","300L","400L","500L","600L",
+  "ND 1","ND 2","HND 1","HND 2"
 ];
