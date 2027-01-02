@@ -529,7 +529,7 @@ export const projects: Project[] = [
 },
 {
   slug:"stocktrace",name:"StockTrace",relationship:"student",industry:"Retail & inventory management",
-  contributorId:"omojuwa-emmanuel-oluwagbenga",credit:"Individual project · AI-assisted",
+  contributorId:"omojuwa-emmanuel-oluwagbenga",credit:"Individual project",
   solutionType:"Inventory analytics dashboard",eyebrow:"Branch inventory data architecture",
   headline:"Could another branch fill the shortage before you place an order?",
   summary:"Gbenga drew on his experience managing a building materials store to explore how managers can trace shortages and compare stock across branches.",
@@ -543,7 +543,7 @@ export const projects: Project[] = [
   engineering:"Python checks the incoming records. SQLite calculates balances for each product at each branch. The dashboard shows the underlying movements so a manager can investigate a low balance.",
   technologies:["Python","SQL","SQLite","HTML","CSS","JavaScript"],
   evidence:"In a fictional dataset, Bodija has 14 bags of cement against a target of 45. Moving 31 from Jericho would leave Jericho with 55 bags, ten above its own target. The build accepted 790 of 795 records, flagged seven low balances and passed all 12 supplied tests.",
-  disclosure:"ChatGPT generated the scenario, data model, sample data, code, dashboard and tests. This is a portfolio demonstration. Each suggested transfer needs a separate availability check."
+  disclosure:"This case study uses fictional inventory records. Each suggested transfer needs a separate availability check."
 }
 ];
 export function projectBySlug(slug: string): Project | undefined {

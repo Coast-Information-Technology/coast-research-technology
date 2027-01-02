@@ -1,6 +1,7 @@
 // lib/talent.ts
 // Published portfolio details shared by the directory, profiles and homepage.
 export type Person = {
+  homepage?: {project:string; work:string};
   firstName:string; intro:string; bio:string; featured?:string;
   id:string; name:string; field:string; role:string;
   skills:string; project:string; problem:string; work:string; modes:string[];
@@ -322,6 +323,10 @@ export const people:Person[] = [
     "Data analysis":["SQL","Excel","Data cleaning","Data validation","Excel dashboards","Python fundamentals"],
     "Databases and tools":["PostgreSQL","MySQL","SQLite","pgAdmin","SQL Server Management Studio"],
     "Business operations":["Inventory analysis","Budgeting","Supplier coordination"]
+  },
+  homepage:{
+    project:"StockTrace",
+    work:"I drew on my experience managing a building materials store for StockTrace. The dashboard helps managers trace a shortage and see whether another branch can supply the stock before they place an order."
   },
   project:"SharpCredit", projectSlug:"sharpcredit",
   problem:"How can a team trace a payment when a bank confirms its outcome later?",
