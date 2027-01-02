@@ -43,6 +43,7 @@ export const people:Person[] = [
     bio:"Martins builds web applications for everyday business tasks. In DailyClose, he brought sales records, collection checks and follow-up work into one place and tested the results on desktop and mobile.",
     id:"martins-olumide-adeyeni",
     name:"Martins Olumide Adeyeni",
+    education:"B.Sc., Miva Open University",
     photo:"/talent-photos/martins-olumide-adeyeni.webp",
     role:"Software Developer",
     field:"Software Development",
