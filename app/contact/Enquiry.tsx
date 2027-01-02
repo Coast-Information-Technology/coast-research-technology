@@ -23,6 +23,16 @@ const prompts: Record<string,string[]> = {
   appointment:["Meeting purpose","Expected attendees"]
 };
 
+const placementFields:Record<string,[string,string]> = {
+  "Your name":["Full name","Enter your name as it appears on your school records."],
+  "Email address":["Email address","CRT Academy will send its reply here."],
+  "Phone (optional)":["Phone number (optional)","Enter a number we can call if we need more information."],
+  "Institution":["Name of your institution","Write the full name of your university or polytechnic, for example, University of Ibadan."],
+  "Current level":["Current academic level","Select your present year of study. ND means National Diploma and HND means Higher National Diploma."],
+  "Preferred programme":["Preferred CRT training programme","Choose what you want to learn at CRT during your placement. The options are grouped by professional and accelerator programmes."],
+  "Placement duration":["Required IT/SIWES duration","How long does your school require you to spend on placement? For example, 3 months or 24 weeks."],
+  "Proposed start date":["When can you start your placement?","Enter your expected start date, for example, 1 March 2027. If the date is uncertain, enter the month."],
+};
 const input="mt-2 block w-full rounded-lg border border-slate-300 bg-white p-3 font-normal text-slate-950 focus:border-purple-700";
 function AcademyField({label,preset}:{label:string;preset?:string}) {
   if(label==="Current level")return (
@@ -161,13 +171,17 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
       </div>}
       {topic==="training" && <p>Classes take place in Ibadan. Bring a personal laptop for practical work.</p>}
       <div className="grid gap-5 sm:grid-cols-2">
-        {(["Your name","Email address","Phone (optional)","Organisation (optional)",...prompts[topic]]).map(label=>label==="Do you have a personal laptop?"?(
+        {(["Your name","Email address","Phone (optional)",...(topic==="siwes"?[]:["Organisation (optional)"]),...prompts[topic]]).map(label=>label==="Do you have a personal laptop?"?(
           <fieldset key={label} className="min-w-0">
-            <legend className="font-semibold">{label}</legend>
+            <legend className="font-semibold">Can you bring your own laptop to training?</legend>
+            <p className="mt-1 text-sm leading-5 text-slate-600">You’ll need it for practical work during your placement.</p>
             <div className="flex gap-6">{["Yes","No"].map(answer=><label key={answer} className="flex min-h-11 items-center gap-2"><input type="radio" required name={label} value={answer}/>{answer}</label>)}</div>
           </fieldset>
         ):(
-          <label key={label} className="min-w-0 font-semibold">{label}
+          <label key={label} className="flex min-w-0 flex-col font-semibold">
+            {topic==="siwes" ? <span className="mb-auto">{placementFields[label][0]}
+              <span className="mt-1 block text-sm font-normal leading-5 text-slate-600">{placementFields[label][1]}</span>
+            </span> : label}
             {["Preferred programme","Programme of interest","Current level","Current experience"].includes(label)
               ? <AcademyField label={label} preset={preset}/>
               : <input className={input} name={label} maxLength={100} required={["Your name","Email address"].includes(label)|| (topic==="siwes" && prompts.siwes.includes(label)) || (topic==="introduction" && prompts.introduction.slice(0,4).includes(label)) || (topic==="verification" && prompts.verification.includes(label)) || (topic==="appointment" && prompts.appointment.includes(label))}
@@ -176,12 +190,13 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
         ))}
       </div>
       {topic==="appointment"&&<><VisitPicker/>{visitError&&<p role="alert">Enter your meeting purpose and choose a future weekday and time.</p>}</>}
-      <label className="block font-semibold">{engineering?"What problem should the system solve?":"Your message"}
-        <textarea name="Message" required rows={4} maxLength={800} className={input} placeholder={engineering?"Who will use it? What do they do today? What should change?":"Tell us how we can help."}/>
+      <label className="block font-semibold">{engineering?"What problem should the system solve?":topic==="siwes"?"What would you like to ask CRT Academy?":"Your message"}
+        {topic==="siwes"&&<span className="mt-1 block text-sm font-normal leading-5 text-slate-600">Tell us about any requirements from your school or ask about available spaces, fees or placement letters.</span>}
+        <textarea name="Message" required rows={4} maxLength={800} className={input} placeholder={engineering?"Who will use it? What do they do today? What should change?":topic==="siwes"?"Can CRT sign my logbook and provide a placement letter?":"Tell us how we can help."}/>
       </label>
       <p className="text-sm leading-6">Read how CRT uses your details in our <Link className="font-semibold underline" href="/privacy" target="_blank" rel="noopener">privacy notice</Link>.</p>
       <label className="flex items-start gap-3"><input className="mt-1" type="checkbox" name="consent" required/>CRT may contact me about this enquiry.</label>
-      <button disabled={state==="sending"} className="rounded-lg bg-purple-800 px-6 py-3 font-semibold text-white hover:bg-purple-950 disabled:opacity-60">{state==="sending"?"Sending…":topic==="introduction"?"Request an introduction":topic==="appointment"?"Request appointment":"Send enquiry"}</button>
+      <button disabled={state==="sending"} className="rounded-lg bg-purple-800 px-6 py-3 font-semibold text-white hover:bg-purple-950 disabled:opacity-60">{state==="sending"?"Sending…":topic==="introduction"?"Request an introduction":topic==="appointment"?"Request appointment":topic==="siwes"?"Send IT/SIWES enquiry":"Send enquiry"}</button>
       {state==="failed"&&<p role="alert">We couldn’t confirm your submission. Your answers are still here. Check the fields and try again, or {topic==="siwes"?<a className="underline" href={"mailto:"+contactEmail(topic)}>email CRT Academy</a>:<a className="underline" href="#contact-options">contact CRT directly</a>}.</p>}
     </form>
   );
