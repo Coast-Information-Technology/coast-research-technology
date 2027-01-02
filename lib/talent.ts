@@ -230,7 +230,7 @@ export const people:Person[] = [
   "bio": "Bimbola brings more than nine years of practical experience to web development and research support. He plans how people will navigate a service, builds the frontend and backend, and checks that the application works across devices after deployment. His research work includes data analysis and visualisation.",
   "location": "Ilorin, Nigeria",
   "experience": "9+ years",
-  "education": "MSc and BSc in Geography and Environmental Management, University of Ilorin",
+  "education": "B.Sc. Geography and Environmental Management, University of Ilorin\nM.Sc. Geography and Environmental Management, University of Ilorin",
   "membership": "Nigerian Red Cross Society",
   "crtStatus": "Graduated",
   "indexable": true,

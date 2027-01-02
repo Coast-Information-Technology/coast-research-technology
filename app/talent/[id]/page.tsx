@@ -59,7 +59,7 @@ export default function Profile({params}:{params:{id:string}}) {
       <div className="rounded-2xl border border-purple-100 bg-purple-50 p-6">
         <h3 className="text-lg font-semibold">Professional details</h3>
         <dl className="mt-3 divide-y divide-purple-200">
-          {[[ "Portfolio",count],["CRT training status",p.crtStatus],["Work preference",p.modes.join(" · ")],["Engagements",p.engagements],["Experience",p.experience],["Education",p.education],["Membership",p.membership]].map(([label,value])=>value&&<div key={label} className="flex flex-wrap justify-between gap-2 py-3"><dt className="font-semibold">{label}</dt><dd>{value}</dd></div>)}
+          {[[ "Portfolio",count],["CRT training status",p.crtStatus],["Work preference",p.modes.join(" · ")],["Engagements",p.engagements],["Experience",p.experience],["Education",p.education],["Membership",p.membership]].map(([label,value])=>value&&<div key={label} className="flex flex-wrap justify-between gap-2 py-3"><dt className="font-semibold">{label}</dt><dd className="whitespace-pre-line">{value}</dd></div>)}
         </dl>
       </div>
     </section>
