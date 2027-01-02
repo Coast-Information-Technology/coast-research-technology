@@ -13,7 +13,7 @@ const emailLabels:Record<string,string>={
   "Preferred programme":"Preferred CRT programme"
 };
 const required = ["Your name","Email address","Institution","Current level",
-  "Placement duration","Proposed start date","Preferred programme","Do you have a personal laptop?"];
+  "Placement duration","Proposed start date","Preferred programme","Personal laptop requirement acknowledged"];
 const fields = [...required,"Phone (optional)","Organisation (optional)"];
 
 export default async function handler(request: Request) {
@@ -32,7 +32,7 @@ export default async function handler(request: Request) {
     || !message || message.length>800
     || !programmeOptions.some(p=>p.value===get("Preferred programme"))
     || !academicLevels.includes(get("Current level"))
-    || !["Yes","No"].includes(get("Do you have a personal laptop?"))) return reject(400);
+    || get("Personal laptop requirement acknowledged")!=="Yes") return reject(400);
 
   const user=process.env.SMTP_USER?.trim();
   const pass=process.env.SMTP_PASS?.replace(/\s/g,"");

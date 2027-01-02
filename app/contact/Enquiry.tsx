@@ -15,7 +15,7 @@ const prompts: Record<string,string[]> = {
   training:["Programme of interest","Current experience","Preferred start period"],
   engineering:["When would you like to begin?","Target completion date","Reference website or project (optional)"],
   introduction:["Role or project","Engagement type","Expected start date","Work location or remote","Compensation range (optional)"],
-  siwes:["Institution","Current level","Preferred programme","Placement duration","Proposed start date","Do you have a personal laptop?"],
+  siwes:["Institution","Current level","Preferred programme","Placement duration","Proposed start date","Personal laptop requirement acknowledged"],
   talent:["Role and skills needed","Number of people","Work arrangement and hiring timeline"],
   verification:["What needs checking?","Who do you represent?","Why is confirmation needed?"],
   partnership:["Type of partnership","Proposed timeline"],
@@ -165,18 +165,20 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
         <ul className="list-disc space-y-2 pl-5">
           <li><strong>Training fee</strong> · ₦200,000 for three months, payable by the student. Ask about other durations or resuming after a break.</li>
           <li>Attend in person on weekdays in Ibadan. There are no weekend classes.</li>
-          <li>Bring your own laptop for practical sessions.</li>
+          <li>You must bring your own laptop to every training session.</li>
           <li>Placement depends on admission and available spaces. Please wait for confirmation from CRT.</li>
         </ul>
       </div>}
       {topic==="training" && <p>Classes take place in Ibadan. Bring a personal laptop for practical work.</p>}
       <div className="grid gap-5 sm:grid-cols-2">
-        {(["Your name","Email address","Phone (optional)",...(topic==="siwes"?[]:["Organisation (optional)"]),...prompts[topic]]).map(label=>label==="Do you have a personal laptop?"?(
-          <fieldset key={label} className="min-w-0">
-            <legend className="font-semibold">Can you bring your own laptop to training?</legend>
-            <p className="mt-1 text-sm leading-5 text-slate-600">You’ll need it for practical work during your placement.</p>
-            <div className="flex gap-6">{["Yes","No"].map(answer=><label key={answer} className="flex min-h-11 items-center gap-2"><input type="radio" required name={label} value={answer}/>{answer}</label>)}</div>
-          </fieldset>
+        {(["Your name","Email address","Phone (optional)",...(topic==="siwes"?[]:["Organisation (optional)"]),...prompts[topic]]).map(label=>label==="Personal laptop requirement acknowledged"?(
+          <div key={label} className="min-w-0 sm:col-span-2">
+            <p className="font-semibold">A personal laptop is mandatory.</p>
+            <label className="mt-2 flex items-start gap-3">
+              <input type="checkbox" required name={label} value="Yes" className="mt-1 shrink-0 accent-purple-800"/>
+              <span>I understand that I must bring my own laptop to every training session.</span>
+            </label>
+          </div>
         ):(
           <label key={label} className="flex min-w-0 flex-col font-semibold">
             {topic==="siwes" ? <span className="mb-auto">{placementFields[label][0]}
