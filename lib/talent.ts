@@ -18,6 +18,7 @@ export const people:Person[] = [
     crtStatus:"Graduated", firstName:"Al-amin", intro:"Brand identity and interface design for digital products.",
     bio:"Al-amin works across brand research, visual identity and interface design. On PadeeSpace, he helped shape the product from its first brand decisions through to the frontend.",
     id:"ibrahim-al-amin-akanji",
+    education:"B.Sc., University of Ibadan",
     name:"Ibrahim Al-amin Akanji",
     photo:"/team/al-amin-akanji-ibrahim.webp",
     role:"Brand Strategist | UI/UX Designer | Creative Technologist",
