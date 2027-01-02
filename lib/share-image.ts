@@ -85,6 +85,8 @@ const labels: Record<string,string> = {
   "/projects/circleup": "CircleUp | CRT Student Projects",
   "/projects/frontend-resilience-lab": "Frontend Resilience Lab | CRT Student Projects",
   "/projects/computer-care-system": "Computer Care System | CRT Student Projects",
+  "/talent/bashorun-bimbola-rasheed": "Bashorun Bimbola Rasheed | CRT Talent",
+  "/projects/responsive-web-application-development": "Responsive Web Application Development | CRT Student Projects",
   "/public/alumni": "Alumni | Coast Research Technology"
 };
 
@@ -92,7 +94,7 @@ export function socialPreview(path:string) {
   const key=new URL(path,"https://coastresearchtechnology.com").pathname.replace(/\/+$/,"")||"/";
   const section="/"+key.split("/")[1];
   const route=labels[key]?key:labels[section]?section:"/";
-  const name=route==="/"?"home":route.slice(1).replace(/\//g,"-");
+  const name=route==="/talent/ibrahim-al-amin-akanji"?"talent-ibrahim-al-amin-akanji-updated":route==="/"?"home":route.slice(1).replace(/\//g,"-");
   return {
     url:shareImage("/media/social/v2/"+name+".jpg"),
     width:1200, height:630, type:"image/jpeg", alt:labels[route]

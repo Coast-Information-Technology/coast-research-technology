@@ -4,6 +4,8 @@ export type Person = {
   firstName:string; intro:string; bio:string; featured?:string;
   id:string; name:string; field:string; role:string;
   skills:string; project:string; problem:string; work:string; modes:string[];
+  membership?: string;
+  linkedInUrl?: string;
   indexable?: boolean;
   crtStatus?: "In training" | "Programme completed" | "Graduated";
   status:string; specialisations?:string[]; skillGroups?:Record<string,string[]>;
@@ -16,7 +18,7 @@ export const people:Person[] = [
     bio:"Al-amin works across brand research, visual identity and interface design. On PadeeSpace, he helped shape the product from its first brand decisions through to the frontend.",
     id:"ibrahim-al-amin-akanji",
     name:"Ibrahim Al-amin Akanji",
-    photo:"/team/ibrahim-al-amin-akanji.webp",
+    photo:"/team/al-amin-akanji-ibrahim.webp",
     role:"Brand Strategist | UI/UX Designer | Creative Technologist",
     field:"Brand strategy and product design",
     status:"Unavailable", modes:["Hybrid"],
@@ -215,6 +217,94 @@ export const people:Person[] = [
       "CI/CD"
     ]
   }
+},
+{
+  "id": "bashorun-bimbola-rasheed",
+  "name": "Bashorun Bimbola Rasheed",
+  "firstName": "Bimbola",
+  "photo": "/team/bashorun-bimbola-rasheed.webp",
+  "role": "Software Developer | Web Application Developer | Researcher",
+  "field": "Software and Web Application Development",
+  "intro": "I build web applications for businesses and research teams, from the interface people use to the database behind it.",
+  "bio": "Bimbola brings more than nine years of practical experience to web development and research support. He plans how people will navigate a service, builds the frontend and backend, and checks that the application works across devices after deployment. His research work includes data analysis and visualisation.",
+  "location": "Ilorin, Nigeria",
+  "experience": "9+ years",
+  "education": "MSc and BSc in Geography and Environmental Management, University of Ilorin",
+  "membership": "Nigerian Red Cross Society",
+  "crtStatus": "Graduated",
+  "indexable": true,
+  "status": "Open to selected opportunities",
+  "modes": [
+    "Remote",
+    "Hybrid",
+    "On-site"
+  ],
+  "engagements": "Part-time, contract or freelance",
+  "specialisations": [
+    "Full-Stack Development",
+    "Database Design & API Integration",
+    "Responsive Web Design",
+    "Research & Data Analysis"
+  ],
+  "skills": "React · Next.js · Node.js · PHP · Laravel · Python · SQL · JavaScript",
+  "skillGroups": {
+    "Frontend development": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Next.js",
+      "Bootstrap",
+      "Tailwind CSS",
+      "Responsive layouts",
+      "UI implementation"
+    ],
+    "Backend and architecture": [
+      "Node.js",
+      "Express.js",
+      "PHP",
+      "Laravel",
+      "MERN stack",
+      "Application architecture",
+      "API integration"
+    ],
+    "Database design": [
+      "SQL",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB"
+    ],
+    "Research and analysis": [
+      "Python",
+      "SPSS",
+      "Google Colab",
+      "Data analysis",
+      "Data visualisation",
+      "Research support"
+    ],
+    "Development and deployment": [
+      "Git",
+      "GitHub",
+      "Visual Studio Code",
+      "Postman",
+      "WordPress",
+      "Vercel",
+      "Cloud deployment",
+      "Debugging",
+      "Maintenance"
+    ],
+    "Project delivery": [
+      "Technical documentation",
+      "Project coordination",
+      "Client communication"
+    ]
+  },
+  "githubUrl": "https://github.com/BimbolaCodes",
+  "linkedInUrl": "https://www.linkedin.com/in/bashorun-bimbola-msc-382468168",
+  "project": "Responsive Web Application Development",
+  "projectSlug": "responsive-web-application-development",
+  "problem": "An organisation needed a web interface that made information and services easy to reach on both phones and desktop computers.",
+  "work": "I planned and built the application, connected reusable interface components to the backend and database, and checked navigation and layouts across screen sizes. I also supported deployment and troubleshooting."
 }
 ];
 export const findPerson = (id?:string) => people.find(person=>person.id===id);

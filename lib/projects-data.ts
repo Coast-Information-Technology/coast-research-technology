@@ -466,6 +466,52 @@ export const projects: Project[] = [
   "relationship": "student",
   "contributorId": "adeleke-segun-michael",
   "eyebrow": "IT services"
+},
+{
+  "slug": "responsive-web-application-development",
+  "name": "Responsive Web Application Development",
+  "industry": "Information technology",
+  "solutionType": "Web application",
+  "relationship": "student",
+  "contributorId": "bashorun-bimbola-rasheed",
+  "eyebrow": "Responsive design",
+  "headline": "One application across phones, tablets and desktops",
+  "summary": "Bimbola built a responsive interface and connected it to backend services and a database. He handled planning, implementation and deployment checks.",
+  "challenge": "People using a phone need access to the same information and services as desktop users. Navigation and page layouts also need to remain predictable when the application moves from development to deployment.",
+  "solution": "Bimbola built reusable interface components that adapt to the available screen width. He connected them to backend functionality and a database, then checked navigation and core interactions across layouts.",
+  "features": [
+    {
+      "title": "Responsive interface design",
+      "description": "Bimbola built reusable components and adjusted their layout for different screen sizes."
+    },
+    {
+      "title": "Backend and database integration",
+      "description": "He connected the interface to application logic and persistent data."
+    },
+    {
+      "title": "Deployment and troubleshooting",
+      "description": "He reviewed navigation, tested core interface behaviour and investigated deployment issues."
+    }
+  ],
+  "engineering": "Bimbola organised the interface into reusable components and checked how they behaved across screen sizes and deployment environments. He kept credentials out of client-facing code through deployment configuration.",
+  "evidence": "Bimbola reports reviewing responsiveness, navigation and core interactions during deployment. The illustration shows how a layout adapts across devices.",
+  "disclosure": "This summary is based on the developer’s account. No public demo, source code or test reports are available for review.",
+  "technologies": [
+    "JavaScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express.js",
+    "PHP",
+    "Laravel",
+    "SQL",
+    "HTML",
+    "CSS",
+    "Tailwind CSS",
+    "Bootstrap",
+    "Vercel",
+    "GitHub"
+  ]
 }
 ];
 export function projectBySlug(slug: string): Project | undefined {

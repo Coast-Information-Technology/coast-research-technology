@@ -1,7 +1,7 @@
 import {socialPreview} from "@/lib/share-image";
 import StudentProjectCard from "@/components/projects/StudentProjectCard";
 import {portfolioFor} from "@/lib/projects-data";
-import {Layers, PenTool, Palette, Layout, ShoppingCart, MessageCircle, CreditCard, Code2, Store, ArrowUpRight} from "lucide-react";
+import {Database,BarChart3,Layers, PenTool, Palette, Layout, ShoppingCart, MessageCircle, CreditCard, Code2, Store, ArrowUpRight} from "lucide-react";
 import {SiReact,SiNextdotjs,SiTypescript,SiJavascript,SiPostgresql,SiNodedotjs,SiMongodb,SiFigma,SiGit,SiPhp,SiPrisma,SiSocketdotio,SiTailwindcss} from "react-icons/si";
 import styles from "./profile.module.css";
 import Link from "next/link";
@@ -52,13 +52,14 @@ export default function Profile({params}:{params:{id:string}}) {
       <div><h2 className={styles.title}>About {p.firstName}</h2><p className="mt-4 max-w-xl text-lg leading-8 text-slate-700">{p.bio}</p>
         <div className="mt-6 flex flex-wrap gap-5 font-semibold text-purple-800">
           {p.portfolioUrl&&<a href={p.portfolioUrl} target="_blank" rel="noopener noreferrer">Personal website ↗</a>}
+          {p.linkedInUrl&&<a href={p.linkedInUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
           {p.githubUrl&&<a href={p.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
         </div>
       </div>
       <div className="rounded-2xl border border-purple-100 bg-purple-50 p-6">
         <h3 className="text-lg font-semibold">Professional details</h3>
         <dl className="mt-3 divide-y divide-purple-200">
-          {[[ "Portfolio",count],["CRT training status",p.crtStatus],["Work preference",p.modes.join(" · ")],["Engagements",p.engagements],["Experience",p.experience],["Education",p.education]].map(([label,value])=>value&&<div key={label} className="flex flex-wrap justify-between gap-2 py-3"><dt className="font-semibold">{label}</dt><dd>{value}</dd></div>)}
+          {[[ "Portfolio",count],["CRT training status",p.crtStatus],["Work preference",p.modes.join(" · ")],["Engagements",p.engagements],["Experience",p.experience],["Education",p.education],["Membership",p.membership]].map(([label,value])=>value&&<div key={label} className="flex flex-wrap justify-between gap-2 py-3"><dt className="font-semibold">{label}</dt><dd>{value}</dd></div>)}
         </dl>
       </div>
     </section>
@@ -103,5 +104,5 @@ export default function Profile({params}:{params:{id:string}}) {
   </main>
 }
 
-const icons:Record<string,typeof Code2>={"Frontend Engineering":Layout,"Full-Stack Development":Code2,"Software Architecture":Layers,"Brand Strategy":Layers,"Product Design":PenTool,"Visual Identity":Palette,"Digital Product Development":Layout,"Service marketplaces":Store,"E-commerce":ShoppingCart,"Real-time messaging":MessageCircle,"Payment integration":CreditCard};
+const icons:Record<string,typeof Code2>={"Database Design & API Integration":Database,"Responsive Web Design":Layout,"Research & Data Analysis":BarChart3,"Frontend Engineering":Layout,"Full-Stack Development":Code2,"Software Architecture":Layers,"Brand Strategy":Layers,"Product Design":PenTool,"Visual Identity":Palette,"Digital Product Development":Layout,"Service marketplaces":Store,"E-commerce":ShoppingCart,"Real-time messaging":MessageCircle,"Payment integration":CreditCard};
 const logos:Record<string,typeof SiReact>={React:SiReact,"Next.js":SiNextdotjs,TypeScript:SiTypescript,JavaScript:SiJavascript,PostgreSQL:SiPostgresql,"Node.js":SiNodedotjs,MongoDB:SiMongodb,Figma:SiFigma,Git:SiGit,PHP:SiPhp,Prisma:SiPrisma,"Socket.IO":SiSocketdotio,"Tailwind CSS":SiTailwindcss};

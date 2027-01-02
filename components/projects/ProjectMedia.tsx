@@ -11,6 +11,7 @@ const covers: Record<string, { image: string }> = {
   "circleup": {image:"circleup"},
   "frontend-resilience-lab": {image:"frontend-resilience-lab"},
   "computer-care-system": {image:"computer-care-system"},
+  "responsive-web-application-development": {image:"responsive-web-application-development"},
   dailyclose: { image: "dailyclose" },
   sharpcredit: { image: "sharpcredit-ussd-cover" },
   "sparkling-wave": { image: "sparkling-wave-hero" },
@@ -20,6 +21,7 @@ const covers: Record<string, { image: string }> = {
 };
 
 const previews: Record<string,string> = {
+  "responsive-web-application-development":"Illustration of one layout adapting to desktop, tablet and phone screens",
   "esport-engine":"ESPORT ENGINE football homepage with match centre and fantasy team links",
   hairxquisites:"HairXquisites hair care storefront and services",
   ticp:"TICP dashboard with token rankings and market figures",
