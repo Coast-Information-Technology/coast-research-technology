@@ -19,6 +19,8 @@ const labels: Record<string,string> = {
   "/projects/coastlink24": "CoastLink24 | Coast Research Technology",
   "/projects/coast-infrastructure-systems": "Coast Infrastructure Systems Limited | Coast Research Technology",
   "/projects/padeespace": "PadeeSpace | Coast Research Technology",
+  "/talent/omojuwa-emmanuel-oluwagbenga":"Omojuwa Emmanuel Oluwagbenga | CRT Talent",
+  "/projects/stocktrace":"StockTrace | Branch inventory analysis",
   "/projects/dailyclose": "DailyClose | Coast Research Technology",
   "/projects/servicexpress": "ServiceXpress | Coast Research Technology",
   "/projects/esport-engine": "ESPORT ENGINE | Coast Research Technology",

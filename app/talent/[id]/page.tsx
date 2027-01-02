@@ -1,12 +1,12 @@
 import {socialPreview} from "@/lib/share-image";
 import StudentProjectCard from "@/components/projects/StudentProjectCard";
-import {portfolioFor} from "@/lib/projects-data";
+import {portfolioFor,portfolioLink} from "@/lib/projects-data";
 import {Database,BarChart3,Layers, PenTool, Palette, Layout, ShoppingCart, MessageCircle, CreditCard, Code2, Store, ArrowUpRight} from "lucide-react";
 import {SiReact,SiNextdotjs,SiTypescript,SiJavascript,SiPostgresql,SiNodedotjs,SiMongodb,SiFigma,SiGit,SiPhp,SiPrisma,SiSocketdotio,SiTailwindcss} from "react-icons/si";
 import styles from "./profile.module.css";
 import Link from "next/link";
 import {notFound} from "next/navigation";
-import {findPerson,people} from "@/lib/talent";
+import {directoryFor,findPerson,people} from "@/lib/talent";
 import {Portrait,Availability} from "@/components/TalentPortrait";
 export function generateMetadata({params}:{params:{id:string}}){
   const person=findPerson(params.id);
@@ -30,7 +30,7 @@ export default function Profile({params}:{params:{id:string}}) {
   const sections=[["overview","Overview"],["skills","Skills"],...(works.length?[["capabilities","Capabilities"],["project-portfolio","Projects"]]:[]),["contact-talent","Contact"]];
   const evidence=works.flatMap(project=>project.features.slice(0,works.length===1?3:1).map(feature=>({project,feature})));
   return <main id="main-content" className="mx-auto max-w-7xl px-5 pb-20 pt-28 text-slate-950 sm:px-8 lg:pt-32">
-    <Link href="/talent#profiles" className="font-semibold text-purple-800">← CRT Talent</Link>
+    <Link href={directoryFor(p.id)} className="font-semibold text-purple-800">← CRT Talent</Link>
     <header className={styles.hero}>
       <div className="relative z-10">
         <p className="mb-4 text-xs font-bold uppercase tracking-[.24em] text-amber-200">CRT Talent</p>
@@ -83,7 +83,7 @@ export default function Profile({params}:{params:{id:string}}) {
         <p className="mb-3 text-xs font-bold uppercase tracking-widest text-purple-200">Demonstrated capabilities</p>
         <h2 className={styles.title}>What {p.firstName} can build</h2>
         <div className="mt-6 divide-y divide-white/20">{evidence.map(({project,feature})=>
-          <Link key={project.slug+feature.title} className={styles.proof} href={"/projects/"+project.slug}>
+          <Link key={project.slug+feature.title} className={styles.proof} href={portfolioLink(project)}>
             <span><strong>{feature.title}</strong><span className="mt-1 block text-sm leading-6 text-purple-100">{feature.description}</span></span>
             <span aria-hidden="true" className={styles.line}/>
             <span className="inline-flex items-center gap-2 font-semibold text-amber-200">{project.name}<ArrowUpRight size={18} aria-hidden="true"/></span>
@@ -99,7 +99,7 @@ export default function Profile({params}:{params:{id:string}}) {
     <section id="contact-talent" className="mt-12 scroll-mt-48 rounded-3xl bg-purple-950 p-7 text-white sm:p-12">
       <h2 className={styles.title}>{busy?"Looking for similar skills?":"Interested in working with "+p.firstName+"?"}</h2>
       <p className="mt-3 max-w-2xl leading-7">{busy?p.firstName+" is currently unavailable. Tell CRT about your team and the work you need help with.":"Tell CRT about the role, your team and what you would like "+p.firstName+" to work on."}</p>
-      <div className="mt-6 flex flex-wrap items-center gap-5 font-semibold"><Link href={contact} className={styles.action}>{action} →</Link><Link href="/talent#profiles">Explore other talent →</Link></div>
+      <div className="mt-6 flex flex-wrap items-center gap-5 font-semibold"><Link href={contact} className={styles.action}>{action} →</Link><Link href={directoryFor(p.id)}>Explore other talent →</Link></div>
     </section>
   </main>
 }

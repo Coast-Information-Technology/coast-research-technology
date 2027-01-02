@@ -305,6 +305,36 @@ export const people:Person[] = [
   "projectSlug": "responsive-web-application-development",
   "problem": "An organisation needed a web interface that made information and services easy to reach on both phones and desktop computers.",
   "work": "I planned and built the application, connected reusable interface components to the backend and database, and checked navigation and layouts across screen sizes. I also supported deployment and troubleshooting."
+},
+{
+  id:"omojuwa-emmanuel-oluwagbenga", name:"Omojuwa Emmanuel Oluwagbenga", firstName:"Gbenga",
+  photo:"/team/omojuwa-emmanuel-oluwagbenga.webp", indexable:true,
+  role:"Data Analyst | Data Architecture | Relational Data Modelling",
+  intro:"I use data to help teams trace a payment or find the cause of a stock shortage.",
+  bio:"Gbenga combines a background in economics with experience managing a building materials store. He collaborated on the database redesign for SharpCredit’s banking API upgrade. His StockTrace case study explores how branch managers can use inventory records to decide when to transfer stock or place an order.",
+  field:"Data analysis and relational data modelling", location:"Ibadan, Oyo State, Nigeria",
+  experience:"3 years (2024–2026)", education:"B.Sc. Economics, Olabisi Onabanjo University, 2022 · CRT Data Analytics, 2025",
+  crtStatus:"Graduated", status:"Open to selected opportunities", modes:["Hybrid"], engagements:"Full-time",
+  specialisations:["Database design","Financial transaction modelling","Data validation","Inventory analysis"],
+  skills:"SQL · Excel · PostgreSQL · SQLite · MySQL · Python",
+  skillGroups:{
+    "Data architecture":["Relational data modelling","Entity relationship diagrams","Database design"],
+    "Data analysis":["SQL","Excel","Data cleaning","Data validation","Excel dashboards","Python fundamentals"],
+    "Databases and tools":["PostgreSQL","MySQL","SQLite","pgAdmin","SQL Server Management Studio"],
+    "Business operations":["Inventory analysis","Budgeting","Supplier coordination"]
+  },
+  project:"SharpCredit", projectSlug:"sharpcredit",
+  problem:"How can a team trace a payment when a bank confirms its outcome later?",
+  work:"I contributed to the database redesign for a banking API upgrade, helping the team link payment records with verification, status checks and later responses.",
+  githubUrl:"https://github.com/emmanculate", linkedInUrl:"https://www.linkedin.com/in/omojuwa-emmanuel-a82a591b5"
 }
 ];
 export const findPerson = (id?:string) => people.find(person=>person.id===id);
+
+export const profilesPerPage = 3;
+export function directoryLink(page:number) {
+  return (page>1 ? "/talent?page="+page : "/talent")+"#profiles";
+}
+export function directoryFor(id:string) {
+  return directoryLink(Math.floor(people.findIndex(person=>person.id===id)/profilesPerPage)+1);
+}

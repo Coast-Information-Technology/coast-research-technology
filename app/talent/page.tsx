@@ -3,9 +3,9 @@ import Directory from "./Directory";
 import Panels from "./Panels";
 import styles from "./panels.module.css";
 
-const title = "Find Developers and Designers in Nigeria | CRT Talent";
+const title = "Find Developers, Designers and Analysts in Nigeria | CRT Talent";
 const description =
-  "Explore the skills and project contributions of developers and designers in Nigeria. Check availability and ask CRT to introduce you to talent for your team.";
+  "Explore the skills and project contributions of developers, designers and analysts in Nigeria. Check availability and ask CRT to introduce you to talent for your team.";
 export const metadata = {
   title,
   description,
@@ -20,7 +20,7 @@ export const metadata = {
   },
 };
 
-export default function Page() {
+export default function Page({searchParams}:{searchParams?:{page?:string}}) {
   return (
     <main id="main-content" className="min-h-screen bg-slate-50 text-slate-950">
       <section
@@ -68,7 +68,7 @@ export default function Page() {
         tabIndex={-1}
         className="mx-auto max-w-6xl scroll-mt-24 px-6 py-12"
       >
-        <Directory />
+        <Directory requested={Number(searchParams?.page)} />
         <a
           className="mt-7 inline-block font-semibold text-purple-800"
           href="/contact?inquiry=talent#start-conversation"

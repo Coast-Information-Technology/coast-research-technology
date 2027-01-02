@@ -1,7 +1,7 @@
 "use client";
 import StudentProjectCard from "./StudentProjectCard";
 import {findPerson} from "@/lib/talent";
-import {contributorIds} from "@/lib/projects-data";
+import {portfolioCard,contributorIds} from "@/lib/projects-data";
 import ProjectMedia from "@/components/projects/ProjectMedia";
 
 
@@ -35,12 +35,12 @@ export default function ProjectsExplorer({filters={}}:{filters?:Record<string,st
   const [query, setQuery] = useState(read("q",""));
   const countries = Array.from(new Set(projects.flatMap(p=>p.country?[p.country]:[]))).sort();
   const industries = Array.from(new Set(projects.map(p=>p.industry))).sort();
-  const kinds = Array.from(new Set(projects.map(p=>p.solutionType))).sort();
-  const visible = useMemo(() => projects.filter(p =>
-    (category === "all" || p.relationship === category) &&
+  const kinds = Array.from(new Set(projects.flatMap(p=>p.portfolio?[p.solutionType,p.portfolio.solutionType]:[p.solutionType]))).sort();
+  const visible = useMemo(() => (category==="student"?projects.map(portfolioCard):projects).filter(p =>
+    (category === "all" || p.relationship === category || (category==="student" && p.portfolio)) &&
     (country === "all" || p.country === country) &&
     (industry === "all" || p.industry === industry) &&
-    (service === "all" || (p.relationship==="student"&&service==="web-application-development") || projectServices(p.slug).some(s=>s.slug===service)) &&
+    (service === "all" || (p.relationship==="student"&&p.slug!=="stocktrace"&&service==="web-application-development") || projectServices(p.slug).some(s=>s.slug===service)) &&
     (kind === "all" || p.solutionType === kind) &&
     (contributorIds(p).map(id=>findPerson(id)?.name).join(" ")+" "+(p.technologies||[]).join(" ")+" "+p.name + " " + p.summary + " " + p.headline + " " + p.industry + " " + (p.country||"") + " " + p.solutionType + " " + p.features.map(f=>f.title).join(" ")).toLowerCase().includes(query.trim().toLowerCase())
   ), [category, country, industry, kind, service, query]);
@@ -123,7 +123,7 @@ export default function ProjectsExplorer({filters={}}:{filters?:Record<string,st
         <div id="project-results" tabIndex={-1} className="mt-7 scroll-mt-28 focus:outline-none">
         {pages>1 && <p className="mb-5 text-sm font-medium text-slate-700" role="status">Showing {start+1}–{start+cards.length} of {visible.length} projects</p>}
         <div className={"grid gap-5 "+(cards.length>1?"md:grid-cols-2 lg:grid-cols-3":"max-w-3xl")}>
-          {cards.map(project=>project.relationship==="student" ? <StudentProjectCard key={project.slug} project={project}/> : (
+          {cards.map(project=>category==="student" || project.relationship==="student" ? <StudentProjectCard key={project.slug} project={project}/> : (
             <article key={project.slug} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-purple-400">
                 <ProjectMedia slug={project.slug} title={project.name} />
               <p className="text-xs font-bold uppercase tracking-wide text-purple-800">{project.relationship==="client"?"Client engineering project":"CRT & Coast ecosystem"} · {project.industry} {project.country&&<span className="inline-block normal-case tracking-normal font-medium">({project.country})</span>}</p>

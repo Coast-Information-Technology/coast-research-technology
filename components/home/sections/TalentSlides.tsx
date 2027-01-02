@@ -4,9 +4,11 @@
 
 import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
-import {people} from "@/lib/talent";
+import {findPerson} from "@/lib/talent";
 import {Portrait,Availability} from "@/components/TalentPortrait";
 
+const people=["agboola-afeez","bashorun-bimbola-rasheed","omojuwa-emmanuel-oluwagbenga"]
+  .flatMap(id=>findPerson(id) ?? []);
 const count=people.length;
 const button="min-h-11 rounded-lg px-3 text-sm font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-2";
 
@@ -51,6 +53,7 @@ export default function TalentSlides(){
   }
 
   if(!count)return null;
+  if(!count) return null;
   return <div ref={panel} role="region" aria-roledescription="carousel" aria-label="Featured talent"
     className="min-w-0 overflow-hidden rounded-2xl border border-purple-400/40 bg-white/5"
     onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}

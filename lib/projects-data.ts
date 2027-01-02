@@ -3,6 +3,8 @@ export type Project = {
   slug: string;
   name: string;
   country?: "Nigeria" | "United Kingdom";
+  credit?: string;
+  portfolio?: Pick<Project,"headline"|"summary"|"features"|"solutionType"|"technologies"|"challenge"|"solution"|"evidence">;
   contributorId?: string;
   collaborators?: string[];
   technologies?: string[];
@@ -65,6 +67,18 @@ export const projects: Project[] = [
     publicUrl:"https://www.techedusolution.com/"
   },
   {
+    contributorId:"omojuwa-emmanuel-oluwagbenga",
+    credit:"Database architecture contributor",
+    portfolio:{
+      headline:"How do you trace a payment when the bank replies later?",
+      solutionType:"Financial transaction data architecture",
+      technologies:["PostgreSQL","Relational data modelling"],
+      summary:"Gbenga worked with the team to redesign how SharpCredit links a payment to account checks, bank responses and follow-up enquiries during a banking API upgrade.",
+      challenge:"A bank can acknowledge a request before confirming whether the money arrived. A single status cannot tell an investigator what happened between those two moments.",
+      solution:"The team designed relationships that keep the original payment linked to later events and repeat attempts. Gbenga contributed to the data model so the team could accommodate changes in the bank’s response format while preserving earlier records.",
+      features:[{title:"Modelling a payment over time",description:"Gbenga helped design how a payment relates to verification records, bank responses and subsequent status checks."}],
+      evidence:"For example, a reviewer can distinguish an initial acknowledgement from a later confirmation and trace both back to the same payment. The illustration uses a simplified example. Source code and transaction records are private."
+    },
     slug:"sharpcredit",country: "Nigeria", name:"SharpCredit",relationship:"client",industry:"Financial services",solutionType:"Automated lending & technical operations",
     eyebrow:"USSD lending, automation and continued technical supervision",
     headline:"Automated Lending. Reliable Operational Supervision.",
@@ -512,6 +526,24 @@ export const projects: Project[] = [
     "Vercel",
     "GitHub"
   ]
+},
+{
+  slug:"stocktrace",name:"StockTrace",relationship:"student",industry:"Retail & inventory management",
+  contributorId:"omojuwa-emmanuel-oluwagbenga",credit:"Individual project · AI-assisted",
+  solutionType:"Inventory analytics dashboard",eyebrow:"Branch inventory data architecture",
+  headline:"Could another branch fill the shortage before you place an order?",
+  summary:"Gbenga drew on his experience managing a building materials store to explore how managers can trace shortages and compare stock across branches.",
+  challenge:"A company-wide total can hide a shortage at one store. Duplicate sales and transfers counted as revenue can also distort the figures a manager uses to reorder.",
+  solution:"The dashboard shows balances by branch and product. Managers can trace each movement, review rejected records and check how much a nearby branch can spare above its target.",
+  features:[
+    {title:"Inventory analysis",description:"Gbenga chose the data architecture focus and drew on his retail experience to frame the branch inventory problem."},
+    {title:"Data validation",description:"The importer separates invalid records from accepted events and keeps the reason for each rejection."},
+    {title:"Balanced transfers",description:"One transfer generates two equal and opposite movements without adding to sales revenue."}
+  ],
+  engineering:"Python checks the incoming records. SQLite calculates balances for each product at each branch. The dashboard shows the underlying movements so a manager can investigate a low balance.",
+  technologies:["Python","SQL","SQLite","HTML","CSS","JavaScript"],
+  evidence:"In a fictional dataset, Bodija has 14 bags of cement against a target of 45. Moving 31 from Jericho would leave Jericho with 55 bags, ten above its own target. The build accepted 790 of 795 records, flagged seven low balances and passed all 12 supplied tests.",
+  disclosure:"ChatGPT generated the scenario, data model, sample data, code, dashboard and tests. This is a portfolio demonstration. Each suggested transfer needs a separate availability check."
 }
 ];
 export function projectBySlug(slug: string): Project | undefined {
@@ -522,6 +554,14 @@ export function contributorIds(project: Project) {
   return Array.from(new Set([...(project.contributorId ? [project.contributorId] : []), ...(project.collaborators || [])]));
 }
 
+export function portfolioCard(project:Project):Project {
+  return project.portfolio ? {...project,...project.portfolio} : project;
+}
+
+export function portfolioLink(project:Project) {
+  return "/projects/"+project.slug+(project.portfolio?"#contribution":"");
+}
+
 export function portfolioFor(id: string) {
-  return projects.filter(project => project.relationship === "student" && contributorIds(project).includes(id));
+  return projects.filter(project => (project.relationship === "student" || project.portfolio) && contributorIds(project).includes(id)).map(portfolioCard);
 }

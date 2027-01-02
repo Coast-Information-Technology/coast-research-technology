@@ -1,12 +1,22 @@
 import Link from "next/link";
-import {people} from "@/lib/talent";
-import {portfolioFor} from "@/lib/projects-data";
+import {people,directoryLink,profilesPerPage} from "@/lib/talent";
+import {portfolioFor,portfolioLink} from "@/lib/projects-data";
 import {Portrait,Availability} from "@/components/TalentPortrait";
 import ProjectMedia from "@/components/projects/ProjectMedia";
 
-export default function Directory(){
+export default function Directory({requested}:{requested:number}){
+  const pages=Math.ceil(people.length/profilesPerPage);
+  const page=Number.isSafeInteger(requested)?Math.min(pages,Math.max(1,requested)):1;
+  const start=(page-1)*profilesPerPage;
+  const end=Math.min(start+profilesPerPage,people.length);
+  const control="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-purple-200 bg-white px-3 font-semibold text-purple-900 hover:bg-purple-50";
+
   return <div className="grid gap-8">
-    {people.map(p=>{
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h2 className="text-2xl font-bold">Talent profiles</h2>
+      <span className="text-sm text-slate-600">Showing {start+1}–{end} of {people.length}</span>
+    </div>
+    {people.slice(start,end).map(p=>{
       const works=portfolioFor(p.id);
       const featured=works.find(x=>x.slug===(p.featured||p.projectSlug))||works[0];
       const skills=Array.from(new Set([...p.skills.split(" · "),...Object.values(p.skillGroups||{}).flat()]));
@@ -31,12 +41,20 @@ export default function Directory(){
         {featured&&<div className="min-w-0 border-t border-slate-200 pt-6 md:border-l md:border-t-0 md:pl-7 md:pt-0">
           <p className="text-xs font-bold uppercase tracking-widest text-purple-800">Featured project{featured.inProgress&&" · In development"}</p>
           <h3 className="mt-2 text-2xl font-bold">{featured.name}</h3>
-          <Link href={"/projects/"+featured.slug} className="mt-4 block" aria-label={"Explore "+featured.name}><ProjectMedia slug={featured.slug} title={featured.name}/></Link>
+          <Link href={portfolioLink(featured)} className="mt-4 block" aria-label={"Explore "+featured.name}><ProjectMedia slug={featured.portfolio?featured.slug+"-architecture":featured.slug} title={featured.name}/></Link>
           <p className="font-semibold">{featured.headline}</p>
           <p className="my-3 leading-7 text-slate-700">{featured.summary}</p>
-          <Link href={"/projects/"+featured.slug} className="font-semibold text-purple-800 hover:underline">Explore {featured.name} →</Link>
+          {featured.credit&&<p className="mb-3 text-sm font-semibold text-slate-700">{featured.credit}</p>}
+          <Link href={portfolioLink(featured)} className="font-semibold text-purple-800 hover:underline">Explore {featured.name} →</Link>
         </div>}
       </article>
     })}
+    {pages>1&&<nav aria-label="Talent pages" className="flex flex-wrap items-center justify-center gap-2">
+      {page>1&&<Link href={directoryLink(page-1)} rel="prev" className={control}>← Previous</Link>}
+      {Array.from({length:pages},(_,i)=>i+1).map(n=>n===page
+        ? <span key={n} aria-current="page" className="inline-flex h-11 min-w-11 items-center justify-center rounded-xl bg-purple-900 font-bold text-white">{n}</span>
+        : <Link key={n} aria-label={"Page "+n} className={control} href={directoryLink(n)}>{n}</Link>)}
+      {page<pages&&<Link href={directoryLink(page+1)} rel="next" className={control}>Next →</Link>}
+    </nav>}
   </div>
 }

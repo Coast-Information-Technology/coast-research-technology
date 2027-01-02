@@ -6,7 +6,7 @@ import {projectServices,projectService,servicePath,discuss} from "@/lib/engineer
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { contributorIds, projectBySlug, projects } from "@/lib/projects-data";
+import { portfolioCard, contributorIds, projectBySlug, projects } from "@/lib/projects-data";
 
 type PageProps = {params:{slug:string}};
 export function generateStaticParams(){return projects.map(({slug})=>({slug}));}
@@ -27,10 +27,10 @@ export default function ProjectDetailPage({params}:PageProps){
   const project=projectBySlug(params.slug);
   if(!project)notFound();
   const student=project.relationship==="student";
-  const authors=student?contributorIds(project).flatMap(id=>findPerson(id) || []):[];
+  const authors=student||project.portfolio?contributorIds(project).flatMap(id=>findPerson(id) || []):[];
   const others=projects.filter(item=>item.slug!==project.slug);
   const sharesAuthor=(item:(typeof projects)[number])=>contributorIds(item).some(id=>authors.some(author=>author.id===id));
-  const moreByAuthor=student?others.filter(item=>item.relationship==="student" && sharesAuthor(item)).slice(0,3):[];
+  const moreByAuthor=authors.length?others.filter(item=>(item.relationship==="student" || item.portfolio) && sharesAuthor(item)).slice(0,3).map(portfolioCard):[];
   const related=student
     ? others.filter(item=>item.relationship==="student" && !sharesAuthor(item))
         .sort((a,b)=>Number(b.industry===project.industry)-Number(a.industry===project.industry)).slice(0,3)
@@ -64,8 +64,8 @@ export default function ProjectDetailPage({params}:PageProps){
         </div>
         <section className="mt-16" aria-labelledby="features-title">
           <p className="text-xs font-bold uppercase tracking-widest text-purple-800">{student?"Project team":"What the system does"}</p>
-          <h2 id="features-title" className="mt-2 text-3xl font-bold">{authors.length?"Project contributions":"Key capabilities"}</h2>
-          {authors.length?authors.map(person=><Link key={person.id} className="mt-4 mr-4 inline-block font-semibold text-purple-800" href={"/talent/"+person.id+"#project-portfolio"}>By {person.name} →</Link>):<p className="mt-3 max-w-3xl leading-7 text-slate-700">The most important features explained in everyday language.</p>}
+          <h2 id="features-title" className="mt-2 text-3xl font-bold">{student&&authors.length?"Project contributions":"Key capabilities"}</h2>
+          {student&&authors.length?authors.map(person=><Link key={person.id} className="mt-4 mr-4 inline-block font-semibold text-purple-800" href={"/talent/"+person.id+"#project-portfolio"}>{project.credit?project.credit+" · ":"By "}{person.name} →</Link>):<p className="mt-3 max-w-3xl leading-7 text-slate-700">The most important features explained in everyday language.</p>}
           <div className="mt-7 grid gap-4 md:grid-cols-2">
             {project.features.map(feature=><article className="rounded-xl border border-slate-200 p-6" key={feature.title}><h3 className="text-lg font-semibold">{feature.title}</h3><p className="mt-3 leading-7 text-slate-700">{feature.description}</p></article>)}
           </div>
@@ -80,6 +80,17 @@ export default function ProjectDetailPage({params}:PageProps){
           <p className="mt-4 leading-8 text-slate-700">{project.evidence}</p>
           {project.disclosure && <p className="mt-4 text-sm leading-7 text-slate-600">{project.disclosure}</p>}
         </section>
+        {project.portfolio&&<section id="contribution" className="mt-14 scroll-mt-28 rounded-2xl bg-purple-50 p-6 sm:p-10">
+          <p className="text-xs font-bold uppercase tracking-widest text-purple-800">Collaborative industry project · {project.name}</p>
+          <h2 className="mt-3 text-3xl font-bold">{project.portfolio.headline}</h2>
+          {authors.map(person=><Link key={person.id} href={"/talent/"+person.id+"#project-portfolio"} className="mt-4 inline-block font-semibold text-purple-800">{person.name} · {project.credit} →</Link>)}
+          <p className="mt-4 leading-7">{project.portfolio.challenge}</p>
+          <ProjectMedia slug={project.slug+"-architecture"} title={project.name} detail/>
+          <h3 className="mt-6 text-xl font-semibold">Database design contribution</h3>
+          <p className="mt-3 leading-7">{project.portfolio.solution}</p>
+          <p className="mt-3 font-semibold">{project.portfolio.technologies?.join(" · ")}</p>
+          <p className="mt-4 leading-7">{project.portfolio.evidence}</p>
+        </section>}
         {moreByAuthor.length>0 && <section className="mt-16" aria-labelledby="author-projects-title">
           <h2 id="author-projects-title" className="text-2xl font-bold">More projects by {authors.length===1?authors[0].name:"these contributors"}</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
