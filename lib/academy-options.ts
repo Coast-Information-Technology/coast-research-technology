@@ -17,3 +17,8 @@ export const levels = [
   ["Not sure","I’d like help assessing my level"],
 ];
 export const programmeOptions=groups.flatMap(group=>group.options);
+
+export const academicLevels=[
+  "100 Level","200 Level","300 Level","400 Level","500 Level","600 Level",
+  "ND I","ND II","HND I","HND II"
+];

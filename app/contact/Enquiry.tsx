@@ -2,7 +2,7 @@
 
 import VisitPicker from "./VisitPicker";
 import {validVisit} from "@/lib/visits";
-import { groups, levels, programmeOptions } from "@/lib/academy-options";
+import { academicLevels, groups, levels, programmeOptions } from "@/lib/academy-options";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import PathFinderForm from "./PathFinderForm";
 import Link from "next/link";
@@ -15,7 +15,7 @@ const prompts: Record<string,string[]> = {
   training:["Programme of interest","Current experience","Preferred start period"],
   engineering:["When would you like to begin?","Target completion date","Reference website or project (optional)"],
   introduction:["Role or project","Engagement type","Expected start date","Work location or remote","Compensation range (optional)"],
-  siwes:["Institution and course","Experience level","Placement duration","Proposed start date","Preferred programme","Do you have a personal laptop?"],
+  siwes:["Institution","Preferred programme","Current level","Placement duration","Proposed start date","Do you have a personal laptop?"],
   talent:["Role and skills needed","Number of people","Work arrangement and hiring timeline"],
   verification:["What needs checking?","Who do you represent?","Why is confirmation needed?"],
   partnership:["Type of partnership","Proposed timeline"],
@@ -25,12 +25,13 @@ const prompts: Record<string,string[]> = {
 
 const input="mt-2 block w-full rounded-lg border border-slate-300 bg-white p-3 font-normal text-slate-950 focus:border-purple-700";
 function AcademyField({label,preset}:{label:string;preset?:string}) {
-  if(label==="Do you have a personal laptop?")return (
+  if(label==="Current level")return (
     <select required className={input} name={label} defaultValue="">
-      <option value="" disabled>Choose an answer</option><option>Yes</option><option>No</option>
+      <option value="" disabled>Select your academic level</option>
+      {academicLevels.map(level=><option key={level}>{level}</option>)}
     </select>
   );
-  if(label==="Experience level"||label==="Current experience")return (
+  if(label==="Current experience")return (
     <select required className={input} name={label} defaultValue="">
       <option value="" disabled>Select your level</option>
       {levels.map(([level,description])=><option key={level} value={level}>{level} — {description}</option>)}
@@ -71,8 +72,9 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
     const get=(key:string)=>String(data.get(key)||"").trim();
     if(topic==="siwes" || topic==="training"){
       const programme=get(topic==="siwes"?"Preferred programme":"Programme of interest");
-      const level=get(topic==="siwes"?"Experience level":"Current experience");
-      if(!programmeOptions.some(option=>option.value===programme)||!levels.some(([name])=>name===level)){
+      const level=get(topic==="siwes"?"Current level":"Current experience");
+      const validLevel=topic==="siwes"?academicLevels.includes(level):levels.some(([name])=>name===level);
+      if(!programmeOptions.some(option=>option.value===programme)||!validLevel){
         setState("failed");return;
       }
     }
@@ -159,9 +161,14 @@ export default function Enquiry({topic,title,example,person,prices={},initial,pr
       </div>}
       {topic==="training" && <p>Classes take place in Ibadan. Bring a personal laptop for practical work.</p>}
       <div className="grid gap-5 sm:grid-cols-2">
-        {(["Your name","Email address","Phone (optional)","Organisation (optional)",...prompts[topic]]).map(label=>(
+        {(["Your name","Email address","Phone (optional)","Organisation (optional)",...prompts[topic]]).map(label=>label==="Do you have a personal laptop?"?(
+          <fieldset key={label} className="min-w-0">
+            <legend className="font-semibold">{label}</legend>
+            <div className="flex gap-6">{["Yes","No"].map(answer=><label key={answer} className="flex min-h-11 items-center gap-2"><input type="radio" required name={label} value={answer}/>{answer}</label>)}</div>
+          </fieldset>
+        ):(
           <label key={label} className="min-w-0 font-semibold">{label}
-            {["Preferred programme","Programme of interest","Experience level","Current experience","Do you have a personal laptop?"].includes(label)
+            {["Preferred programme","Programme of interest","Current level","Current experience"].includes(label)
               ? <AcademyField label={label} preset={preset}/>
               : <input className={input} name={label} maxLength={100} required={["Your name","Email address"].includes(label)|| (topic==="siwes" && prompts.siwes.includes(label)) || (topic==="introduction" && prompts.introduction.slice(0,4).includes(label)) || (topic==="verification" && prompts.verification.includes(label)) || (topic==="appointment" && prompts.appointment.includes(label))}
               min={label==="Expected attendees"?1:undefined} type={label==="Expected attendees"?"number":label==="Email address"?"email":label.startsWith("Phone")?"tel":"text"} defaultValue={label.startsWith("Reference")?example:label==="Meeting purpose"||label==="What needs checking?"?preset:undefined}/>}

@@ -1,13 +1,13 @@
 import { lookup } from "node:dns/promises";
 import { createTransport } from "nodemailer";
 import { contactEmail } from "../../lib/enquiry-routing";
-import { levels, programmeOptions } from "../../lib/academy-options";
+import { academicLevels, programmeOptions } from "../../lib/academy-options";
 
 export const config = {
   rateLimit: { windowSize: 60, windowLimit: 5, aggregateBy: ["ip"] }
 };
 
-const required = ["Your name","Email address","Institution and course","Experience level",
+const required = ["Your name","Email address","Institution","Current level",
   "Placement duration","Proposed start date","Preferred programme","Do you have a personal laptop?"];
 const fields = [...required,"Phone (optional)","Organisation (optional)"];
 
@@ -26,7 +26,7 @@ export default async function handler(request: Request) {
     || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)
     || !message || message.length>800
     || !programmeOptions.some(p=>p.value===get("Preferred programme"))
-    || !levels.some(([level])=>level===get("Experience level"))
+    || !academicLevels.includes(get("Current level"))
     || !["Yes","No"].includes(get("Do you have a personal laptop?"))) return reject(400);
 
   const user=process.env.SMTP_USER?.trim();
